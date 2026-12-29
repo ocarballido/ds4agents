@@ -24,7 +24,7 @@ Todo está decidido. Lo que queda necesita a Oscar o tiene fecha.
 
 **Para Oscar**
 - **Inglés (G49, G50):** leer la versión inglesa en ds4agents.com/en, sobre todo la privacidad, y enviar el sitemap en Search Console.
-- **Dudas del original:** decidir las frases ambiguas o posibles errores que salieron al traducir (tabla de `docs/traduccion-en.md`). La primera, `npm run validate:docs` en la plantilla de `AGENTS.md`: la guía llama a ese comando `docs:check`. Lo que se corrija, en los dos idiomas.
+- **Dudas del original:** decidir las frases ambiguas o posibles errores que salieron al traducir (tabla de `docs/traduccion-en.md`). Lo que se corrija, en los dos idiomas.
 - **Search Console (G42):** comprobar que la propiedad de dominio `ds4agents.com` está verificada (el TXT ya existe).
 - **Iconos (G16):** `icon.svg`, `favicon.ico` y `apple-icon.png` siguen siendo la marca anterior, y el emoticon del que salían (228:6907) ya no existe en Figma. Hace falta un marco de icono en la sección de la marca (298:6831), con contraste también sobre una pestaña oscura del navegador. Con el marco, se exportan los tres archivos y se actualiza G19.
 - **Revisión:** leer las páginas en el navegador. Criterio propio marcado como recomendación: rúbrica, scorecard, extensiones por nivel, categorías funcionales, estructura de páginas, plantillas y scripts.

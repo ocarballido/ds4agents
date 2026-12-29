@@ -12,6 +12,7 @@ Detalle de lo hecho en cada frente, con fecha. Lo más reciente, arriba.
 - Fuentes legales de `/en/privacy` (AEPD y BOE): las mismas que en español, con el aviso de que están en español.
 - Comprobado: `npm test`, `check:translation`, `check:tokens`, `build` y `check:content` sin errores. Con la build en local y Playwright: cambio de idioma en portada, páginas, privacidad y 404, en escritorio y en el panel móvil; se mantienen la página y el tema, `lang` cambia y no hay cookies; sin scroll horizontal a 320 px.
 - Fusionado en `main` el mismo día (pull request 1) y comprobado en producción: las 108 direcciones del sitemap responden 200 con su `lang`, `/es/…` redirige, los 404 dan 404 y no hay cookies.
+- Corregido en los dos idiomas el comando de la plantilla de `AGENTS.md` (`06-agent-layer/02`): `npm run docs:check`, como en `04-documentation/09`. Salió de las dudas de la traducción.
 
 ## 2026-12-29 · Contenido · Primera /design-sync con el flujo nuevo (G48)
 
