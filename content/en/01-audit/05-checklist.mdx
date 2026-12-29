@@ -1,0 +1,93 @@
+---
+title: Checklist
+meta_title: "Checklist: auditing a design system for AI agents"
+description: The audit deliverable (inventory.md with the maturity scorecard), the steps to produce it, and the criteria for calling it done.
+nav_title: Checklist
+lastReviewed: 2026-10-21
+---
+
+This checklist sums up the audit phase: the deliverable it produces, the steps to get there, and the criteria for calling it done. Use it for the pilot and for every audit you repeat afterward.
+
+**On this page**
+
+- [The deliverable](#the-deliverable)
+- [Steps](#steps)
+- [Completion criteria](#completion-criteria)
+- [In short](#in-short)
+
+## The deliverable
+
+`docs/inventory.md`: one row per component, the list of deprecated components, the differences between Figma and code, and the [maturity scorecard (our own rubric)](/audit/maturity-scorecard#our-own-rubric) with its date. Later on, this file is the index the agent reads ([chapter 6](/agent-layer/claude-md#the-template)).
+
+```markdown filename="docs/inventory.md" preview
+---
+title: Design system inventory
+updated: 2026-10-20
+owner: Name of the owner
+---
+
+# Inventory
+
+Statuses: stable · beta · deprecated · figma-only · code-only
+
+| Component | Level | Category | Status | Figma | Code | Code Connect | Doc |
+|---|---|---|---|---|---|---|---|
+| Button | atom | actions | stable | Yes | Yes | No | No |
+| TextField | molecule | forms | stable | Yes | Yes | No | No |
+| DataTable | organism | data-display | beta | Yes | Yes | No | No |
+| Tag | atom | data-display | figma-only | Yes | No | No | No |
+
+## Deprecated
+
+| Component | Replacement | Since |
+|---|---|---|
+| LegacyButton | Button | 1.2.0 |
+
+## Differences
+
+- TextField: in Figma `State=Error`, in code `invalid: boolean`. Decision: rename in Figma.
+- Tag: doesn't exist in code. Decision: pending.
+
+## Scorecard (2026-10-20)
+
+| Criterion | Score (0-3) | Note |
+|---|---|---|
+| Coverage | 2 | |
+| Variables | 1 | Organisms use hard-coded values |
+| Names | 1 | |
+| Context in Figma | 0 | |
+| Tokens | 1 | |
+| Documentation | 0 | |
+| Link to code | 0 | |
+| Governance | 1 | |
+| **Average** | **0.75** | |
+```
+
+## Steps
+
+1. Choose the scope. To start, a pilot of five components (at least one heavily used atom, one form molecule, and one organism) and two screen patterns ([What the guide covers](/start-here/guide-map#where-to-start)).
+2. Record each component with its level, category, and status ([Figma inventory](/audit/figma-inventory)).
+3. Cross-check against the code and record each difference with its decision ([Code inventory](/audit/code-inventory)).
+4. List the deprecated components with their replacement, even if they are out of scope.
+5. Score the eight criteria in the scorecard and write down the date ([Maturity scorecard](/audit/maturity-scorecard#our-own-rubric)).
+
+## Completion criteria
+
+- Every component in scope has a status, a level, and a category.
+- Every `deprecated` component has a replacement.
+- Every difference has a decision or the word "pending".
+- The scorecard has a date and can be repeated with the same criteria.
+
+<Takeaways>
+
+## In short
+
+- The audit produces `docs/inventory.md`: components, deprecated components, differences, and scorecard.
+- Start with a small pilot; the same checklist works for later audits.
+- The phase is done when nothing is left without a status, a replacement, or a decision.
+
+</Takeaways>
+
+## Sources
+
+This checklist sums up the pages in the chapter. The sources are on each of them.

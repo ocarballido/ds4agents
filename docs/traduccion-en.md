@@ -9,7 +9,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | Capítulo | Páginas | Estado |
 |---|---|---|
 | `00-start-here` | 4 | Hecho (2026-12-29) |
-| `01-audit` | 5 | Pendiente |
+| `01-audit` | 5 | Hecho (2026-12-29) |
 | `02-figma` | 8 | Pendiente |
 | `03-tokens` | 4 | Pendiente |
 | `04-documentation` | 10 | Pendiente |
@@ -73,6 +73,12 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 | espaciado, radio, grosor de borde | spacing, radius, border width | |
 | propiedad (de Figma) / prop (de código) | property / prop | |
 | voz y tono | voice and tone | |
+| componente principal / conjunto de componentes | main component / component set | |
+| valores sueltos | hard-coded values | |
+| enlazado a una variable | bound to a variable | |
+| sustituto | replacement | |
+| separaciones | detaches | Término de las analíticas de Figma |
+| inventar (un componente) | make up | |
 
 ### Figma, código y agentes
 
@@ -116,6 +122,13 @@ Se completa al traducir cada script.
 
 | Español | English | Dónde |
 |---|---|---|
+| `# Inventario`, `## Obsoletos`, `## Diferencias` | `# Inventory`, `## Deprecated`, `## Differences` | Plantilla `docs/inventory.md` (`01-audit/05`) |
+| Componente, Nivel, Categoría, Estado, Figma, Código, Code Connect, Doc | Component, Level, Category, Status, Figma, Code, Code Connect, Doc | Columnas de `docs/inventory.md` |
+| Sí / No | Yes / No | Celdas de `docs/inventory.md` |
+| átomo, molécula, organismo, plantilla | atom, molecule, organism, template | Valores de Nivel |
+| Sustituto, Desde | Replacement, Since | Tabla de obsoletos |
+| Cobertura, Variables, Nombres, Contexto en Figma, Tokens, Documentación, Vínculo con el código, Gobernanza, Media | Coverage, Variables, Names, Context in Figma, Tokens, Documentation, Link to code, Governance, Average | Scorecard |
+| "pendiente" | "pending" | Decisión de una diferencia |
 
 ## Frases ambiguas o posibles errores
 
@@ -128,6 +141,9 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `00-start-here/02`, "Lo que no se ve en el dibujo" | "Storybook lo resume en cómo trabaja un agente con sus skills": *sus* puede ser de Storybook o del agente. Traducido como las skills de Storybook. |
 | `00-start-here/02`, tabla de reglas y "Fuentes" | La misma fuente aparece con dos títulos: "Claude Code: Memory" y "Claude Code: How Claude remembers your project". También "Claude Help: Set up your design system" y "…in Claude Design" (aquí y en `04-requirements`). Se conservan los dos. |
 | `00-start-here/04`, analíticas de librería | La tabla da Education solo para K-12, y la nota solo excluye Starter y Professional. Falta decir qué pasa con el resto de Education. |
+| `01-audit/01`, "Más contexto no es mejor contexto" | "Documentar los cuarenta componentes": es la primera vez que se habla de cuarenta. Traducido como "all forty components". |
+| `01-audit/01` y `02`, columna Estado | Dicen "Estable, beta u obsoleto", pero la tabla de estados y la plantilla tienen cinco (`figma-only` y `code-only`). |
+| `01-audit/02`, `03` y `05`, columnas del inventario | Las páginas piden las columnas Propiedades, Variables, Descripción y Diferencias, y la plantilla de `05` no las tiene (las diferencias van en un apartado). |
 
 ## Títulos de capítulo y grupos del menú
 
