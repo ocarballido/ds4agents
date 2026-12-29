@@ -1,0 +1,119 @@
+---
+title: Why an agent can't see your Figma file
+meta_title: Why an AI agent doesn't understand your Figma file
+description: An AI agent doesn't interpret your design the way you do. What information it gets from Figma, what is lost along the way, and why documentation decides the quality of what it generates.
+nav_title: Why an agent can't see your Figma file
+lastReviewed: 2026-12-29
+---
+
+When you look at a component in Figma, you see its intent: you know that the green button is the primary action and that it shouldn't be repeated in the same view. An AI agent doesn't see that. This page explains what information it gets from your file, what is lost along the way, and why the whole guide revolves around that difference.
+
+**On this page**
+
+- [What you see and what the agent receives](#what-you-see-and-what-the-agent-receives)
+- [What it gets from Figma](#what-it-gets-from-figma)
+- [What the drawing doesn't show](#what-the-drawing-doesnt-show)
+- [From the Figma file to a contract](#from-the-figma-file-to-a-contract)
+- [In Figma](#in-figma)
+- [In short](#in-short)
+
+## What you see and what the agent receives
+
+An AI agent is a language model with access to tools: it can read files, run commands, or query external services. To read Figma, it uses the Figma MCP server, which gives it **structured context** from your files ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+The important word is *structured*. Figma's documentation puts it directly: the quality of what the agent builds depends on that context and on how you ask for it ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+| You see | The agent receives |
+|---|---|
+| A green primary action button | A node with a name, some properties, and some values |
+| That the green is the brand color | If the color is bound to a variable, its name. If not, only a hex value. |
+| That the button is the same across the library | If the button is a component, an instance. If not, a group of layers unrelated to the other buttons. |
+| That a view shouldn't have two primary buttons | Nothing, unless it is written down somewhere |
+
+The last row is the one that matters most in this guide.
+
+## What it gets from Figma
+
+Figma documents the practices that improve the context the agent receives ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)). Each one turns something you interpret at a glance into data the agent can read:
+
+| Practice | What the agent gains |
+|---|---|
+| Use components for anything that repeats | It recognizes that two elements are the same piece |
+| Connect components to their code ([Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)) | It receives the real component from your library instead of guessing which one it is |
+| Use [variables](https://help.figma.com/hc/en-us/articles/14506821864087) for color, spacing, radius, and typography | It references your tokens instead of copying values |
+| Name layers and components by their function | It understands what each part is (`CardContainer` versus `Frame1268`) |
+| Use auto layout | It receives how the design adapts instead of fixed positions |
+| Add annotations and dev resources | It receives explanations of behavior and links to the documentation |
+
+Of all of these, Figma points to Code Connect as the most effective way to get the agent to reuse your real components: without that link, it has to guess which code component matches each Figma component ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+## What the drawing doesn't show
+
+Those practices describe **what each piece is**. They don't say **when to use it**: when a component is the right one, when it isn't, which combinations are forbidden. Those decisions tend to live in the team's heads, in a meeting, or in an old comment.
+
+An agent treats everything it finds as valid. If you have two almost identical buttons, one of them deprecated, and nothing says so, it may choose either one. Storybook sums it up in how an agent works with its skills: before editing a file, it looks up the components and uses only the documented props ([Storybook: The AGENTS.md section](https://storybook.js.org/docs/ai/agents-md)).
+
+The tools already offer places to write those rules, and each one reaches a different agent:
+
+| Where the rule is written | Who receives it | Source |
+|---|---|---|
+| Library guidelines (Markdown files, in beta) | The Figma agent, when it designs with that library | [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511) |
+| MCP instructions in Code Connect | Any agent that reads the design with the Figma MCP server | [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/) |
+| `CLAUDE.md`, `AGENTS.md`, and skills in the repository | Claude Code and the coding agents that read those files | [Claude Code: Memory](https://code.claude.com/docs/en/memory) |
+| The design system in Claude, as an artifact | Claude Design, in chats, in Artifacts, and in Claude Code | [Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design) |
+
+<Callout variant="recommendation">
+
+Our conclusion: a rule that isn't written down doesn't exist for the agent. And because each tool reads a different place, it pays to write the rules **once**, in Markdown, and publish them to each destination. The [Documentation chapter](/documentation/why-markdown) explains how to write them, and the page [One source, many destinations](/documentation/one-source-many-channels) explains how to distribute them.
+
+</Callout>
+
+## From the Figma file to a contract
+
+What this guide proposes is turning the implicit decisions in your system into an **explicit, versioned contract**: a repository with tokens, components linked to their code, documentation in Markdown, and rules for agents. Figma and the code feed that contract, and AI tools consume it.
+
+<Flow caption="The three layers of a design system AI agents can read.">
+  <FlowGroup title="Sources" meta="Where decisions are made">
+    <FlowStep title="Figma" meta="Variables and components" />
+    <FlowStep title="Code" meta="Component library" />
+  </FlowGroup>
+  <FlowGroup title="Contract" meta="What the agent reads">
+    <FlowStep title="DTCG tokens" meta="Chapter 3" />
+    <FlowStep title="Markdown documentation" meta="Chapter 4" />
+    <FlowStep title="Code Connect" meta="Chapter 5" />
+    <FlowStep title="Rules for agents" meta="Chapter 6" />
+  </FlowGroup>
+  <FlowGroup title="Consumption" meta="Who uses the contract">
+    <FlowStep title="AI agents" meta="Claude Code, Claude Design, and others" />
+  </FlowGroup>
+</Flow>
+
+If a rule isn't in the middle layer, no agent knows about it. That is why the work is concentrated there, and not in choosing AI tools.
+
+## In Figma
+
+With the Figma MCP server connected to your agent, you can check what it receives from a component: select the component and ask the agent to show you the design context and the variables it uses ([Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)). If a rule or a token doesn't appear in that response, the agent doesn't know about it.
+
+We explain how to connect the MCP server in the [Agent layer](/agent-layer/mcp-servers) chapter, and how to prepare the file so that context is useful in the [Prepare Figma](/figma/library-structure) chapter.
+
+<Takeaways>
+
+## In short
+
+- An agent receives structured data from Figma, not the intent behind your design.
+- Components, variables, names, auto layout, annotations, and Code Connect turn that intent into data.
+- Usage rules can't be seen in the drawing: you have to write them, once, and publish them where each agent reads them.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)
+- [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)
+- [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)
+- [Figma: Overview of variables, collections, and modes](https://help.figma.com/hc/en-us/articles/14506821864087)
+- [Storybook: The AGENTS.md section](https://storybook.js.org/docs/ai/agents-md)
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Claude Help: Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)

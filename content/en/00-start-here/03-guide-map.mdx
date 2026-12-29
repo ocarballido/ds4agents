@@ -1,0 +1,83 @@
+---
+title: What the guide covers
+meta_title: "The seven phases of preparing a design system for AI agents"
+description: The seven phases of the guide, the question each one answers, and the deliverable it ends with.
+nav_title: What the guide covers
+lastReviewed: 2026-12-29
+---
+
+The guide goes through seven phases in order. Each one ends with a concrete deliverable, and the next one needs it to start. You can read it all the way through the first time and come back later to the phase you need.
+
+**On this page**
+
+- [The seven phases](#the-seven-phases)
+- [What each phase delivers](#what-each-phase-delivers)
+- [Where to start](#where-to-start)
+- [How each page is organized](#how-each-page-is-organized)
+- [In short](#in-short)
+
+## The seven phases
+
+<Flow caption="The seven phases of ds4agents, grouped as in the side menu.">
+  <FlowGroup title="Prepare the system" meta="Figma and Markdown documents">
+    <FlowStep title="Audit" meta="Chapter 1" href="/audit/why-audit" />
+    <FlowStep title="Prepare Figma" meta="Chapter 2" href="/figma/library-structure" />
+    <FlowStep title="Tokens" meta="Chapter 3" href="/tokens/tokens-for-agents" />
+    <FlowStep title="Documentation" meta="Chapter 4" href="/documentation/why-markdown" />
+  </FlowGroup>
+  <FlowGroup title="Connect to AI" meta="Code repository">
+    <FlowStep title="Design and code" meta="Chapter 5" href="/design-to-code/code-connect" />
+    <FlowStep title="Agent layer" meta="Chapter 6" href="/agent-layer/progressive-disclosure" />
+    <FlowStep title="Evaluate and maintain" meta="Chapter 7" href="/evaluation/why-evaluate" />
+  </FlowGroup>
+</Flow>
+
+## What each phase delivers
+
+| Chapter | Question it answers | Deliverable |
+|---|---|---|
+| 1. Audit | What the system has and what condition each piece is in | `inventory.md` and a [maturity scorecard (our own rubric)](/audit/maturity-scorecard#our-own-rubric) |
+| 2. Prepare Figma | Whether the file can be read as data, not only as a drawing | A library with names, variables, descriptions, annotations, and guidelines |
+| 3. Tokens | What the visual decisions are and what each one is for | Tokens in DTCG format, with descriptions on the semantic ones |
+| 4. Documentation | How and when each piece is used | A `docs/` folder in Markdown: foundations, components, and patterns |
+| 5. Design and code | Which code component matches each Figma component | Code Connect with the rules for the agent (MCP instructions in Code Connect UI), and Storybook if you use it |
+| 6. Agent layer | How an agent finds all of the above | `CLAUDE.md` or `AGENTS.md`, skills, MCP servers, and the design system in Claude |
+| 7. Evaluate and maintain | Whether it works and how it is maintained | Evaluations, a contribution process, and a changelog |
+
+All the deliverable templates are collected in [Templates](/templates/templates).
+
+## Where to start
+
+<Callout variant="recommendation">
+
+Don't document the whole system at once. Choose a pilot of five components and two screen patterns, take them through the seven phases, and measure the result. Use what you learn to extend the work to the rest of the system.
+
+</Callout>
+
+If your system doesn't have a code library, chapters 1 to 4 are still useful: the Figma agent and Claude Design also benefit from a well-named library with variables and guidelines. Chapters 5 and 6 give their best results when there is a repository with the components.
+
+## How each page is organized
+
+Every page follows the same structure, inherited from DesignToken101:
+
+1. A brief introduction and the "On this page" list.
+2. The content, with every claim linked to its source.
+3. A **Recommendation** block when what follows is our judgment and not from an official source.
+4. "In short", with three key ideas.
+5. The sources for the page.
+
+Every chapter ends with a **checklist**: the deliverable for the phase, the steps to produce it, and the criteria for calling it done. Use it for the pilot and for each component you prepare afterward.
+
+<Takeaways>
+
+## In short
+
+- The guide has seven phases: four to prepare the system and three to connect it to agents.
+- Each phase ends with a deliverable that the next one needs.
+- Start with a small pilot and expand once you have measured the result.
+
+</Takeaways>
+
+## Sources
+
+This page describes the structure of the guide. The sources for each phase are in its chapter.

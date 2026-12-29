@@ -1,0 +1,109 @@
+---
+title: Requirements
+meta_title: "Figma, Claude, and Storybook requirements for connecting a design system to AI"
+description: Which plan, seat, or tool each feature used in the guide requires, according to the official Figma, Claude, and Storybook documentation as of December 2026.
+nav_title: Requirements
+lastReviewed: 2026-12-29
+---
+
+Many of the features in this guide depend on your Figma plan, your seat type, or your Claude account. Review this page before you start to find out what you can apply with what you have.
+
+**On this page**
+
+- [Figma](#figma)
+- [Claude](#claude)
+- [Code](#code)
+- [Background knowledge](#background-knowledge)
+- [In short](#in-short)
+
+## Figma
+
+| Feature | Plan | Seat or permission | Source |
+|---|---|---|---|
+| Variable modes | Professional, Education, Organization, Government, or Enterprise | Edit access to the file | [Figma: Modes for variables](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables) |
+| Component, style, and variable descriptions | The help center doesn't state a plan limit | Edit access to the library | [Figma: Add descriptions](https://help.figma.com/hc/en-us/articles/7938814091287) |
+| Annotations | Professional, Education, Organization, Government, or Enterprise | Full to add them; Full or Dev to view them | [Figma: Add measurements and annotate designs](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs) |
+| Dev resources | Professional, Education, Organization, Government, or Enterprise | Full or Dev | [Figma: Dev resources](https://help.figma.com/hc/en-us/articles/15023231995927) |
+| Library guidelines (open beta) | Professional, Education (except K-12), Organization, or Enterprise | Edit access to the file; uses AI credits | [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511) |
+| Figma agent, with examples and skills | Starter, Professional, Education (except K-12), Organization, or Enterprise | Full and edit access to the file for the agent to edit; with View, Dev, or Collab, chat only, except in Drafts files, where it can also edit; uses AI credits | [Figma: Work with the Figma agent in design files](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files) |
+| Code Connect | Professional, Education, Organization, Government, or Enterprise | Full or Dev | [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect) |
+| Figma MCP server | Starter, Professional, Education, Organization, Government, or Enterprise | With View or Collab, and on Starter, 20 calls per month; with Dev, from 200 per day; with Full, from 5,000 per day. The desktop server requires Dev or Full | [Figma: Get started with the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559), [Figma: Rate limits & access](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/) |
+| Library analytics | Education (K-12), Organization, Government, or Enterprise | View or edit access to the library | [Figma: Library analytics](https://help.figma.com/hc/en-us/articles/360039238353-View-and-explore-library-analytics) |
+
+<Callout variant="warning">
+
+On Professional, Code Connect allows only one active library and one active framework, and the MCP server returns only the connections for that library and that framework ([Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)).
+
+</Callout>
+
+<Callout variant="note">
+
+Library analytics are not available on Starter or Professional. On those plans, you do the [audit](/audit/figma-inventory) by hand, going through the library.
+
+On Code Connect in Education, Figma's two sources don't agree: the [help center](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect) includes it and the [developer documentation](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/) doesn't mention it. If you have that plan, check before you count on it.
+
+</Callout>
+
+## Claude
+
+| Tool | Requirement | Source |
+|---|---|---|
+| Claude Code | Most of its surfaces require a Claude subscription or an Anthropic Console account | [Claude Code: Overview](https://code.claude.com/docs/en/overview) |
+| Claude Design | Free, Pro, Max, Ultra, Team, and Enterprise, inside Claude (chats, Artifacts, Claude Code, and mobile apps); on Team and Enterprise, with artifacts turned on | [Claude Help: Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design), [Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude) |
+| Design systems in Claude (beta) | Pro, Max, Ultra, Team, and Enterprise; on by default on Pro, Max, Ultra, and Team; on Enterprise, an owner turns them on in Artifacts. For `/design-sync`, Claude Code 2.1.334 or later | [Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design), [Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository) |
+| Projects | All plans; sharing them with the team, only Team and Enterprise | [Claude Help: Create and manage projects](https://support.claude.com/en/articles/9519177) |
+
+## Code
+
+Chapters 5 to 7 assume that the system has a component library in a repository. To follow them, you need:
+
+- A Git repository with the component library.
+- Node.js and a package manager, for the Code Connect command line and Storybook.
+- If you use Storybook with agents: Storybook 11 and a React, Vue, Angular, Svelte, Web Components, or SolidJS framework that its skills support ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)).
+
+<Callout variant="recommendation">
+
+The system's documentation (the `docs/` folder from [chapter 4](/documentation/why-markdown#the-docs-folder)) lives at the root of the component library repository, next to `src/`, `tokens/`, and the Storybook configuration. The validation script checks code paths, and `CLAUDE.md`, the skills, and Code Connect are in that same repository.
+
+- If the system's documentation website is in another repository, it consumes the library's `docs/` folder; it doesn't keep a copy.
+- If your team doesn't have code yet, you can follow chapters 1 to 4 with a repository that holds only documentation and tokens. Once the library exists, `docs/` moves into it.
+
+</Callout>
+
+## Background knowledge
+
+- **Essential:** working with components, component properties, auto layout, and variables in Figma.
+- **Useful:** having written documentation in Markdown.
+- **For chapters 5 to 7:** basic terminal and Git.
+- **For tokens:** if you have never worked with design tokens, start with [DesignToken101](https://designtokens101.com).
+
+<Takeaways>
+
+## In short
+
+- Neither guidelines nor Code Connect are on the Starter plan; library analytics aren't on Professional either.
+- Claude Design is on every Claude plan; design systems, in beta, from Pro up.
+- Chapters 5 to 7 give their best results with a component library in a repository.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Modes for variables](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
+- [Figma: Add descriptions to styles, components, and variables](https://help.figma.com/hc/en-us/articles/7938814091287)
+- [Figma: Add measurements and annotate designs](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs)
+- [Figma: Link dev resources to layers in Dev Mode](https://help.figma.com/hc/en-us/articles/15023231995927)
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [Figma: Work with the Figma agent in design files](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files)
+- [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)
+- [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)
+- [Figma: Get started with the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)
+- [Figma: Rate limits & access](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)
+- [Figma: View and explore library analytics](https://help.figma.com/hc/en-us/articles/360039238353-View-and-explore-library-analytics)
+- [Claude Code: Overview](https://code.claude.com/docs/en/overview)
+- [Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)
+- [Claude Help: Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
+- [Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)
+- [Claude Help: Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
+- [Claude Help: How can I create and manage projects](https://support.claude.com/en/articles/9519177)
+- [Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)

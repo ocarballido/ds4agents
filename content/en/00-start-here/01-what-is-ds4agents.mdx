@@ -1,0 +1,70 @@
+---
+title: What is ds4agents
+meta_title: "ds4agents: design systems AI agents can read"
+description: What this guide is, where it comes from, and who we wrote it for. Open research on how to prepare a Figma design system so that an AI agent uses it well.
+nav_title: What is ds4agents
+lastReviewed: 2026-12-29
+---
+
+ds4agents (*design systems for agents*) is an open guide to documenting a Figma design system and connecting it to AI agents. It brings together what we have researched and tested, with every technical claim linked to its official source.
+
+**On this page**
+
+- [Where this guide comes from](#where-this-guide-comes-from)
+- [Who it is for](#who-it-is-for)
+- [What it is not](#what-it-is-not)
+- [How we write it](#how-we-write-it)
+- [A guide that goes out of date](#a-guide-that-goes-out-of-date)
+- [In short](#in-short)
+
+## Where this guide comes from
+
+AI agents already generate screens, components, and code. When they work with a design system, the quality of what they produce depends on the context they receive. Figma says so in its MCP server documentation: the quality of what the agent builds depends on that context and on how you ask for it ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)). Anthropic gives the same warning about Claude Design: without a design system set up, the result is functional but generic ([Claude Help: Claude Design admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans)).
+
+We asked ourselves a practical question: **what do you have to prepare, write, and connect so that an agent uses a design system the way someone on the team would**. This guide is the answer we have found, organized into seven phases.
+
+## Who it is for
+
+- **UI designers and design system teams** who work in Figma and want AI agents to respect their components, tokens, and rules.
+- **Hybrid design and front-end profiles** who maintain both the Figma library and the code library.
+- **Developers** who receive designs and use agents to implement them.
+
+You can follow chapters 1 to 4 in Figma and with Markdown documents. Chapters 5 to 7 also work with a code repository: the text explains what each piece does, but getting them running takes some technical confidence.
+
+## What it is not
+
+- **It is not a course on Figma or tokens.** We assume you know how to create components and variables. For design tokens, from Figma to code, we point you to [DesignToken101](https://designtokens101.com), which shares its design system with this website.
+- **It is not a comparison of AI tools.** We use Figma, Claude, and Storybook because they publicly document how they expose a design system to an agent. Almost everything we propose (Markdown, tokens in DTCG format, MCP servers) is an open standard that works with other agents.
+- **It is not a standard.** We always separate what an official source says from what we recommend, which appears in a recommendation block.
+
+## How we write it
+
+- **Every claim about a tool links to its official documentation.** If we haven't been able to verify it, we don't publish it.
+- **Our own recommendations are labeled.** A rubric, a template, or an order of work is our judgment, not a standard.
+- **This website was made with help from Claude (Anthropic) and reviewed by a person.** It uses the same design system, the same components, and the same stack as DesignToken101.
+
+If you find an error, let us know in the [repository's issues on GitHub](https://github.com/ocarballido/ds4agents/issues).
+
+## A guide that goes out of date
+
+The tools in this guide change every few weeks. Some of the ones we cite are in beta as of December 2026: Figma's library guidelines ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)) and design systems in Claude ([Claude Help: Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)). Others change what they recommend: Storybook 11 now suggests its skills ahead of its MCP server ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)).
+
+That is why every page shows the date it was last reviewed, below the title. If the date is old, check the source before you apply a specific detail: the guide's method changes little, menu names change a lot.
+
+<Takeaways>
+
+## In short
+
+- ds4agents brings together our research on how to prepare a Figma design system for AI agents.
+- Every technical claim links to its official source, and our recommendations are labeled as such.
+- Tools change fast: every page carries its review date.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [Claude Help: Claude Design admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans)
+- [Claude Help: Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
+- [Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)
