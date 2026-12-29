@@ -1,0 +1,62 @@
+---
+title: Checklist
+meta_title: "Checklist: design tokens ready for AI agents"
+description: The deliverable for the tokens phase (descriptions on semantic tokens, deprecated tokens marked, and a written layer rule), the steps, and the criteria for calling it done.
+nav_title: Checklist
+lastReviewed: 2026-10-21
+---
+
+This checklist sums up the work of preparing tokens for agents: the deliverable, the steps to get there, and the criteria for calling it done. Come back to it every time you add semantic tokens.
+
+**On this page**
+
+- [The deliverable](#the-deliverable)
+- [Steps](#steps)
+- [Completion criteria](#completion-criteria)
+- [In short](#in-short)
+
+## The deliverable
+
+- Semantic tokens with `$description` in Figma and in the DTCG export.
+- Deprecated tokens marked with `$deprecated` and their replacement.
+- The layer rule written in `docs/rules/rules-tokens.md`:
+
+```markdown filename="docs/rules/rules-tokens.md" preview
+# Tokens
+
+- Use semantic or component tokens. Use a primitive scale only if the system publishes it for that purpose (like spacing), and say so by category.
+- Never write a literal value for color, spacing, radius, or typography.
+- If no semantic token fits, don't use a primitive: say so and propose the missing token.
+- Tokens with $deprecated are not used. Their description says which one to use instead.
+```
+
+## Steps
+
+1. Get the list of variables that the components in scope use, for example with `get_variable_defs` ([Verify with MCP](/figma/verify-with-mcp)).
+2. Split it into primitive, semantic, and component tokens; record in `inventory.md` every component that uses a primitive directly ([Semantic tokens first](/tokens/semantic-first)).
+3. Write the description of each semantic token with its two parts: what it is for and its main restriction ([Descriptions in DTCG](/tokens/descriptions-in-dtcg#how-to-write-a-description)).
+4. Export and check that every semantic token carries `$description`.
+5. Mark the deprecated tokens with `$deprecated` and a text with the replacement ([Semantic tokens first](/tokens/semantic-first#deprecated-tokens)).
+6. Write the layer rule.
+
+## Completion criteria
+
+- All the semantic tokens that the components in scope use have a description in Figma and in the export.
+- No description only repeats the value ("Blue 600").
+- Deprecated tokens say what to use instead.
+- The rule says, by category, which layer to use.
+- `rules-tokens.md` includes what to do when a token is missing.
+
+<Takeaways>
+
+## In short
+
+- The deliverable is semantic tokens with descriptions, deprecated tokens marked, and a written layer rule.
+- Descriptions say what the token is for and its main restriction.
+- The layer rule also says what to do when a token is missing.
+
+</Takeaways>
+
+## Sources
+
+This checklist sums up the pages in the chapter. The sources are on each of them.

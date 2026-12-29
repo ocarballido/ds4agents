@@ -11,7 +11,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `00-start-here` | 4 | Hecho (2026-12-29) |
 | `01-audit` | 5 | Hecho (2026-12-29) |
 | `02-figma` | 8 | Hecho (2026-12-29) |
-| `03-tokens` | 4 | Pendiente |
+| `03-tokens` | 4 | Hecho (2026-12-29) |
 | `04-documentation` | 10 | Pendiente |
 | `05-design-to-code` | 6 | Pendiente |
 | `06-agent-layer` | 7 | Pendiente |
@@ -75,6 +75,9 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 | espaciado, radio, grosor de borde | spacing, radius, border width | |
 | propiedad (de Figma) / prop (de código) | property / prop | |
 | voz y tono | voice and tone | |
+| los semánticos / los primitivos | semantic tokens / primitives | |
+| regla de capas | layer rule | |
+| valor literal / valor de reserva | literal value / fallback value | |
 | componente principal / conjunto de componentes | main component / component set | |
 | valores sueltos | hard-coded values | |
 | enlazado a una variable | bound to a variable | |
@@ -156,6 +159,8 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `02-figma/01`, "Una estructura de páginas" | "Lo importante no es el nombre de cada una", pero la página Examples sí tiene que llamarse así para que Figma reconozca los ejemplos, como dice la misma página más abajo. |
 | `02-figma/06`, introducción | "Es la primera función de Figma pensada para escribir reglas de uso que un agente lea": afirmación sin fuente. |
 | `02-figma/02`, tabla de la convención | El ejemplo a evitar `Tamaño` es un nombre en español. En inglés se ha cambiado por `Button size`, porque `Size` solo fallaría por la mayúscula, como `Type`. |
+| `03-tokens/04`, plantilla `rules-tokens.md` | "Los tokens con $deprecated no se usan. Su descripción dice cuál usar": en el resto del capítulo, el sustituto va en el texto de `$deprecated`, no en `$description`. |
+| `03-tokens/03`, "En resumen" | Tiene cuatro viñetas; la convención de `content/README.md` son tres. |
 
 ## Títulos de capítulo y grupos del menú
 
