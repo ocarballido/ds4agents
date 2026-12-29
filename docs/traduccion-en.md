@@ -16,7 +16,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `05-design-to-code` | 6 | Hecho (2026-12-29) |
 | `06-agent-layer` | 7 | Hecho (2026-12-29) |
 | `07-evaluation` | 6 | Hecho (2026-12-29) |
-| `98-templates` | 1 | Pendiente |
+| `98-templates` | 1 | Hecho (2026-12-29) |
 | `99-resources` | 2 | Pendiente |
 
 ## Paso final: publicar el inglés

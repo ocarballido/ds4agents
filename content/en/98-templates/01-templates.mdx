@@ -1,0 +1,91 @@
+---
+title: Templates
+meta_title: "Templates for preparing a design system for AI agents"
+description: The index of every template in the guide, with the file each one generates and the page where it is explained.
+nav_title: Templates
+lastReviewed: 2026-12-29
+---
+
+Each template in the guide is on the page that explains it, along with the reason for each section. This index brings them together by phase. The checklists in each chapter also say which deliverable comes out of each phase and when to call it done.
+
+**On this page**
+
+- [By phase](#by-phase)
+- [The full repository structure](#the-full-repository-structure)
+- [In short](#in-short)
+
+## By phase
+
+| Phase | Template | File | Where it is |
+|---|---|---|---|
+| 1. Audit | Inventory and maturity scorecard (our own rubric) | `docs/inventory.md` | [Audit checklist](/audit/checklist#the-deliverable) |
+| 2. Figma | Component description | Description field | [Descriptions](/figma/descriptions#a-five-line-template) |
+| 2. Figma | Antipatterns for guidelines | `anti-patterns.md` | [Library guidelines](/figma/library-guidelines#an-example) |
+| 2. Figma | Check prompt | | [Verify with MCP](/figma/verify-with-mcp#how-to-ask-for-the-check) |
+| 2. Figma | Ready for AI list | | [Figma checklist](/figma/checklist#ready-for-ai-by-component) |
+| 3. Tokens | Deprecated token | `tokens/*.tokens.json` | [Semantic tokens first](/tokens/semantic-first#deprecated-tokens) |
+| 3. Tokens | Layer rule | `docs/rules/rules-tokens.md` | [Tokens checklist](/tokens/checklist#the-deliverable) |
+| 4. Documentation | Scenario | | [Writing for agents](/documentation/writing-for-agents#absolute-rules-and-scenarios) |
+| 4. Documentation | Color foundation | `docs/foundations/color.md` | [Foundations](/documentation/foundations#color-template) |
+| 4. Documentation | Component | `docs/components/<name>.md` | [Components](/documentation/components#the-template) |
+| 4. Documentation | Pattern | `docs/patterns/<name>.md` | [Patterns](/documentation/patterns#the-template) |
+| 4. Documentation | Voice and tone | `docs/content/voice-and-tone.md` | [Content](/documentation/content-guidelines#the-template) |
+| 4. Documentation | Figma guidelines script | `scripts/build-figma-guidelines.mjs` | [One source, many destinations](/documentation/one-source-many-channels#generate-the-figma-guidelines) |
+| 4. Documentation | Prompt for uploading the guidelines | | [One source, many destinations](/documentation/one-source-many-channels#generate-the-figma-guidelines) |
+| 4. Documentation | Validation script | `scripts/validate-docs.mjs` | [Validate the documentation](/documentation/validate-docs#a-validation-script) |
+| 4. Documentation | Validation commands and workflow | `package.json` and `.github/workflows/docs.yml` | [Validate the documentation](/documentation/validate-docs#how-to-run-it) |
+| 5. Design and code | Code Connect template | `*.figma.ts` and `figma.config.json` | [Mapping properties](/design-to-code/mapping-props#map-with-a-template-file) |
+| 5. Design and code | MCP instructions | Code Connect UI | [MCP instructions](/design-to-code/mcp-instructions#what-to-write) |
+| 5. Design and code | JSDoc and stories | `*.tsx` and `*.stories.tsx` | [JSDoc for agents](/design-to-code/jsdoc) |
+| 6. Agent layer | Repository instructions | `AGENTS.md` and `CLAUDE.md` | [CLAUDE.md and AGENTS.md](/agent-layer/claude-md#the-template) |
+| 6. Agent layer | Rule by path | `.claude/rules/*.md` | [CLAUDE.md and AGENTS.md](/agent-layer/claude-md#rules-by-path) |
+| 6. Agent layer | Skills for building and reviewing | `.claude/skills/*/SKILL.md` | [Skills](/agent-layer/skills#a-skill-for-building-interfaces) |
+| 6. Agent layer | Project instructions | | [Claude Projects](/agent-layer/claude-projects#the-instructions) |
+| 7. Evaluate | Evaluation log | `evals/evals.md` | [Designing evaluations](/evaluation/design-evals#the-log) |
+| 7. Evaluate | Search script | `scripts/check-ui.sh` | [Rubric](/evaluation/rubric#what-a-script-scores) |
+| 7. Evaluate | Definition of Done | `CONTRIBUTING.md` | [Contributing](/evaluation/contributing#definition-of-done) |
+| 7. Evaluate | Changelog and publishing checklist | `CHANGELOG.md` | [Changelog](/evaluation/changelog#the-changelog) |
+
+## The full repository structure
+
+At the end of the seven phases, the component library's repository looks like this. The `docs/` folder lives in it, not in a separate repository ([Why Markdown](/documentation/why-markdown#the-docs-folder)), and its full tree, file by file, is on that same page.
+
+```text filename="Component library repository"
+AGENTS.md                  rules for any agent
+CLAUDE.md                  @AGENTS.md and what is specific to Claude Code
+CHANGELOG.md
+CONTRIBUTING.md
+.mcp.json                  shared MCP servers, if you use Storybook's
+package.json               docs:check and docs:figma
+.github/workflows/docs.yml npm run docs:check on every pull request
+.claude/
+├── rules/                 rules by path
+└── skills/                build-ui and review-ui, plus Storybook's if you install them
+.design-sync/              link to the design system in Claude (artifact.json)
+docs/                      full tree in Why Markdown
+├── inventory.md
+├── foundations/
+├── components/
+├── patterns/
+├── content/
+└── rules/
+tokens/                    DTCG, exported from Figma
+src/components/            components, stories, and Code Connect templates
+evals/evals.md
+scripts/                   build-figma-guidelines, validate-docs, check-ui
+figma.config.json
+```
+
+<Takeaways>
+
+## In short
+
+- Each template is on the page that explains the reasons behind it; this index brings them together by phase.
+- The templates cover documents, scripts, configuration, and instructions for agents.
+- In the end, the repository brings together everything that people and agents read.
+
+</Takeaways>
+
+## Sources
+
+The sources for each template are on the page where it is explained.
