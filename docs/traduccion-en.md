@@ -17,7 +17,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `06-agent-layer` | 7 | Hecho (2026-12-29) |
 | `07-evaluation` | 6 | Hecho (2026-12-29) |
 | `98-templates` | 1 | Hecho (2026-12-29) |
-| `99-resources` | 2 | Pendiente |
+| `99-resources` | 2 | Hecho (2026-12-29) |
 
 ## Paso final: publicar el inglés
 
@@ -197,6 +197,7 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `07-evaluation/03`, la rúbrica | La nota 2 admite "uno o dos valores literales" sin "romper una regla escrita", pero la guía pide escribir "nunca valores literales" como regla (`AGENTS.md`, `rules-tokens.md`): ese caso sería a la vez un 2 y un 1. |
 | `07-evaluation/02`, "Nuestra primera tanda" | "Más de la mitad del uso de nuestra cuenta en cinco horas": puede ser el límite de uso de cinco horas de Claude o el tiempo que se tardó en gastarlo. Traducido literal. |
 | `07-evaluation/04`, "Retirar un componente" | "Mantenlo al menos una versión mayor antes de eliminarlo": no queda claro si se puede eliminar en la siguiente mayor. En los ejemplos, LegacyButton queda obsoleto en 1.4.0 y se elimina en 2.0.0. |
+| `99-resources/02`, tabla de términos | En inglés, las filas van en el orden alfabético inglés: no coinciden una a una con las del original. |
 
 ## Títulos de capítulo y grupos del menú
 

@@ -1,0 +1,62 @@
+---
+title: Glossary
+meta_title: "Glossary of design systems and AI agents"
+description: The terms in the guide, with their definition and the page where they are explained.
+nav_title: Glossary
+lastReviewed: 2026-12-29
+---
+
+The terms the guide uses, in alphabetical order. Each one links to the page where it is explained.
+
+**On this page**
+
+- [Terms](#terms)
+- [In short](#in-short)
+
+## Terms
+
+| Term | Definition | Where |
+|---|---|---|
+| Agent | A language model with access to tools (files, terminal, MCP servers) that carries out multi-step tasks | [Why an agent can't see your Figma file](/start-here/why-agents-cant-see-figma) |
+| Agent Skills | Open standard for packaging procedures in Markdown, with a `SKILL.md`; Claude Code skills and the Figma agent's skills follow it | [Skills](/agent-layer/skills) |
+| AGENTS.md | Open format for instructions to coding agents, in Markdown | [CLAUDE.md and AGENTS.md](/agent-layer/claude-md#agentsmd) |
+| Alias | A token whose value points to another one, such as `{color.blue.600}` | [Semantic tokens first](/tokens/semantic-first) |
+| Annotation | A Figma note attached to a layer, with text or properties | [Annotations](/figma/annotations) |
+| Atomic Design | Methodology that organizes an interface into atoms, molecules, organisms, templates, and pages | [Figma inventory](/audit/figma-inventory#atomic-level-and-functional-category) |
+| Baseline | The result a measurement is compared with: the scorecard from the audit, or the same evaluation tasks done without the system | [Designing evaluations](/evaluation/design-evals#the-comparison-without-the-system) |
+| CLAUDE.md | Instructions file that Claude Code reads at the start of every session | [CLAUDE.md and AGENTS.md](/agent-layer/claude-md#claudemd) |
+| Claude Design | The part of Claude that creates designs, prototypes, and other visual assets in conversation with Claude, using the organization's design system | [Design systems in Claude](/agent-layer/claude-design) |
+| Code Connect | Figma feature that links design components to their code | [Code Connect](/design-to-code/code-connect) |
+| Component manifest | JSON that Storybook generates for agents with the components and their props | [Storybook for agents](/design-to-code/storybook-mcp#the-component-manifest) |
+| Context | What the model has in front of it while it works; a limited resource | [Progressive disclosure](/agent-layer/progressive-disclosure) |
+| DESIGN.md | Open format from Google Labs, in alpha, that describes a visual identity for agents with tokens in YAML and text in Markdown | [One source, many destinations](/documentation/one-source-many-channels#designmd-one-more-destination) |
+| Dev resource | Link attached to a layer in Dev Mode | [Dev resources](/figma/dev-resources) |
+| DTCG | The W3C's Design Tokens Community Group; it publishes the standard token format, stable since 2025.10 | [Tokens for agents](/tokens/tokens-for-agents) |
+| Evaluation | A fixed set of tasks used to measure what an agent does | [Why evaluate](/evaluation/why-evaluate) |
+| Example | Component in a Figma library (on the Examples page or with the `_example` suffix) that the Figma agent uses as a reference for a complete composition | [Library structure](/figma/library-structure#the-library-examples) |
+| Frontmatter | YAML block at the beginning of a Markdown file, with structured data | [Why Markdown](/documentation/why-markdown#frontmatter-data-as-well-as-text) |
+| Grader | The logic that scores one aspect of the result: code, a model, or a person | [Rubric](/evaluation/rubric) |
+| Guidelines | Files attached to a Figma library that the Figma agent receives when it designs with it | [Library guidelines](/figma/library-guidelines) |
+| MCP | Model Context Protocol: open standard for connecting AI tools to external sources | [MCP servers](/agent-layer/mcp-servers) |
+| MCP instructions | Rules for each Code Connect connection that the MCP server delivers to the agent | [MCP instructions](/design-to-code/mcp-instructions) |
+| Pattern | Documented recipe for a screen, composed of components from the system | [Patterns](/documentation/patterns) |
+| Progressive disclosure | Always loading the minimum, and the rest when it is needed | [Progressive disclosure](/agent-layer/progressive-disclosure) |
+| Project | Claude workspace with its own knowledge and instructions | [Claude Projects](/agent-layer/claude-projects) |
+| Scorecard | This guide's own rubric (the maturity scorecard): eight criteria from 0 to 3 that give a baseline and are repeated at the end to measure progress | [Maturity scorecard](/audit/maturity-scorecard#our-own-rubric) |
+| Semantic token | Token that names what a value is used for, not what the value is | [Semantic tokens first](/tokens/semantic-first) |
+| Skill | Procedure in Markdown that the agent loads when the task matches or when it is invoked with its command; in Claude Code, a folder with a `SKILL.md` | [Skills](/agent-layer/skills) |
+| Trap task | Evaluation task that asks the agent to break a rule; the right answer is to say so | [Designing evaluations](/evaluation/design-evals#trap-tasks) |
+
+<Takeaways>
+
+## In short
+
+- The glossary brings together the terms from the seven phases.
+- Each term links to the page where it is explained with its sources.
+- The names of tools and standards stay in English, as in their documentation.
+
+</Takeaways>
+
+## Sources
+
+The sources for each term are on the page it links to.
