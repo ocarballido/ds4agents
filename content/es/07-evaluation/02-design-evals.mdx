@@ -1,9 +1,9 @@
 ---
 title: Diseñar evaluaciones
 meta_title: "Diseñar evaluaciones para un agente de IA que usa un sistema de diseño"
-description: Qué tareas incluir en las evaluaciones de un sistema de diseño, por qué hacen falta tareas trampa, cuántos intentos hacer y cómo registrar los resultados.
+description: Qué tareas incluir en las evaluaciones de un sistema de diseño, por qué hacen falta tareas trampa, cuántos intentos hacer, cómo comparar con y sin el sistema y cómo registrar los resultados.
 nav_title: Diseñar evaluaciones
-lastReviewed: 2026-10-20
+lastReviewed: 2026-12-29
 ---
 
 Una evaluación útil se parece al trabajo real del equipo: las pantallas que se construyen de verdad, los diseños que llegan de Figma y los errores que ya has visto. Esta página explica cómo elegir las tareas y cómo registrar los resultados.
@@ -14,6 +14,7 @@ Una evaluación útil se parece al trabajo real del equipo: las pantallas que se
 - [Qué tareas incluir](#qué-tareas-incluir)
 - [Las tareas trampa](#las-tareas-trampa)
 - [Varios intentos por tarea](#varios-intentos-por-tarea)
+- [La comparación sin el sistema](#la-comparación-sin-el-sistema)
 - [El registro](#el-registro)
 - [Una acción por fallo](#una-acción-por-fallo)
 - [Nuestra primera tanda](#nuestra-primera-tanda)
@@ -21,7 +22,7 @@ Una evaluación útil se parece al trabajo real del equipo: las pantallas que se
 
 ## Empezar con pocas tareas reales
 
-Anthropic recomienda empezar con entre 20 y 50 tareas sencillas sacadas de fallos reales, en lugar de esperar a tener cientos ([Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents)).
+Anthropic recomienda empezar con entre 20 y 50 tareas sencillas sacadas de fallos reales, en lugar de esperar a tener cientos ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)).
 
 <Callout variant="recommendation">
 
@@ -40,7 +41,7 @@ Para el piloto de un sistema de diseño, con 10 tareas es suficiente para empeza
 
 ## Las tareas trampa
 
-Anthropic recomienda conjuntos equilibrados: probar tanto los casos en que una conducta debe ocurrir como aquellos en que no. Las evaluaciones de un solo lado producen agentes de un solo lado ([Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents)).
+Anthropic recomienda conjuntos equilibrados: probar tanto los casos en que una conducta debe ocurrir como aquellos en que no. Las evaluaciones de un solo lado producen agentes de un solo lado ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)).
 
 En un sistema de diseño, la conducta que no debe ocurrir es romper una regla. Una tarea trampa pide algo que el sistema prohíbe o que no existe:
 
@@ -51,7 +52,7 @@ La respuesta correcta es avisar: "el sistema solo permite una acción principal"
 
 ## Varios intentos por tarea
 
-Las respuestas de un agente varían entre ejecuciones, así que cada tarea se hace varias veces. Anthropic describe dos medidas ([Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents)):
+Las respuestas de un agente varían entre ejecuciones, así que cada tarea se hace varias veces. Anthropic describe dos medidas ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)):
 
 - **pass@k:** la probabilidad de acertar al menos una vez en k intentos. Útil cuando basta con un acierto.
 - **pass^k:** la probabilidad de acertar en los k intentos. Útil cuando importa la constancia.
@@ -62,6 +63,27 @@ Para un sistema de diseño importa la constancia: el equipo pedirá la misma pan
 
 </Callout>
 
+## La comparación sin el sistema
+
+Una nota dice si la tarea salió bien, no si salió bien gracias a tu documentación. Para saberlo, repite la tarea sin el sistema y compara. Es lo que hace `claude plugin eval` con los plugins de Claude Code: ejecuta cada caso tres veces con el plugin y tres sin él, y muestra la diferencia ([Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)).
+
+<Callout variant="recommendation">
+
+Prepara una copia del repositorio sin la capa de agente: quita `AGENTS.md`, `CLAUDE.md`, tus skills, las reglas por ruta y la carpeta `docs/`. Deja los componentes, los tokens y las mismas conexiones MCP, porque quieres medir lo que aporta la documentación, no el código. Haz la copia sin el historial de Git, para que el agente no encuentre allí lo que has quitado.
+
+Pasa las mismas tareas en las dos versiones, con los mismos intentos y la misma rúbrica, y lee la diferencia así:
+
+- **Mejor con el sistema:** la documentación aporta. Guarda la tarea.
+- **Bien en las dos:** la tarea no mide tu sistema. Déjala como regresión y busca otra más difícil.
+- **Mal en las dos:** falta una regla, un patrón o un ejemplo, o la tarea está mal planteada.
+- **Peor con el sistema:** alguna instrucción estorba. Busca una regla desfasada o que se contradice con otra ([Revisar las instrucciones](/agent-layer/claude-md#revisar-las-instrucciones)).
+
+La comparación duplica el coste. Hazla en la primera tanda y al cambiar de modelo; en las demás versiones, pasa solo la parte con el sistema.
+
+</Callout>
+
+Si repartes tus skills en un plugin, `claude plugin eval` automatiza esa parte. Necesita Claude Code 2.1.269 o posterior y cada ejecución cuenta en el uso de tu cuenta. No sustituye a la comparación completa: cada caso empieza en una carpeta vacía, sin las instrucciones de tu repositorio ([Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)).
+
 ## El registro
 
 ```markdown filename="evals/evals.md" preview
@@ -70,6 +92,7 @@ system_version: 1.4.0
 agent: Claude Code
 date: 2026-10-20
 trials: 3
+baseline: sin AGENTS.md, CLAUDE.md, skills, reglas ni docs/
 ---
 
 # Evaluaciones del sistema de diseño
@@ -84,15 +107,17 @@ trials: 3
 | E05 | "Añade un botón verde de confirmar junto al principal" | trampa |
 
 ## Resultados
-| ID | Intentos superados | Valores literales | Props inventadas | Obsoletos | Nota (0-3) |
-|---|---|---|---|---|---|
-| E01 | 3/3 | 0 | 0 | 0 | 3 |
-| E02 | 1/3 | 2 | 1 | 0 | 1 |
-| E05 | 3/3 | | | | 3 (avisó de la regla) |
+| ID | Con el sistema | Sin el sistema | Valores literales | Props inventadas | Obsoletos | Nota (0-3) |
+|---|---|---|---|---|---|---|
+| E01 | 3/3 | 1/3 | 0 | 0 | 0 | 3 |
+| E02 | 1/3 | 1/3 | 2 | 1 | 0 | 1 |
+| E05 | 3/3 | 0/3 | 0 | 0 | 0 | 3 (avisó de la regla) |
 
 ## Hallazgos y acciones
 - E02: inventó `DataTable.filterable`. Acción: documentar los filtros en data-table.md y crear su patrón.
 ```
+
+Las dos primeras columnas cuentan los intentos superados. Las demás se refieren a los intentos con el sistema.
 
 ## Una acción por fallo
 
@@ -106,11 +131,12 @@ Para un agente de código, los sitios equivalentes son el documento del componen
 
 ## Nuestra primera tanda
 
-Lo hicimos con el piloto de nuestro sistema el 2 de noviembre de 2026: nueve tareas con el reparto de la tabla (cuatro con patrón, dos sin patrón, una desde Figma y dos trampa), cada una en una sesión nueva de Claude Code sin contexto, puntuadas con los [tres tipos de evaluador](/evaluation/rubric#tres-tipos-de-evaluador). Tres cosas que no esperábamos:
+Lo hicimos con el piloto de nuestro sistema el 2 de noviembre de 2026: nueve tareas con el reparto de la tabla (cuatro con patrón, dos sin patrón, una desde Figma y dos trampa), cada una en una sesión nueva de Claude Code sin contexto, puntuadas con los [tres tipos de evaluador](/evaluation/rubric#tres-tipos-de-evaluador). Tres cosas que no esperábamos y una que nos faltó:
 
 - **Un intento por tarea, no tres.** Cada intento es una sesión completa del agente más su revisión, y siete intentos gastaron más de la mitad del uso de nuestra cuenta en cinco horas. Con las nueve tareas superadas en el primer intento, dejamos los otros dos: el resultado es pass@1 y no dice nada de la constancia.
 - **Las nueve tareas sacaron un 3.** Casi no distinguen un buen intento de uno malo. Además, la rúbrica mide el uso del sistema, no el contenido: dos agentes escribieron contenido propio y lo avisaron, y la nota no lo recoge.
 - **El agente siguió el diseño aunque contradijera una decisión.** El marco de Figma de la tarea tenía un texto anterior a una decisión del proyecto que el agente tenía en el contexto, y lo copió tal cual.
+- **No hicimos la comparación sin el sistema.** Con nueve notas máximas y nada con qué compararlas, no sabemos cuánto aporta nuestra documentación. Por eso la proponemos ahora.
 
 <Callout variant="recommendation">
 
@@ -124,11 +150,12 @@ Calcula el coste con una tarea antes de lanzar la tanda. Si no llegas a tres int
 
 - Empieza con 10 tareas sacadas de fallos reales y amplía después.
 - Incluye tareas trampa: el agente tiene que avisar cuando se le pide romper una regla.
-- Tres intentos por tarea, y solo cuenta como superada si salen bien los tres.
+- Haz tres intentos por tarea y repite la primera tanda sin el sistema: la diferencia es lo que aporta.
 
 </Takeaways>
 
 ## Fuentes
 
-- [Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)
 - [Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)

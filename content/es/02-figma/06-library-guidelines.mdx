@@ -3,7 +3,7 @@ title: Guidelines de la librería
 meta_title: "Guidelines de librería en Figma: reglas y antipatrones para el agente de Figma"
 description: Qué son las guidelines de una librería de Figma, qué archivos admite, qué escribir en ellas para que el agente de Figma siga tus patrones y evite tus antipatrones, y cómo subirlas.
 nav_title: Guidelines de la librería
-lastReviewed: 2026-11-01
+lastReviewed: 2026-12-29
 ---
 
 Las guidelines son archivos que se añaden a una librería publicada de Figma para dar al agente de Figma el contexto que no puede deducir de los componentes ni de la documentación: tus patrones y tus antipatrones. Es la primera función de Figma pensada para escribir reglas de uso que un agente lea.
@@ -16,7 +16,7 @@ Las guidelines son archivos que se añaden a una librería publicada de Figma pa
 - [Un ejemplo](#un-ejemplo)
 - [Subirlas y mantenerlas](#subirlas-y-mantenerlas)
 - [Descripción, ejemplo o guideline](#descripción-ejemplo-o-guideline)
-- [Lo que todavía no sabemos](#lo-que-todavía-no-sabemos)
+- [Lo que no hacen](#lo-que-no-hacen)
 - [En resumen](#en-resumen)
 
 ## Qué son
@@ -25,8 +25,8 @@ Las guidelines dan al agente de Figma contexto sobre una librería que no puede 
 
 | Dato | Valor |
 |---|---|
-| Estado | Beta abierta (octubre de 2026) |
-| Planes | Professional, Education, Organization y Enterprise |
+| Estado | Beta abierta desde octubre de 2026 |
+| Planes | Professional, Education (salvo K-12), Organization y Enterprise |
 | Permiso | Edición del archivo de la librería |
 | Coste | Pueden consumir más créditos de IA, porque añaden contexto |
 
@@ -79,11 +79,25 @@ No escribas las guidelines como documentos aparte. Escribe la documentación del
 ## Subirlas y mantenerlas
 
 1. Abre el archivo de Figma Design que contiene la librería.
-2. En el menú del archivo, ve a **Library → Manage guidelines…**
+2. En la barra de navegación izquierda, abre la pestaña **Assets** y ve a **Library → Guidelines**.
 3. Pulsa **Upload** y elige los archivos.
-4. Pulsa **Apply changes**.
+4. Publica la librería. Hasta entonces, el agente de Figma no usa las guidelines nuevas.
 
-Para cambiarlas, en el mismo menú, cada archivo tiene opciones para renombrarlo, sustituirlo o borrarlo; después, **Apply changes**. El agente deja de usar las instrucciones de los archivos borrados. Durante la beta, los archivos los creas y los subes tú; el agente puede ayudarte a redactarlos, pero no los guarda ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+Para cambiarlas hay tres vías ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)):
+
+| Vía | Qué permite |
+|---|---|
+| El editor de Figma, en **Library → Guidelines** | Escribir en el archivo, renombrarlo, sustituirlo o borrarlo |
+| El agente de Figma | Pedirle que cambie una regla de un archivo concreto |
+| El servidor MCP de Figma | Añadir, editar y borrar archivos desde un agente como Claude Code, también varios a la vez |
+
+Los cambios se guardan solos, pero en las tres vías hay que publicar la librería para que lleguen al agente, también al borrar o renombrar un archivo.
+
+<Callout variant="recommendation">
+
+Si las generas desde el repositorio, usa el servidor MCP: el agente sube los archivos y una persona revisa los cambios y publica la librería. Lo que se cambie a mano en Figma se pierde en la siguiente subida, así que corrige la regla en `docs/` ([Una fuente, varios destinos](/documentation/one-source-many-channels#generar-las-guidelines-de-figma)).
+
+</Callout>
 
 ## Descripción, ejemplo o guideline
 
@@ -97,10 +111,10 @@ La ayuda de Figma reparte lo que necesita su agente en tres sitios ([Figma: Teac
 
 Si el equipo corrige una y otra vez lo que genera el agente, Figma propone elegir el más claro de los tres sitios, añadir allí lo que falta y repetir una tarea parecida para revisar el resultado. Es el mismo ciclo que proponemos para las evaluaciones: [una acción por fallo](/evaluation/design-evals#una-acción-por-fallo).
 
-## Lo que todavía no sabemos
+## Lo que no hacen
 
-- **Si llegan por el servidor MCP.** La ayuda habla del agente de Figma. La documentación del servidor MCP no menciona las guidelines ([Figma: Guide to the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)). Para los agentes de código, las reglas tienen que llegar por otra vía: [instrucciones para el MCP](/design-to-code/mcp-instructions) y [archivos del repositorio](/agent-layer/claude-md).
-- **Figma Make.** En Make, las guidelines se gestionan en cada archivo de Make, y las de una librería de Figma Design no se usan al crear un *Make kit* ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+- **No llegan a los agentes de código.** El servidor MCP sirve para gestionar las guidelines, pero todavía no para usarlas como contexto al generar un diseño o código ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)). Para esos agentes, las reglas tienen que llegar por otra vía: [instrucciones para el MCP](/design-to-code/mcp-instructions) y [archivos del repositorio](/agent-layer/claude-md).
+- **No valen para Figma Make.** En Make, las guidelines se gestionan en cada archivo de Make, y las de una librería de Figma Design no se usan al crear un *Make kit* ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
 
 <Takeaways>
 
@@ -108,7 +122,7 @@ Si el equipo corrige una y otra vez lo que genera el agente, Figma propone elegi
 
 - Las guidelines son archivos Markdown, texto o JSON unidos a una librería que el agente de Figma recibe al diseñar con ella.
 - Escribe antipatrones, decisiones difíciles y escenarios con un sí, un no y el motivo.
-- Genéralas desde la documentación del repositorio para no mantener dos versiones de las mismas reglas.
+- Genéralas desde la documentación del repositorio y publica la librería después de cada cambio: sin publicar, el agente no las usa.
 
 </Takeaways>
 
@@ -117,4 +131,3 @@ Si el equipo corrige una y otra vez lo que genera el agente, Figma propone elegi
 - [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
 - [Figma: What's new from Config India 2026](https://help.figma.com/hc/en-us/articles/43663368947863-What-s-new-from-Config-India-2026)
 - [Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)
-- [Figma: Guide to the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)

@@ -3,7 +3,7 @@ title: Por qué evaluar
 meta_title: "Por qué evaluar cómo usa un agente de IA tu sistema de diseño"
 description: Por qué hay que medir lo que genera un agente con tu sistema antes y después de cada cambio, y qué vocabulario usa Anthropic para las evaluaciones de agentes.
 nav_title: Por qué evaluar
-lastReviewed: 2026-10-20
+lastReviewed: 2026-12-29
 ---
 
 Después de seis capítulos tienes Figma preparado, documentación, Code Connect y una capa de agente. Pero no sabes si funciona hasta que lo mides. Y cada cambio en la documentación, en el modelo o en la herramienta puede mejorar o empeorar el resultado sin que nadie lo note.
@@ -13,6 +13,7 @@ Después de seis capítulos tienes Figma preparado, documentación, Code Connect
 - [Sin medición, todo parece funcionar](#sin-medición-todo-parece-funcionar)
 - [El vocabulario de una evaluación](#el-vocabulario-de-una-evaluación)
 - [Dos tipos de evaluación](#dos-tipos-de-evaluación)
+- [Con el sistema y sin él](#con-el-sistema-y-sin-él)
 - [Cuándo evaluar](#cuándo-evaluar)
 - [En resumen](#en-resumen)
 
@@ -22,7 +23,7 @@ Una prueba suelta ("le he pedido un login y ha quedado bien") no dice mucho. El 
 
 ## El vocabulario de una evaluación
 
-Anthropic usa estos términos para evaluar agentes ([Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents)):
+Anthropic usa estos términos para evaluar agentes ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)):
 
 | Término | Qué es | En un sistema de diseño |
 |---|---|---|
@@ -36,18 +37,24 @@ La diferencia entre transcripción y resultado importa: un agente puede decir qu
 
 ## Dos tipos de evaluación
 
-Anthropic distingue dos ([Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents)):
+Anthropic distingue dos ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)):
 
 - **De capacidad:** qué hace bien el agente. Empiezan con un porcentaje de éxito bajo; son las tareas que quieres mejorar.
 - **De regresión:** si el agente sigue haciendo bien lo que ya hacía. Deben estar cerca del 100 %. Una evaluación de capacidad que llega a un porcentaje alto pasa a ser de regresión.
 
 En un sistema de diseño, las pantallas con patrón documentado son, al principio, de capacidad. Cuando salen bien, se quedan como regresión: si un cambio en la documentación las rompe, lo sabrás.
 
+## Con el sistema y sin él
+
+Una nota alta no dice por sí sola que el sistema haya ayudado: el agente puede hacer igual de bien la tarea sin él. Claude Code lo explica así para sus plugins, y por eso `claude plugin eval` repite cada caso sin el plugin y muestra las dos notas y su diferencia ([Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)).
+
+La misma comparación sirve para un sistema de diseño: la tarea se hace con tu documentación y tus instrucciones, y otra vez sin ellas. La diferencia es lo que aporta tu trabajo. Cómo montarla está en [Diseñar evaluaciones](/evaluation/design-evals#la-comparación-sin-el-sistema).
+
 ## Cuándo evaluar
 
 <Callout variant="recommendation">
 
-- Al terminar el piloto, para tener la línea de base.
+- Al terminar el piloto, con el sistema y sin él, para tener la línea de base.
 - Después de cada versión del sistema, o de un cambio grande en `AGENTS.md` o en las skills.
 - Al cambiar de modelo o de herramienta.
 
@@ -60,11 +67,12 @@ Si la puntuación baja, mira primero la documentación del componente que falló
 ## En resumen
 
 - Una prueba suelta no dice si el sistema funciona: hace falta un conjunto fijo de tareas, repetido.
-- Tarea, intento, evaluador, transcripción y resultado son el vocabulario de una evaluación.
 - Las evaluaciones de capacidad miden lo que quieres mejorar; las de regresión, lo que no quieres romper.
+- Comparar cada tarea con el sistema y sin él dice cuánto aporta el sistema.
 
 </Takeaways>
 
 ## Fuentes
 
-- [Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)

@@ -3,10 +3,10 @@ title: Servidores MCP
 meta_title: "Conectar los servidores MCP de Figma y Storybook a Claude Code"
 description: Qué es un servidor MCP, cómo conectar el de Figma y el de Storybook a Claude Code y cómo compartir la configuración con el equipo.
 nav_title: Servidores MCP
-lastReviewed: 2026-11-01
+lastReviewed: 2026-12-29
 ---
 
-Un servidor MCP da al agente acceso en vivo a una herramienta. Con el de Figma, el agente lee tus diseños, tus variables y tus conexiones de Code Connect; con el de Storybook, tus componentes y sus props. Esta página explica cómo conectarlos a Claude Code.
+Un servidor MCP da al agente acceso en vivo a una herramienta. Con el de Figma, el agente lee tus diseños, tus variables y tus conexiones de Code Connect; con el de Storybook, tus componentes y sus props, aunque Storybook recomienda ahora otra vía, sus skills. Esta página explica cómo conectarlos a Claude Code.
 
 **En esta página**
 
@@ -22,7 +22,7 @@ El Model Context Protocol es un estándar abierto para conectar herramientas de 
 
 ## El servidor de Figma
 
-Figma recomienda el servidor remoto, en `https://mcp.figma.com/mcp`: no necesita la aplicación de escritorio y tiene el conjunto de funciones más amplio. El servidor de escritorio queda para necesidades concretas de organizaciones ([Figma: Guide to the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)).
+Figma recomienda el servidor remoto, en `https://mcp.figma.com/mcp`: no necesita la aplicación de escritorio y tiene todas las funciones, como escribir en el lienzo ([Figma: Get started with the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)). Cuántas veces puedes llamarlo depende del plan y del asiento ([Requisitos](/start-here/requirements#figma)).
 
 Hay tres formas de conectarlo a Claude Code. Figma documenta dos ([Figma: Remote server installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)):
 
@@ -52,7 +52,7 @@ Si además tienes Figma con el plugin o a mano, Claude Code se conecta una sola 
 
 ## El servidor de Storybook
 
-Con el servidor de desarrollo de Storybook en marcha y el addon instalado ([Storybook y su MCP](/design-to-code/storybook-mcp)), el servidor está en `http://localhost:6006/mcp`. Se añade a Claude Code igual que cualquier servidor HTTP ([Claude Code: MCP](https://code.claude.com/docs/en/mcp)):
+Si instalaste las skills de Storybook, no necesitas este servidor: dan las mismas capacidades y Storybook recomienda no tener las dos vías a la vez ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)). Si prefieres el MCP, con el servidor de desarrollo de Storybook en marcha y el addon instalado ([Storybook para agentes](/design-to-code/storybook-mcp#el-servidor-mcp)), está en `http://localhost:6006/mcp`. Se añade a Claude Code igual que cualquier servidor HTTP ([Claude Code: MCP](https://code.claude.com/docs/en/mcp)):
 
 ```bash filename="Terminal"
 claude mcp add --transport http storybook http://localhost:6006/mcp
@@ -76,7 +76,7 @@ claude mcp add --transport http storybook --scope project http://localhost:6006/
 
 <Callout variant="recommendation">
 
-En el repositorio del sistema de diseño, guarda Storybook en el ámbito de proyecto, porque es parte del repositorio. El de Figma, con el plugin, en el ámbito de usuario o con el conector: cada persona inicia sesión con su propia cuenta de Figma. Si ya usas Figma en claude.ai, el conector te ahorra otra conexión; si quieres también las skills de Figma, instala el plugin.
+En el repositorio del sistema de diseño, si usas el MCP de Storybook, guárdalo en el ámbito de proyecto, porque es parte del repositorio. El de Figma, con el plugin, en el ámbito de usuario o con el conector: cada persona inicia sesión con su propia cuenta de Figma. Si ya usas Figma en claude.ai, el conector te ahorra otra conexión; si quieres también las skills de Figma, instala el plugin.
 
 </Callout>
 
@@ -84,7 +84,7 @@ En el repositorio del sistema de diseño, guarda Storybook en el ámbito de proy
 
 ## En resumen
 
-- El servidor MCP de Figma da acceso en vivo a diseños, variables y Code Connect; el de Storybook, a componentes y props.
+- El servidor MCP de Figma da acceso en vivo a diseños, variables y Code Connect; el de Storybook, a componentes y props, si no usas sus skills.
 - Figma recomienda el servidor remoto, instalado con el plugin de Figma para tener también sus skills; con una cuenta de claude.ai, también llega como conector.
 - El ámbito de proyecto guarda la configuración en `.mcp.json` para todo el equipo.
 
@@ -94,5 +94,6 @@ En el repositorio del sistema de diseño, guarda Storybook en el ámbito de proy
 
 - [Claude Code: Overview](https://code.claude.com/docs/en/overview)
 - [Claude Code: Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)
-- [Figma: Guide to the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)
+- [Figma: Get started with the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)
 - [Figma: Remote server installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
+- [Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)

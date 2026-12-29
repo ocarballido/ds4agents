@@ -112,7 +112,7 @@ El script lee el frontmatter de forma simple, línea a línea: entiende las list
 
    El script no tiene dependencias, así que el workflow no necesita `npm ci`. Si añades una librería de YAML, pon `- run: npm ci` antes de la comprobación.
 
-5. Lee el resultado. Si todo está bien, el script escribe "Documentación sin errores". Si no, escribe un error por línea, como `text-field.md: status stable sin "tokens"`, y termina con código de salida 1. GitHub Actions marca el paso como fallido o correcto según ese código ([GitHub Docs: Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)), y el pull request muestra la comprobación como fallida. Si la rama está protegida y exige esa comprobación, el pull request no se puede fusionar hasta que pase ([GitHub Docs: About status checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks)).
+5. Lee el resultado. Si todo está bien, el script escribe "Documentación sin errores". Si no, escribe un error por línea, como `text-field.md: status stable sin "tokens"`, y termina con código de salida 1. GitHub Actions marca el paso como fallido o correcto según ese código ([GitHub Docs: Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)), y el pull request muestra la comprobación como fallida. Si la rama está protegida y exige esa comprobación, el pull request no se puede fusionar hasta que pase ([GitHub Docs: About status checks](https://docs.github.com/en/pull-requests/reference/status-checks)).
 
 ## Revisar las instrucciones para agentes
 
@@ -141,6 +141,6 @@ Haz esa revisión al publicar cada versión del sistema. Y añade al proceso de 
 - [GitHub Docs: Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 - [GitHub Docs: Building and testing Node.js](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)
 - [GitHub Docs: Workflow syntax for GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
-- [GitHub Docs: About status checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks)
+- [GitHub Docs: About status checks](https://docs.github.com/en/pull-requests/reference/status-checks)
 - [actions/checkout](https://github.com/actions/checkout)
 - [actions/setup-node](https://github.com/actions/setup-node)

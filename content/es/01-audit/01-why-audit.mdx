@@ -20,11 +20,11 @@ Antes de documentar un sistema para un agente, hay que saber qué contiene de ve
 
 Cuando un agente busca un componente, no sabe cuál prefiere tu equipo. Si encuentra `Button` y `LegacyButton`, y nada dice que el segundo está obsoleto, los dos le parecen igual de válidos.
 
-Las herramientas ya dan forma a esta idea. Storybook recomienda excluir de su manifiesto para agentes las historias que muestran antipatrones y las páginas de componentes obsoletos ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)). DTCG tiene una propiedad `$deprecated` para marcar un token como obsoleto ([Format Module: Deprecated](https://www.designtokens.org/TR/2025.10/format/#deprecated)). Las dos parten del mismo problema: lo obsoleto que no está marcado se usa.
+Las herramientas ya dan forma a esta idea. Storybook recomienda excluir de su manifiesto para agentes las historias que muestran antipatrones y las páginas de componentes obsoletos ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)). DTCG tiene una propiedad `$deprecated` para marcar un token como obsoleto ([Format Module: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)). Las dos parten del mismo problema: lo obsoleto que no está marcado se usa.
 
 ## Más contexto no es mejor contexto
 
-Un agente no lee el sistema entero cada vez. Trabaja con una ventana de contexto limitada, y Anthropic describe ese contexto como un recurso finito, con rendimientos decrecientes: cada dato que entra consume parte de la atención del modelo ([Anthropic: Effective context engineering for AI agents](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents)). Storybook lo dice desde el lado de los componentes: poco contexto impide al agente usar bien los componentes, pero demasiado contexto irrelevante también empeora su rendimiento ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)).
+Un agente no lee el sistema entero cada vez. Trabaja con una ventana de contexto limitada, y Anthropic describe ese contexto como un recurso finito, con rendimientos decrecientes: cada dato que entra consume parte de la atención del modelo ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). Storybook lo dice desde el lado de los componentes: poco contexto impide al agente usar bien los componentes, pero demasiado contexto irrelevante también empeora su rendimiento ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)).
 
 La consecuencia práctica: documentar los cuarenta componentes con el mismo detalle no ayuda. Ayuda saber cuáles importan, documentar bien esos y marcar el resto.
 
@@ -67,5 +67,5 @@ Audita el código además de Figma, aunque tu trabajo sea de diseño. El agente 
 ## Fuentes
 
 - [Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)
-- [Design Tokens Format Module 2025.10: Deprecated](https://www.designtokens.org/TR/2025.10/format/#deprecated)
-- [Anthropic: Effective context engineering for AI agents](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Design Tokens Format Module 2025.10: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)

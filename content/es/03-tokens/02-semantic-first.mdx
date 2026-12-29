@@ -24,7 +24,7 @@ Un sistema de tokens suele tener dos o tres capas: valores, intenciones y, a vec
 | Semántico | Para qué se usa | `color.action.primary`, `space.inset.md` | Sí |
 | Componente | Una decisión de un componente | `button.primary.background` | Solo dentro de ese componente |
 
-DesignToken101 explica las capas y cómo se relacionan con alias ([DesignToken101: Las capas](https://designtokens101.com/relations/layers)). En DTCG, un alias se escribe con llaves y siempre apunta al `$value` del token de destino: `"$value": "{color.blue.600}"` ([Format Module: Curly brace syntax](https://www.designtokens.org/TR/2025.10/format/#curly-brace-syntax-token-references)).
+DesignToken101 explica las capas y cómo se relacionan con alias ([DesignToken101: Las capas](https://designtokens101.com/relations/layers)). En DTCG, un alias se escribe con llaves y siempre apunta al `$value` del token de destino: `"$value": "{color.blue.600}"` ([Format Module: Curly brace syntax](https://www.designtokens.org/tr/2025.10/format/#curly-brace-syntax-token-references)).
 
 ## La regla para el agente
 
@@ -59,7 +59,7 @@ En el [capítulo 7](/evaluation/rubric) usamos estas búsquedas para puntuar lo 
 
 ## Los tokens obsoletos
 
-DTCG permite marcar un token como obsoleto con `$deprecated`: `true`, `false` o un texto que explica el motivo ([Format Module: Deprecated](https://www.designtokens.org/TR/2025.10/format/#deprecated)). El texto es lo que el agente necesita para saber qué usar en su lugar:
+DTCG permite marcar un token como obsoleto con `$deprecated`: `true`, `false` o un texto que explica el motivo ([Format Module: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)). El texto es lo que el agente necesita para saber qué usar en su lugar:
 
 ```json filename="tokens/semantic.tokens.json (fragmento)"
 {
@@ -91,8 +91,8 @@ No hemos comprobado si Figma exporta o importa `$deprecated` en las variables. S
 
 ## Fuentes
 
-- [Design Tokens Format Module 2025.10: Curly brace syntax](https://www.designtokens.org/TR/2025.10/format/#curly-brace-syntax-token-references)
-- [Design Tokens Format Module 2025.10: Deprecated](https://www.designtokens.org/TR/2025.10/format/#deprecated)
+- [Design Tokens Format Module 2025.10: Curly brace syntax](https://www.designtokens.org/tr/2025.10/format/#curly-brace-syntax-token-references)
+- [Design Tokens Format Module 2025.10: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)
 - [Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)
 - [DesignToken101: Las capas](https://designtokens101.com/relations/layers)
 - [DesignToken101: La colección completa](https://designtokens101.com/primitives/primitives-collection)

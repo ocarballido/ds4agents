@@ -3,7 +3,7 @@ title: CLAUDE.md y AGENTS.md
 meta_title: "CLAUDE.md y AGENTS.md para un sistema de diseño: instrucciones para agentes de IA"
 description: Qué escribir en el archivo de instrucciones que un agente lee al empezar, cómo se relacionan CLAUDE.md y AGENTS.md y una plantilla para un repositorio de sistema de diseño.
 nav_title: CLAUDE.md y AGENTS.md
-lastReviewed: 2026-10-20
+lastReviewed: 2026-12-29
 ---
 
 El archivo de instrucciones es lo primero que lee un agente de código en tu repositorio. Claude Code lee `CLAUDE.md`; la mayoría de los demás agentes, `AGENTS.md`. Esta página explica qué poner en él y cómo tener un solo archivo para todos.
@@ -16,6 +16,7 @@ El archivo de instrucciones es lo primero que lee un agente de código en tu rep
 - [Qué escribir y qué no](#qué-escribir-y-qué-no)
 - [La plantilla](#la-plantilla)
 - [Reglas por ruta](#reglas-por-ruta)
+- [Revisar las instrucciones](#revisar-las-instrucciones)
 - [En resumen](#en-resumen)
 
 ## CLAUDE.md
@@ -28,7 +29,7 @@ El archivo de instrucciones es lo primero que lee un agente de código en tu rep
 
 ## Un archivo para todos los agentes
 
-Claude Code puede leer `AGENTS.md` directamente cuando no hay ningún `CLAUDE.md` en la carpeta de trabajo ni por encima. Si hay los dos, por defecto lee solo `CLAUDE.md`. Para compartir un único archivo, Claude Code propone un `CLAUDE.md` que importe `AGENTS.md` con `@AGENTS.md`, seguido de las instrucciones propias de Claude ([Claude Code: Memory](https://code.claude.com/docs/en/memory)):
+Claude Code puede leer `AGENTS.md` directamente, desde la versión 2.1.277, cuando no hay ningún `CLAUDE.md` ni `CLAUDE.local.md` en la carpeta de trabajo ni por encima. Si hay los dos, por defecto lee solo `CLAUDE.md`. Para compartir un único archivo, Claude Code propone un `CLAUDE.md` que importe `AGENTS.md` con `@AGENTS.md`, seguido de las instrucciones propias de Claude ([Claude Code: Memory](https://code.claude.com/docs/en/memory)):
 
 ```markdown filename="CLAUDE.md"
 @AGENTS.md
@@ -62,7 +63,7 @@ Este repositorio contiene el sistema de diseño Acme: tokens, componentes React 
 ## Reglas no negociables
 1. Usa solo componentes de `src/components`. Si lo que necesitas no existe, para y dilo; no lo crees.
 2. Nunca escribas valores literales de color, espaciado, radio o tipografía. Usa tokens semánticos.
-3. Nunca inventes props. Compruébalas en `docs/components/<nombre>.md` o con el MCP de Storybook.
+3. Nunca inventes props. Compruébalas en `docs/components/<nombre>.md` o con la skill `/component-docs` de Storybook.
 4. No uses componentes con `status: deprecated`. Usa el de su campo `replaced_by`.
 5. Accesibilidad WCAG 2.2 AA: contraste, etiquetas y foco visible.
 
@@ -81,11 +82,11 @@ Este repositorio contiene el sistema de diseño Acme: tokens, componentes React 
 
 ## Comandos
 - `npm run tokens`: genera los tokens
-- `npm run storybook`: Storybook, con su MCP en `http://localhost:6006/mcp`
+- `npm run storybook`: Storybook
 - `npm run validate:docs`: valida la documentación
 ```
 
-La plantilla tiene unas 30 líneas. Las reglas apuntan a los documentos; no los copian.
+La plantilla tiene unas 30 líneas. Las reglas apuntan a los documentos; no los copian. Si instalas las skills de Storybook, su propia sección se añade a este archivo ([Storybook para agentes](/design-to-code/storybook-mcp#las-skills)); si no usas Storybook, quita las dos líneas que lo nombran.
 
 ## Reglas por ruta
 
@@ -102,6 +103,19 @@ paths:
 - Las historias de antipatrones llevan tags: ['!manifest'].
 ```
 
+## Revisar las instrucciones
+
+Las instrucciones también caducan. Claude Code tiene dos comandos que ayudan a encontrar qué sobra:
+
+- **`/doctor prompt-audit`** busca instrucciones desfasadas o que se contradicen. Lo explicamos en [Validar la documentación](/documentation/validate-docs#revisar-las-instrucciones-para-agentes).
+- **`/skill-doctor`** muestra cuánto contexto ocupa cada skill y cuánto se usa. Necesita la versión 2.1.252 o posterior ([Claude Code: Commands](https://code.claude.com/docs/en/commands)).
+
+<Callout variant="recommendation">
+
+Ejecuta los dos con cada versión del sistema y al cambiar de modelo. Sirven para encontrar qué revisar: la regla correcta sigue siendo la de `docs/`.
+
+</Callout>
+
 <Takeaways>
 
 ## En resumen
@@ -115,4 +129,5 @@ paths:
 ## Fuentes
 
 - [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Claude Code: Commands](https://code.claude.com/docs/en/commands)
 - [AGENTS.md](https://agents.md/)

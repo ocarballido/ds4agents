@@ -1,9 +1,9 @@
 ---
 title: Una fuente, varios destinos
 meta_title: "Publicar la documentación de un sistema de diseño en Figma, Claude y el repositorio"
-description: Cómo publicar la misma documentación Markdown en las guidelines de Figma, en Code Connect, en el repositorio, en Claude y en Storybook sin mantener copias distintas.
+description: Cómo publicar la misma documentación Markdown en las guidelines de Figma, en Code Connect, en el repositorio, en Claude, en Storybook y en un DESIGN.md sin mantener copias distintas.
 nav_title: Una fuente, varios destinos
-lastReviewed: 2026-11-01
+lastReviewed: 2026-12-29
 ---
 
 Cada herramienta lee las reglas del sistema en un sitio distinto: el agente de Figma, en las guidelines; Claude Code, en el repositorio; Claude Design, en el sistema de diseño de Claude. Si escribes una versión para cada una, acabarán diciendo cosas distintas. Esta página propone escribir una vez y publicar en cada destino.
@@ -14,6 +14,7 @@ Cada herramienta lee las reglas del sistema en un sitio distinto: el agente de F
 - [La carpeta docs como fuente](#la-carpeta-docs-como-fuente)
 - [Qué va a cada destino](#qué-va-a-cada-destino)
 - [Generar las guidelines de Figma](#generar-las-guidelines-de-figma)
+- [DESIGN.md, un destino más](#designmd-un-destino-más)
 - [En resumen](#en-resumen)
 
 ## Los destinos
@@ -24,9 +25,10 @@ Cada herramienta lee las reglas del sistema en un sitio distinto: el agente de F
 | Instrucciones de Code Connect | Agentes que leen el diseño por el servidor MCP | Una por conexión de Code Connect UI | [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/) |
 | `CLAUDE.md` o `AGENTS.md` | Claude Code y otros agentes de código, en cada sesión | Menos de 200 líneas por archivo, según Claude Code | [Claude Code: Memory](https://code.claude.com/docs/en/memory) |
 | Skills | Claude Code, cuando la tarea coincide | `SKILL.md` de menos de 500 líneas | [Claude Code: Skills](https://code.claude.com/docs/en/skills) |
-| Sistema de diseño en Claude | Claude Design, en los chats, en Artifacts y en Claude Code | En beta; es un artifact que se crea desde un chat, o con `/design-sync` y moviéndolo después desde claude.ai/design | [Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design) |
+| Sistema de diseño en Claude | Claude Design, en los chats, en Artifacts y en Claude Code | En beta; es un artifact que se crea desde un chat o se publica con `/design-sync` desde el repositorio | [Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design) |
 | Conocimiento de un Project | Los chats de ese Project | Se usa en todos sus chats | [Claude Help: Projects](https://support.claude.com/en/articles/9519177) |
-| Documentación MDX de Storybook | Agentes conectados al MCP de Storybook | Solo lo escrito en el MDX | [Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices) |
+| Documentación MDX de Storybook | Agentes que consultan Storybook, con sus skills o su MCP | Solo lo escrito en el MDX | [Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices) |
+| `DESIGN.md` | Los agentes que admitan el formato | En versión alfa; tokens en YAML y texto en Markdown | [DESIGN.md](https://github.com/google-labs-code/design.md) |
 
 <Flow caption="La carpeta docs como fuente única de las reglas, publicada en cada destino.">
   <FlowGroup title="Fuente" meta="Repositorio">
@@ -53,15 +55,15 @@ La fuente es la carpeta `docs/` del repositorio, porque es el único sitio con h
 - **Guidelines de Figma:** las reglas que afectan al diseño (fundamentos, antipatrones, patrones), agrupadas en pocos archivos. No las props: el agente de Figma trabaja con los componentes de la librería, no con el código.
 - **Instrucciones de Code Connect:** solo con Code Connect UI, dos o tres líneas por componente con lo que un agente de código necesita al implementarlo, sacadas de la sección Reglas de su documento. Lo vemos en [Instrucciones para el MCP](/design-to-code/mcp-instructions).
 - **`CLAUDE.md` o `AGENTS.md`:** las reglas que valen siempre y un mapa de la carpeta `docs/`, no los documentos enteros. Claude Code permite importar archivos con `@ruta`, pero los archivos importados se cargan al empezar la sesión y no reducen el coste de contexto ([Claude Code: Memory](https://code.claude.com/docs/en/memory)). Mejor enlazar las rutas y dejar que el agente abra lo que necesite ([capítulo 6](/agent-layer/progressive-disclosure)).
-- **Sistema de diseño en Claude:** el repositorio con los componentes y la documentación, como una de sus fuentes. Si los componentes son de React, `/design-sync` desde Claude Code lee los tokens y los componentes directamente ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)) y los sube a claude.ai/design, desde donde se mueven a Claude ([Claude Code: Commands](https://code.claude.com/docs/en/commands)). Lo vemos en [Sistemas de diseño en Claude](/agent-layer/claude-design).
-- **Storybook:** si usas su MCP, el manifiesto de documentación solo recoge lo que está escrito en los archivos MDX, no valores importados de otros archivos ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)).
+- **Sistema de diseño en Claude:** si los componentes son de React, `/design-sync` desde Claude Code lee los tokens y los componentes del repositorio y publica el sistema en Claude. Para cambiarlo, se cambia el código y se repite `/design-sync`, porque su página es de solo lectura ([Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)). Lo vemos en [Sistemas de diseño en Claude](/agent-layer/claude-design).
+- **Storybook:** el manifiesto de documentación solo recoge lo que está escrito en los archivos MDX, no valores importados de otros archivos ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)).
 
 ## Generar las guidelines de Figma
 
-Mientras las guidelines estén en beta, los archivos se suben a mano ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)). Un script puede prepararlos desde `docs/` y comprobar el tamaño:
+Las guidelines se pueden gestionar desde un agente con el servidor MCP de Figma: añadir, editar y borrar archivos, también varios a la vez ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)). Un script puede prepararlos desde `docs/` y comprobar el tamaño:
 
 ```js filename="scripts/build-figma-guidelines.mjs"
-// Junta docs/ en los archivos que se suben a Figma (Library → Manage guidelines…).
+// Junta docs/ en los archivos de guidelines que se suben a Figma (Assets → Library → Guidelines).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -89,19 +91,50 @@ console.log(`Guidelines: ${(total / 1024).toFixed(1)} KB`);
 if (total > 100 * 1024) process.exitCode = 1; // Figma recomienda menos de 100 KB
 ```
 
-El script es un ejemplo: ajusta los grupos a tu carpeta `docs/`. Lo importante es el orden de trabajo: se cambia `docs/`, se genera, se sube.
+El script es un ejemplo: ajusta los grupos a tu carpeta `docs/`. Lo importante es el orden de trabajo: se cambia `docs/`, se genera, se sube y se publica la librería.
 
 Para usarlo:
 
 1. Guárdalo en `scripts/` del repositorio de la librería y ejecútalo desde la raíz, con `node scripts/build-figma-guidelines.mjs` o con `npm run docs:figma` si lo dejas como comando del proyecto. Los pasos son los mismos que los del [script de validación](/documentation/validate-docs#cómo-ejecutarlo).
 2. El script escribe los archivos en `dist/figma-guidelines/` y el tamaño total. Si pasa de 100 KB, termina con código de salida 1.
-3. Sube esos archivos a mano en Figma, desde **Library → Manage guidelines…**, mientras las guidelines estén en beta ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+3. Pide a tu agente, conectado al servidor MCP de Figma, que sustituya las guidelines de la librería por esos archivos. También puedes subirlos a mano, desde **Assets → Library → Guidelines**.
+4. Revisa los cambios en Figma y publica la librería: el agente de Figma no usa las guidelines nuevas hasta que se publican ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+
+```text filename="Prompt para subir las guidelines"
+Con el MCP de Figma, actualiza las guidelines de la librería <enlace de Figma>
+con los archivos de dist/figma-guidelines/. Antes de cambiar nada, enséñame
+qué archivos se añaden, cuáles se sustituyen y cuáles sobran.
+No publiques la librería: la reviso y la publico yo.
+```
 
 <Callout variant="recommendation">
+
+Deja la publicación para una persona. Publicar la librería envía también los demás cambios pendientes (componentes, variables y estilos), y es el último momento para leer lo que va a seguir el agente de Figma. Todavía no hemos probado esta subida con nuestro sistema: las guidelines del piloto se subieron a mano.
 
 Añade `dist/` a `.gitignore`. Los archivos de `dist/figma-guidelines/` se generan desde `docs/`, y si los guardas en el repositorio tendrás dos copias de cada regla.
 
 </Callout>
+
+## DESIGN.md, un destino más
+
+`DESIGN.md` es un formato abierto de Google Labs para describir una identidad visual a los agentes de código en un solo archivo: los tokens, en YAML, y el porqué de cada uno, en Markdown. Está en versión alfa ([DESIGN.md](https://github.com/google-labs-code/design.md)). Se usa ya en proyectos públicos: un artículo publicado en arXiv, con datos de octubre de 2026, encontró 36.906 archivos válidos en 15.794 repositorios de GitHub ([arXiv: DesignSpecs](https://arxiv.org/abs/2611.17713)).
+
+Qué cubre y qué no ([DESIGN.md](https://github.com/google-labs-code/design.md)):
+
+- **Cubre** color, tipografía, espaciado, radios y movimiento, y apartados de texto en un orden fijo: Overview, Colors, Typography, Layout, Components o Do's and Don'ts, entre otros.
+- **De los componentes, los datos son solo del aspecto:** propiedades como el fondo, el color del texto, el radio o el relleno. No hay un campo para sus props: lo demás va en texto libre o en archivos enlazados.
+
+<Callout variant="recommendation">
+
+Si tus herramientas leen `DESIGN.md`, trátalo como un destino: un resumen que se genera desde `docs/` y los tokens, no una segunda fuente. Si lo escribes a mano, repetirás los valores de los tokens y las reglas en otro archivo. Para un sistema con componentes en código, `AGENTS.md` y `docs/` dan más, porque llevan las props, los estados y los patrones en documentos que un script puede validar. No afirmamos qué herramientas lo leen: compruébalo en la documentación de la tuya. Nuestro piloto no lo usa.
+
+</Callout>
+
+La línea de comandos del proyecto comprueba el archivo, las referencias entre tokens y el contraste de los componentes:
+
+```bash filename="Terminal"
+npx @google/design.md lint DESIGN.md
+```
 
 <Takeaways>
 
@@ -109,7 +142,7 @@ Añade `dist/` a `.gitignore`. Los archivos de `dist/figma-guidelines/` se gener
 
 - Cada herramienta lee las reglas en un sitio distinto, con límites distintos.
 - La carpeta `docs/` del repositorio es la única fuente; los destinos se generan o la enlazan.
-- Las guidelines de Figma se pueden generar con un script que respete el límite de tamaño.
+- Un script genera las guidelines de Figma, un agente las sube por MCP y una persona publica la librería.
 
 </Takeaways>
 
@@ -120,6 +153,8 @@ Añade `dist/` a `.gitignore`. Los archivos de `dist/figma-guidelines/` se gener
 - [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 - [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills)
 - [Claude Help: Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
-- [Claude Code: Commands](https://code.claude.com/docs/en/commands)
+- [Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)
 - [Claude Help: How can I create and manage projects](https://support.claude.com/en/articles/9519177)
 - [Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)
+- [DESIGN.md](https://github.com/google-labs-code/design.md)
+- [arXiv: DesignSpecs, A DESIGN.md Dataset of Visual Design Specifications for AI Agents](https://arxiv.org/abs/2611.17713)

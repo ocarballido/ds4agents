@@ -1,12 +1,12 @@
 ---
 title: Sistemas de diseño en Claude
 meta_title: "Crear y mantener un sistema de diseño en Claude con Claude Design"
-description: Cómo crear tu sistema de diseño como artifact en Claude, desde un chat o con /design-sync desde Claude Code, para que Claude Design lo aplique a cada diseño, y cómo mantenerlo al día.
+description: Cómo crear tu sistema de diseño como artifact en Claude, desde un chat o con /design-sync desde Claude Code, para que Claude Design lo aplique a cada diseño, y cómo mantenerlo al día desde el repositorio.
 nav_title: Sistemas de diseño en Claude
-lastReviewed: 2026-11-01
+lastReviewed: 2026-12-29
 ---
 
-Claude Design forma parte de Claude: crea diseños, prototipos y presentaciones desde un chat, desde la pestaña Artifacts o desde Claude Code. Con tu sistema de diseño creado en Claude, lo aplica a todo lo que genera. Sin él, Anthropic advierte que el resultado es funcional pero genérico.
+Claude Design forma parte de Claude: crea diseños, prototipos y otros recursos visuales desde un chat, desde la pestaña Artifacts o desde Claude Code. Con tu sistema de diseño creado en Claude, lo aplica a todo lo que genera. Sin él, Anthropic advierte que el resultado es funcional pero genérico.
 
 **En esta página**
 
@@ -14,10 +14,10 @@ Claude Design forma parte de Claude: crea diseños, prototipos y presentaciones 
 - [El sistema de diseño como artifact](#el-sistema-de-diseño-como-artifact)
 - [Por qué el sistema va primero](#por-qué-el-sistema-va-primero)
 - [Cómo se crea el sistema](#cómo-se-crea-el-sistema)
-- [Con /design-sync, en dos pasos](#con-design-sync-en-dos-pasos)
+- [Publicarlo con /design-sync](#publicarlo-con-design-sync)
 - [Comprobarlo con un diseño de prueba](#comprobarlo-con-un-diseño-de-prueba)
 - [Mantenerlo al día](#mantenerlo-al-día)
-- [Si aún usas la web independiente](#si-aún-usas-la-web-independiente)
+- [Si tu sistema viene de la web independiente](#si-tu-sistema-viene-de-la-web-independiente)
 - [En resumen](#en-resumen)
 
 ## Claude Design dentro de Claude
@@ -25,101 +25,110 @@ Claude Design forma parte de Claude: crea diseños, prototipos y presentaciones 
 Claude Design es una plantilla de artifacts para crear diseños, prototipos interactivos y otros recursos visuales conversando con Claude. Está en los planes Free, Pro, Max, Ultra, Team y Enterprise, y se puede usar en varios sitios ([Claude Help: Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)):
 
 - **En un chat:** pide un diseño o elige **Output → Design** en la caja de mensajes.
-- **En la pestaña Artifacts:** empieza desde una plantilla de diseño.
-- **En Claude Code:** `/design` crea, edita y sincroniza diseños, en el escritorio o en la terminal, y `/design-sync` sube tu sistema de diseño.
-- **En las apps de iOS y Android:** puedes pedir un diseño y revisarlo después, pero los ajustes de uso compartido no se cambian desde ellas.
+- **En la pestaña Artifacts:** empieza desde una plantilla de diseño. En algunas cuentas, la página se llama "Your library".
+- **En Claude Code:** `/design` crea un diseño, en el escritorio o en la terminal, y `/design-sync` publica tu sistema de diseño en Claude.
+- **En las apps de iOS y Android:** puedes pedir un diseño, verlo y editarlo, pero los ajustes de uso compartido no se cambian desde ellas.
 
 Claude comprueba su resultado contra tu sistema de diseño antes de mostrártelo, y un diseño terminado se puede pasar a Claude Code para convertirlo en software ([Claude Help: Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)).
 
-En Team y Enterprise, los artifacts tienen que estar activados: sin ellos no se pueden crear diseños ni mover sistemas ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-migrate-from-standalone-claude-design-to-claude)).
+En Team y Enterprise, los artifacts tienen que estar activados: sin ellos no se pueden crear diseños ni mover sistemas ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)).
 
 ## El sistema de diseño como artifact
 
-Un sistema de diseño reúne colores, tipografía, componentes y patrones de maquetación para que Claude los aplique a cada diseño y presentación nuevos. Cada sistema se convierte en un artifact que Claude puede usar en cualquier chat, también en Claude Code ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
+Un sistema de diseño reúne colores, tipografía, componentes y patrones de maquetación para que Claude los aplique a cada diseño y presentación nuevos. Es un artifact que Claude puede usar en cualquier chat, también en Claude Code ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
 
-- **Disponibilidad:** en beta en Pro, Max, Ultra, Team y Enterprise. Viene activado en Pro, Max, Ultra y Team; en Enterprise, un propietario lo activa en **Organization settings → Artifacts**. La web independiente, claude.ai/design, tiene su propio ajuste ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
-- **Dónde aparece:** en el menú de sistema de diseño al crear diseños y presentaciones. La lista completa está en **Settings → Capabilities**, con **Manage** junto a **Design systems**, o en **Settings → Design systems** si no aparece allí ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
-- **Sistema por defecto:** los propietarios pueden fijar el de la organización desde esa lista, con **Set as default** en el menú del sistema ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-migrate-from-standalone-claude-design-to-claude)). En Enterprise, los administradores pueden reservar a ciertas personas publicar, fijar el sistema por defecto y borrar sistemas ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
+- **Disponibilidad:** en beta en Pro, Max, Ultra, Team y Enterprise. Viene activado en Pro, Max, Ultra y Team; en Enterprise, un propietario lo activa en **Organization settings → Artifacts** ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
+- **Dónde aparece:** la lista completa está en **Settings → Capabilities**, con **Manage** junto a **Design systems**, o en **Settings → Design systems** si no aparece allí ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
+- **Compartirlo y fijarlo por defecto:** en Team y Enterprise, solo un Owner o el Primary Owner puede compartir un sistema con toda la organización o fijarlo como sistema por defecto. Para fijarlo, antes tiene que estar compartido con toda la organización ([Claude Help: Artifacts admin guide](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans)).
 
 ## Por qué el sistema va primero
 
-La guía de Anthropic para administradores recomienda que diseñadores de marca y de producto configuren el sistema de diseño antes de abrir Claude Design al equipo. Sin él, el equipo obtiene resultados funcionales pero genéricos. La misma guía propone un despliegue por fases, empezando por dos a cuatro diseñadores de confianza que preparan el sistema ([Claude Help: Claude Design admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans)).
+La guía de Anthropic para administradores recomienda que un diseñador con experiencia configure el sistema de diseño antes de abrir Claude Design al equipo. Sin él, el equipo obtiene resultados funcionales pero genéricos. La misma guía propone un despliegue por fases, empezando por dos a cuatro diseñadores de confianza que preparan el sistema ([Claude Help: Claude Design admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans)).
 
 ## Cómo se crea el sistema
 
-Hay tres formas ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)):
+Hay dos formas de crearlo ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)):
 
-| Forma | Cuándo | Qué hace |
-|---|---|---|
-| Desde un chat | Sistemas de marca | Claude lo construye a partir de tus apps conectadas, archivos, Figma, presentaciones, logotipos y fuentes tipográficas |
-| `/design-sync` en Claude Code | Sistemas que ya existen como componentes de React | Lee los tokens y los componentes directamente; funciona mejor con sistemas de producto en código |
-| Mover desde la web independiente | Sistemas que están en claude.ai/design | Los trae a Claude; después, Claude puede ordenarlos con **Let Claude clean it up** |
+| Forma | Cuándo | Qué hace | Cómo se cambia después |
+|---|---|---|---|
+| Desde un chat | Sistemas de marca | Claude lo construye a partir de tus apps conectadas, archivos, Figma, presentaciones, logotipos y fuentes tipográficas | En su página o pidiéndoselo a Claude |
+| `/design-sync` en Claude Code | Sistemas que ya existen como componentes de React | Lee los tokens y los componentes directamente; funciona mejor con sistemas de producto en código | En el código, y se repite `/design-sync`: la página es de solo lectura |
 
 Anthropic recomienda incluir ejemplos reales, como una página terminada, y añadir más material si la primera extracción no capta bien tu marca.
 
 <Callout variant="recommendation">
 
-Si tienes el repositorio preparado con los capítulos anteriores, usa `/design-sync` desde Claude Code: Claude lee los tokens y componentes reales, y tu `AGENTS.md` y tu carpeta `docs/` están en el mismo repositorio ([Por qué Markdown](/documentation/why-markdown#la-carpeta-docs)). Si además quieres recoger la marca, completa el sistema desde un chat con uno o dos diseños terminados de tu producto.
+Si tienes el repositorio preparado con los capítulos anteriores, usa `/design-sync`. El repositorio sigue siendo la única fuente y el sistema de Claude es un destino más, que se genera y no se edita ([Una fuente, varios destinos](/documentation/one-source-many-channels)). Usa el chat si tu sistema no está en React o si es solo de marca.
 
 </Callout>
 
-## Con /design-sync, en dos pasos
+## Publicarlo con /design-sync
 
-`/design-sync` no crea el sistema directamente en Claude: lo sube a la web independiente, claude.ai/design, que cierra el 14 de diciembre de 2026 ([Claude Code: Commands](https://code.claude.com/docs/en/commands)). Para tenerlo en Claude hay dos pasos:
+`/design-sync` publica en Claude los componentes de un sistema de diseño en React, como un artifact de tipo Design System. Se ejecuta en Claude Code, dentro del repositorio, y puede llevar un nombre ([Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)):
 
-1. **Súbelo con `/design-sync`.** Antes, `/design-login` autoriza el acceso con tu cuenta de claude.ai; es el inicio de sesión de la web independiente, y se ejecuta cuando `/design-sync` lo pide. Después, `/design-sync` convierte el sistema de React del repositorio y lo sube; puedes darle un nombre, como `/design-sync Acme DS`. La primera sincronización comprueba cada componente y puede tardar unas horas en un repositorio grande ([Claude Code: Commands](https://code.claude.com/docs/en/commands)).
-2. **Muévelo a Claude** desde la página Artifacts, como se explica en [Si aún usas la web independiente](#si-aún-usas-la-web-independiente).
+```text filename="Claude Code"
+/design-sync Acme DS
+```
 
-Lo hemos comprobado con nuestro sistema el 23 de octubre de 2026. La primera `/design-sync` pidió la autorización y no hizo nada hasta ejecutar `/design-login`. Al terminar, subió con el sistema un archivo `_ds_sync.json`. Según los scripts de la sincronización, es el ancla de las siguientes: con él, los componentes que no han cambiado no se vuelven a comprobar; sin él, la siguiente sincronización lo comprueba todo.
+1. **Confirma el nombre.** La primera vez, Claude pide confirmarlo, crea el artifact y te da su enlace. Comprueba cada componente, así que puede tardar unas horas en un repositorio grande.
+2. **Guarda `.design-sync/artifact.json` en el repositorio.** Claude anota en ese archivo el enlace del artifact, para que las siguientes sincronizaciones, tuyas o de tu equipo, actualicen el mismo.
+3. **Compártelo.** El artifact nuevo es privado. En Team y Enterprise, haz editores a quienes vayan a sincronizar.
 
-<Callout variant="recommendation">
+Qué necesita ([Claude Code: Check why /design-sync didn't publish](https://code.claude.com/docs/en/artifacts#design-sync-requirements)):
 
-Ejecuta `/design-login` antes de la primera `/design-sync` y no borres `_ds_sync.json` del sistema en claude.ai/design. Antes del 14 de diciembre de 2026, comprueba si Anthropic ha documentado qué hace `/design-sync` después del cierre.
-
-</Callout>
+| Requisito | Detalle |
+|---|---|
+| Versión | Claude Code 2.1.334 o posterior; desde la 2.1.329 si no has desactivado los *feature flags* |
+| Sesión | Local. Las sesiones en la nube y las de `claude remote-control` no pueden sincronizar |
+| Organización | En Enterprise, **Design systems** activado en **Organization settings → Artifacts** |
+| Artifact | Ser propietario o editor, y que no tenga un enlace público |
+| Tamaño | 4.080 archivos y 256 MiB como máximo |
 
 ## Comprobarlo con un diseño de prueba
 
-Una vez creado, Claude aplica el sistema a cada diseño y presentación nuevos ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)). Antes de fijarlo como sistema por defecto de la organización, pruébalo con una petición real.
+Una vez creado, empieza un diseño con el sistema y comprueba que el resultado encaja con tu marca ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)). Hazlo antes de fijarlo como sistema por defecto de la organización, y con una petición real.
 
-Crea el diseño de prueba en Claude: en la pestaña Artifacts, empieza desde una plantilla de diseño ([Claude Help: Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)) y elige tu sistema en el menú de sistemas de diseño ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-migrate-from-standalone-claude-design-to-claude)). En nuestra prueba del 1 de noviembre de 2026, al pedir un diseño dentro del proyecto del propio sistema, en claude.ai/design, el agente respondió sobre el sistema y no creó ningún diseño: ese proyecto es donde se trabaja en el sistema ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
+Con nuestro sistema, la página de la guía falló dos veces, el 23 de octubre y el 1 de noviembre de 2026. Las pruebas son anteriores al cambio de diciembre: `/design-sync` todavía subía el sistema a la web independiente, y no las hemos repetido con el flujo actual. Los dos fallos estaban en el material que subimos, no en Claude:
 
-Con nuestro sistema, la página de la guía falló dos veces, el 23 de octubre y el 1 de noviembre de 2026. Las dos se arreglaron en lo que sube `/design-sync`, no en Claude:
-
-- **Los ejemplos en MDX no bastan.** Claude Design monta los diseños con los componentes de React del sistema ([Claude Code: Commands](https://code.claude.com/docs/en/commands)). Escribió el resumen de la página con un `h2` y una lista normales, y `Takeaways` falló, porque necesita sus componentes `Heading2` y `UnorderedList`. El documento del componente, que subimos con él, solo tenía ejemplos en MDX. Con un ejemplo en JSX, salió bien a la primera.
-- **Los componentes que faltan se inventan.** Subimos solo los cinco componentes del piloto, pero el patrón de la página pide el menú lateral, la cabecera y el pie. El agente los dibujó a su manera. Cuando la guía del sistema (el README que sube `/design-sync`) dijo que no están y que se diseñe solo la columna de contenido, el siguiente diseño salió sin ellos.
+- **Los ejemplos en MDX no bastaban.** Claude Design escribió el resumen de la página con un `h2` y una lista normales, y `Takeaways` falló, porque necesita sus componentes `Heading2` y `UnorderedList`. El documento del componente, que subimos con él, solo tenía ejemplos en MDX. Con un ejemplo en JSX, salió bien a la primera.
+- **Los componentes que faltan se inventan.** Subimos solo los cinco componentes del piloto, pero el patrón de la página pide el menú lateral, la cabecera y el pie. El agente los dibujó a su manera. Cuando la guía del sistema (el README que se subió con él) dijo que no están y que se diseñe solo la columna de contenido, el siguiente diseño salió sin ellos.
 
 <Callout variant="recommendation">
 
-Usa como prueba los dos patrones de tu piloto. Así puedes comparar lo que genera Claude Design con la receta que escribiste en `docs/patterns/`, con las mismas [evaluaciones del capítulo 7](/evaluation/design-evals). Antes de subir el sistema, añade un ejemplo en JSX a los componentes que exigen hijos concretos y, si subes solo una parte, di en la guía del sistema qué componentes de tus patrones no están y qué hacer sin ellos.
+Usa como prueba los dos patrones de tu piloto. Así puedes comparar lo que genera Claude Design con la receta que escribiste en `docs/patterns/`, con las mismas [evaluaciones del capítulo 7](/evaluation/design-evals). Antes de publicar el sistema, añade un ejemplo en JSX a los componentes que exigen hijos concretos y, si publicas solo una parte, di en la guía del sistema qué componentes de tus patrones no están y qué hacer sin ellos.
 
 </Callout>
 
 ## Mantenerlo al día
 
-Un sistema que ya está en Claude se mantiene allí ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-migrate-from-standalone-claude-design-to-claude)):
-
-- **Cambios:** un sistema movido todavía no se puede editar a mano en su página; se cambia pidiéndoselo a Claude.
-- **Una copia nueva:** mientras tu organización no tenga **Move to Claude**, **Move again** trae los sistemas que cambiaron en claude.ai/design desde el último movimiento, salvo los que cambiaste en Claude, que se respetan. Con **Move to Claude**, moverlo otra vez ya no lo actualiza. En los dos casos, para traer una copia nueva, su propietario lo borra en Claude y lo mueve de nuevo; si quieres conservar los cambios que le hiciste en Claude, duplícalo antes. En nuestra prueba del 1 de noviembre de 2026, todavía sin **Move to Claude**, **Move again** actualizó nuestro sistema ya movido sin borrarlo.
-- **Retención:** si tu organización tiene un periodo de retención para los artifacts, un sistema movido se puede borrar si nadie lo abre en ese periodo. Abrir un diseño que lo usa no cuenta ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
+- **Si lo publicas con `/design-sync`:** cambia el código y ejecuta `/design-sync` otra vez. La página del artifact es de solo lectura ([Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)).
+- **Si lo creaste desde un chat:** ábrelo desde la lista de Settings y edítalo en su página, o pide los cambios a Claude ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
+- **Retención:** si tu organización tiene un periodo de retención para los artifacts, un sistema que se movió desde la web independiente se puede borrar si nadie lo abre en ese periodo. Abrir un diseño que lo usa no cuenta ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
 
 <Callout variant="recommendation">
 
-Haz los ajustes grandes con `/design-sync` antes de mover el sistema a Claude, y después pide a Claude los cambios pequeños. Anota en el changelog del sistema cada vez que actualices el sistema de Claude, para saber qué versión del repositorio refleja ([Changelog](/evaluation/changelog)).
+Haz de `/design-sync` un paso de cada versión del sistema, como publicar la librería de Figma, y anótala en el changelog para saber qué versión del repositorio refleja el sistema de Claude ([Changelog](/evaluation/changelog#publicar-en-todos-los-destinos)).
 
 </Callout>
 
-## Si aún usas la web independiente
+## Si tu sistema viene de la web independiente
+
+La web independiente de Claude Design, claude.ai/design, cerró el 14 de diciembre de 2026. Los proyectos que quedaron allí ya no se pueden abrir, solo mover o descargar, y Anthropic avisa de que esa opción no estará siempre ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)).
+
+**Si todavía no lo has movido.** Abre la página Artifacts en la web de Claude, busca el sistema, abre el menú "…" de su fila y elige **Move to Claude** o **Download project**. Los chats y los comentarios no se mueven. Tampoco los sistemas vacíos ni los creados desde un tema de partida integrado.
+
+**Si ya lo moviste.** `/design-sync` puede seguir actualizándolo si le das su enlace ([Claude Code: Sync to a design system that moved](https://code.claude.com/docs/en/artifacts#move-a-design-system-from-standalone-claude-design)):
+
+1. Copia el enlace del artifact desde **Settings → Design systems**.
+2. Abre el artifact y elige **Duplicate** en el menú del título, para tener una copia.
+3. Ejecuta `/design-sync` y, cuando Claude pregunte dónde sincronizar, responde con el enlace.
+4. Revisa los archivos que va a sustituir o borrar, y confirma.
 
 <Callout variant="warning">
 
-**Fecha a vigilar: 14 de diciembre de 2026.** Ese día cierra la web independiente de Claude Design (claude.ai/design); después queda en solo lectura y no se pueden empezar proyectos nuevos ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-migrate-from-standalone-claude-design-to-claude)).
-
-- **Cómo se mueven los sistemas:** una sola operación trae todos los sistemas de diseño de la organización, también los de otras personas. La inicia cualquiera que pueda usar Claude Design, desde el aviso "Claude Design lives here now" de la página Artifacts de Claude, con **Move team design systems**. Cuando tu organización tenga **Move to Claude**, los sistemas se mueven como los proyectos: cada propietario el suyo, o un propietario de la organización todos a la vez.
-- **Qué se comparte:** en Team y Enterprise, los sistemas publicados que no son privados se comparten con toda la organización; en los planes individuales, nada. El sistema por defecto pasa a serlo también en Claude si no has fijado otro.
-- **Qué no se mueve:** los sistemas vacíos ni los creados desde un tema de partida integrado, aunque los hayas editado. Las organizaciones con retención cero de datos (ZDR) no pueden activar los artifacts, así que no pueden moverlos.
-- **Qué pasa con el original:** se queda en la web independiente. Cuando tu organización tenga **Move to Claude**, los sistemas ya movidos pasan allí a solo lectura, y lo que hayas cambiado en el original después de moverlo hay que repetirlo en Claude.
-- **Qué se pierde al cerrar:** los chats y los comentarios se quedan en la versión independiente y se borran tras el cierre; guarda antes lo que necesites. Los enlaces públicos a proyectos dejan de funcionar. Mover proyectos a Claude se está activando poco a poco en los planes de pago; hasta entonces siguen en la web independiente, y cada uno se puede descargar como `.zip`.
+- **No borres el artifact para volver a mover el sistema.** Se pierden su enlace, sus comentarios y los cambios hechos en Claude, y puede que no se pueda mover otra vez ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)). Una versión anterior de esta página lo proponía.
+- **Esa sincronización no se puede deshacer.** Por eso conviene duplicar antes el artifact ([Claude Code: Sync to a design system that moved](https://code.claude.com/docs/en/artifacts#move-a-design-system-from-standalone-claude-design)).
+- **Finish setting up**, el botón que reorganiza los archivos de un sistema movido para poder editarlo por secciones, tampoco se puede deshacer ([Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)).
 
 </Callout>
 
@@ -127,9 +136,9 @@ Haz los ajustes grandes con `/design-sync` antes de mover el sistema a Claude, y
 
 ## En resumen
 
-- Claude Design forma parte de Claude: chats, Artifacts, Claude Code y apps móviles.
-- El sistema de diseño es un artifact que se crea desde un chat, o con `/design-sync` y moviéndolo después desde claude.ai/design.
-- La web independiente cierra el 14 de diciembre de 2026; sus chats y comentarios no se mueven.
+- Claude Design forma parte de Claude, y tu sistema de diseño es un artifact que aplica a cada diseño nuevo.
+- Con componentes de React, `/design-sync` publica el sistema desde el repositorio, y los cambios se hacen en el código.
+- La web independiente cerró el 14 de diciembre de 2026: mueve lo que quede allí y no borres un sistema ya movido.
 
 </Takeaways>
 
@@ -137,6 +146,7 @@ Haz los ajustes grandes con `/design-sync` antes de mover el sistema a Claude, y
 
 - [Claude Help: Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
 - [Claude Help: Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
-- [Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-migrate-from-standalone-claude-design-to-claude)
+- [Claude Help: Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)
 - [Claude Help: Claude Design admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans)
-- [Claude Code: Commands](https://code.claude.com/docs/en/commands)
+- [Claude Help: Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans)
+- [Claude Code: Share session output as artifacts](https://code.claude.com/docs/en/artifacts)

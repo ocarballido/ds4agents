@@ -3,7 +3,7 @@ title: Lista de comprobación
 meta_title: "Lista de comprobación: la capa de agente de un sistema de diseño"
 description: El entregable de la capa de agente (AGENTS.md, CLAUDE.md, skills, servidores MCP y el sistema de diseño en Claude), los pasos, una primera prueba y los criterios para darla por terminada.
 nav_title: Lista de comprobación
-lastReviewed: 2026-11-01
+lastReviewed: 2026-12-29
 ---
 
 Esta lista resume la capa de agente: el entregable, los pasos para montarla, una primera prueba y los criterios para darla por terminada. Revísala cada vez que cambies las reglas del sistema.
@@ -20,7 +20,7 @@ Esta lista resume la capa de agente: el entregable, los pasos para montarla, una
 
 - `AGENTS.md`, con las reglas que valen siempre y el mapa de `docs/`, y `CLAUDE.md` que lo importa.
 - Las skills `build-ui` y `review-ui` en `.claude/skills/`.
-- Los servidores MCP de Figma y, si lo usas, de Storybook, conectados.
+- El servidor MCP de Figma, conectado, y las skills de Storybook o su servidor MCP, si lo usas.
 - Si tu plan lo permite, el sistema de diseño en Claude y un Project para el equipo.
 
 ## Pasos
@@ -28,8 +28,8 @@ Esta lista resume la capa de agente: el entregable, los pasos para montarla, una
 1. Escribe `AGENTS.md` con la [plantilla](/agent-layer/claude-md#la-plantilla), adaptada a tu sistema.
 2. Crea `CLAUDE.md` con `@AGENTS.md` y lo propio de Claude Code.
 3. Crea las skills de crear y revisar interfaces ([Skills](/agent-layer/skills)).
-4. Conecta el servidor MCP de Figma con el plugin o con el conector de claude.ai, y el de Storybook en el ámbito de proyecto ([Servidores MCP](/agent-layer/mcp-servers)).
-5. Si tu plan lo permite, sube el sistema de diseño con `/design-login` y `/design-sync`, muévelo a Claude y pruébalo con los patrones del piloto en un diseño nuevo de Claude, no en el proyecto del sistema ([Sistemas de diseño en Claude](/agent-layer/claude-design)).
+4. Conecta el servidor MCP de Figma con el plugin o con el conector de claude.ai, y elige una vía para Storybook, si lo usas: sus skills o su MCP en el ámbito de proyecto ([Servidores MCP](/agent-layer/mcp-servers), [Storybook para agentes](/design-to-code/storybook-mcp)).
+5. Si tu plan lo permite, publica el sistema de diseño en Claude con `/design-sync`, guarda `.design-sync/artifact.json` en el repositorio y prueba el sistema con los patrones del piloto en un diseño nuevo ([Sistemas de diseño en Claude](/agent-layer/claude-design)).
 6. Si el equipo lo necesita, crea un Project con los documentos del sistema ([Projects de Claude](/agent-layer/claude-projects)).
 
 ## Una primera prueba
@@ -54,7 +54,7 @@ Si tus instrucciones piden parar ante una decisión, la prueba puede acabar en p
 
 - `AGENTS.md` tiene menos de 200 líneas y enlaza a `docs/` en lugar de copiarla.
 - `/build-ui` y `/review-ui` aparecen como skills en Claude Code.
-- `/mcp` muestra Figma conectado y, si lo usas, Storybook.
+- `/mcp` muestra Figma conectado. Si usas Storybook, el agente encuentra tus componentes con `/component-docs` o con su MCP.
 - La pantalla de prueba usa el patrón documentado.
 - El diseño de prueba de Claude Design usa los componentes del sistema y no inventa los que faltan.
 
@@ -62,7 +62,7 @@ Si tus instrucciones piden parar ante una decisión, la prueba puede acabar en p
 
 ## En resumen
 
-- El entregable es el archivo de instrucciones, dos skills, los servidores MCP y el sistema de diseño en Claude.
+- El entregable es el archivo de instrucciones, dos skills, las conexiones con Figma y Storybook y el sistema de diseño en Claude.
 - `AGENTS.md` enlaza a la documentación en lugar de copiarla.
 - Una primera prueba dice qué ajustar antes de evaluar con método.
 

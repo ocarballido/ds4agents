@@ -2,6 +2,23 @@
 
 Detalle de lo hecho en cada frente, con fecha. Lo más reciente, arriba.
 
+## 2026-12-29 · Contenido · Revisión contra la documentación oficial (G43 a G47)
+
+- Oscar pide revisar el contenido, las tendencias y las fuentes oficiales, y decir si hay que actualizar la guía o su metodología. La sesión propone tres correcciones urgentes, cuatro cambios de método y unos retoques, y Oscar los aprueba para los dos repositorios.
+- Método: las 53 páginas de `content/es`, contrastadas con las fuentes que citan. No se ha contrastado el contenido de WCAG, GitHub, npm, SemVer ni Keep a Changelog, solo que sus enlaces responden. Por eso `lastReviewed` cambia en las páginas editadas a fondo y no en las que solo cambian un enlace o un dato suelto.
+- Qué ha cambiado en las fuentes:
+  - Claude: claude.ai/design cerró el 14 de diciembre. `/design-sync` publica un artifact Design System (Claude Code 2.1.329 o posterior; 2.1.334 sin depender de los *feature flags*). `/design-login`, `/design consent` y `/design revoke`, eliminados en la 2.1.349. No borrar un sistema movido para volver a moverlo.
+  - Figma: guidelines en Assets → Library → Guidelines, editables en Figma, con su agente o por MCP; hay que publicar la librería. Por MCP no sirven de contexto. Skills importables desde otro agente. Límites del MCP por asiento.
+  - Storybook 11 (1 de diciembre): skills recomendadas, MCP como alternativa, manifiesto activado por defecto, extractores de React obsoletos.
+  - Claude Code: `claude plugin eval` compara con y sin el plugin; `/doctor prompt-audit` y `/skill-doctor`.
+  - `DESIGN.md` de Google Labs, en alfa; artículo DesignSpecs en arXiv (2611.17713).
+- Páginas reescritas: `06-agent-layer/05-claude-design` y `05-design-to-code/04-storybook-mcp`. Con cambios de fondo: `02-figma/06-library-guidelines`, `04-documentation/08-one-source-many-channels`, `05-design-to-code/05-jsdoc`, `06-agent-layer/02-claude-md`, `07-evaluation/01-why-evaluate` y `07-evaluation/02-design-evals`. El resto, retoques: requisitos, listas de comprobación, plantillas, fuentes y glosario.
+- Enlaces que redirigían, al día: Storybook (MCP y manifiestos), Anthropic (`/engineering/` pasa a `/research/`), DTCG (`/tr/`) y la ayuda de Claude y de Figma.
+- Retirados de la guía por depender de la web independiente: la prueba de `/design-login`, `_ds_sync.json`, "Move again" y el diseño dentro del proyecto del sistema (G37).
+- Contradicciones entre fuentes de Figma y de Storybook: Code Connect en Education (la guía lo dice en Requisitos) y `angular-vite`, que la guía de migración de Storybook pone a la vez como activado por defecto y como opcional (la guía sigue la página del manifiesto).
+- Sin probar: `/design-sync` con el flujo nuevo, la subida de guidelines por MCP y la comparación sin el sistema. Las páginas lo dicen.
+- Comprobado: `npm test`, `check:tokens`, `build` y `check:content` sin errores. Con la build en local y Playwright, ocho páginas a 320 y 1280 px, sin scroll horizontal y con todas las anclas internas con destino. Los enlaces externos nuevos responden.
+
 ## 2026-11-19 · Desarrollo · Pie copiado de designtokens101 y G42 terminada
 
 - designtokens101 incorpora el enlace a `/privacy` del pie (V69, commits eb895b3 y 24dc538). Oscar decide no preguntar a Vercel y usar como canal de contacto los issues de GitHub, que son públicos.

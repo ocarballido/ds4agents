@@ -3,7 +3,7 @@ title: Divulgación progresiva
 meta_title: "Divulgación progresiva: qué carga siempre un agente de IA y qué bajo demanda"
 description: Por qué la documentación del sistema no se carga entera en el agente, qué piezas se cargan siempre, cuáles bajo demanda y cuáles en vivo, y cómo encaja cada una.
 nav_title: Divulgación progresiva
-lastReviewed: 2026-10-21
+lastReviewed: 2026-12-29
 ---
 
 Ya tienes Figma preparado, tokens con descripción, documentación en Markdown y componentes conectados. La capa de agente decide cómo encuentra el agente todo eso. La idea que la ordena es la divulgación progresiva: lo mínimo, siempre; el resto, cuando haga falta.
@@ -17,7 +17,7 @@ Ya tienes Figma preparado, tokens con descripción, documentación en Markdown y
 
 ## El contexto es un recurso limitado
 
-Anthropic describe el contexto de un agente como un recurso finito con rendimientos decrecientes: a medida que se llena, la capacidad del modelo de recordar con precisión lo que contiene disminuye ([Anthropic: Effective context engineering for AI agents](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents)). Por eso propone que los agentes mantengan referencias ligeras, como rutas de archivo, y carguen los datos en el momento en que los necesitan. Llama a eso divulgación progresiva.
+Anthropic describe el contexto de un agente como un recurso finito con rendimientos decrecientes: a medida que se llena, la capacidad del modelo de recordar con precisión lo que contiene disminuye ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). Por eso propone que los agentes mantengan referencias ligeras, como rutas de archivo, y carguen los datos en el momento en que los necesitan. Llama a eso divulgación progresiva.
 
 Para un sistema de diseño, la consecuencia es clara: el agente no tiene que leer los cuarenta documentos de componentes al empezar. Tiene que saber que existen, dónde están y cuándo abrir cada uno.
 
@@ -34,7 +34,7 @@ Para un sistema de diseño, la consecuencia es clara: el agente no tiene que lee
   </FlowGroup>
   <FlowGroup title="En vivo" meta="Cuando el agente llama a una herramienta">
     <FlowStep title="MCP de Figma" meta="Diseño, variables y Code Connect" />
-    <FlowStep title="MCP de Storybook" meta="Componentes, props e historias" />
+    <FlowStep title="Storybook" meta="Componentes, props e historias, con sus skills o su MCP" />
   </FlowGroup>
 </Flow>
 
@@ -46,7 +46,7 @@ Claude Code carga los archivos `CLAUDE.md` al empezar cada sesión ([Claude Code
 |---|---|---|
 | `CLAUDE.md` o `AGENTS.md` | Reglas no negociables, mapa de `docs/`, comandos | [CLAUDE.md y AGENTS.md](/agent-layer/claude-md) |
 | Skills | Procedimientos de varios pasos: crear una pantalla, revisar una interfaz | [Skills](/agent-layer/skills) |
-| Servidores MCP | Acceso en vivo a Figma y Storybook | [Servidores MCP](/agent-layer/mcp-servers) |
+| Servidores MCP | Acceso en vivo a Figma y, si eliges esa vía, a Storybook | [Servidores MCP](/agent-layer/mcp-servers) |
 | Sistema de diseño en Claude | Un artifact que Claude Design aplica en los chats, en Artifacts y en Claude Code | [Sistemas de diseño en Claude](/agent-layer/claude-design) |
 | Project de Claude | El sistema para consultas del equipo | [Projects de Claude](/agent-layer/claude-projects) |
 
@@ -61,13 +61,13 @@ Antes de escribir una línea en `CLAUDE.md`, pregúntate si el agente la necesit
 ## En resumen
 
 - El contexto es limitado: el agente carga lo mínimo y abre el resto cuando lo necesita.
-- `CLAUDE.md` se carga siempre; skills y reglas por ruta, bajo demanda; los MCP, en vivo.
+- `CLAUDE.md` se carga siempre; skills y reglas por ruta, bajo demanda; los datos de Figma y Storybook, en vivo.
 - Cada pieza de información va al momento de carga que le corresponde.
 
 </Takeaways>
 
 ## Fuentes
 
-- [Anthropic: Effective context engineering for AI agents](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 - [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills)

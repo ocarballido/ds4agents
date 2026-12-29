@@ -3,7 +3,7 @@ title: JSDoc para agentes
 meta_title: "JSDoc en componentes y props para el manifiesto de Storybook"
 description: Cómo escribir los comentarios JSDoc de un componente, de sus props y de sus historias para que lleguen al manifiesto de Storybook, y cómo excluir los antipatrones.
 nav_title: JSDoc para agentes
-lastReviewed: 2026-10-22
+lastReviewed: 2026-12-29
 ---
 
 Los tipos de las props dicen qué valores admite un componente. Los comentarios JSDoc dicen cuándo usarlo. Storybook extrae esos comentarios al manifiesto que lee el agente, así que son la forma de poner reglas de uso dentro del propio código.
@@ -39,6 +39,8 @@ Storybook extrae al manifiesto el comentario JSDoc que hay encima del componente
 export const Button = (props: ButtonProps) => { /* … */ };
 ```
 
+Si no puedes editar el código del componente, porque es generado o de otra librería, escribe el comentario encima del `meta` de su archivo de historias. Si hay una descripción en los dos sitios, manda la del `meta` ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)).
+
 ## La descripción de cada prop
 
 Cada prop se documenta con un comentario en su interfaz, porque el agente lo usa para entender cómo emplear el componente ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)):
@@ -54,7 +56,7 @@ export interface ButtonProps {
 }
 ```
 
-Para extraer los tipos, Storybook recomienda `react-docgen-typescript`, más completo que `react-docgen`, que es más rápido. Solo propone cambiar a `react-docgen` si el manifiesto tarda demasiado en generarse.
+Storybook 11 extrae los tipos de las props en su servidor, con el compilador de TypeScript, y viene activado por defecto. Los extractores anteriores de React, `react-docgen` y `react-docgen-typescript`, están obsoletos y desaparecerán en Storybook 12: si tu configuración los elige con `docgenServer: false`, quita ese ajuste ([Storybook: Migration guide](https://storybook.js.org/docs/releases/migration-guide)).
 
 ## Historias que explican el porqué
 
@@ -70,6 +72,16 @@ export const Primary: Story = {
   args: { variant: 'primary', children: 'Guardar cambios' },
 };
 ```
+
+El orden importa: el agente recibe completas las tres primeras historias que tienen código. De las demás recibe el `@summary` o, si no lo tienen, los primeros 90 caracteres de la descripción ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)).
+
+<Callout variant="recommendation">
+
+Pon primero las tres historias que más reutiliza tu equipo y escribe el `@summary` de todas las demás.
+
+</Callout>
+
+Los ejemplos de esta página usan el formato de historias CSF 3. Storybook 11 propone CSF 4, que crea las historias con funciones (`preview.meta`, `meta.story`), y mantiene los formatos anteriores ([Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)).
 
 ## Qué excluir del manifiesto
 
@@ -103,5 +115,7 @@ Copia en el JSDoc el "cuándo usar" y las reglas de las props desde el documento
 ## Fuentes
 
 - [Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)
+- [Storybook: Migration guide](https://storybook.js.org/docs/releases/migration-guide)
+- [Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)
 - [TypeScript: JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)
 - [JSDoc: Getting started](https://jsdoc.app/about-getting-started)
