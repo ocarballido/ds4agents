@@ -1,0 +1,133 @@
+---
+title: CLAUDE.md and AGENTS.md
+meta_title: "CLAUDE.md and AGENTS.md for a design system: instructions for AI agents"
+description: What to write in the instructions file an agent reads when it starts, how CLAUDE.md and AGENTS.md relate to each other, and a template for a design system repository.
+nav_title: CLAUDE.md and AGENTS.md
+lastReviewed: 2026-12-29
+---
+
+The instructions file is the first thing a coding agent reads in your repository. Claude Code reads `CLAUDE.md`; most other agents, `AGENTS.md`. This page explains what to put in it and how to have a single file for all of them.
+
+**On this page**
+
+- [CLAUDE.md](#claudemd)
+- [AGENTS.md](#agentsmd)
+- [One file for every agent](#one-file-for-every-agent)
+- [What to write and what to leave out](#what-to-write-and-what-to-leave-out)
+- [The template](#the-template)
+- [Rules by path](#rules-by-path)
+- [Review the instructions](#review-the-instructions)
+- [In short](#in-short)
+
+## CLAUDE.md
+
+`CLAUDE.md` is a Markdown file with persistent instructions that Claude reads at the start of every session. Claude Code recommends keeping in it what Claude should always bear in mind: commands, conventions, project structure, and "always do X" rules. It also recommends fewer than 200 lines per file, because long files use more context and are followed less well ([Claude Code: Memory](https://code.claude.com/docs/en/memory)).
+
+## AGENTS.md
+
+`AGENTS.md` is an open format for guiding coding agents: Markdown with no required fields, complementary to the README. It is maintained by the Agentic AI Foundation, part of the Linux Foundation, and supported by tools such as Codex, Cursor, GitHub Copilot, Gemini CLI, and VS Code. In a repository with several projects, each one can have its own, and the one closest to the file being edited wins ([AGENTS.md](https://agents.md/)).
+
+## One file for every agent
+
+Claude Code can read `AGENTS.md` directly, since version 2.1.277, when there is no `CLAUDE.md` or `CLAUDE.local.md` in the working folder or above it. If both exist, by default it reads only `CLAUDE.md`. To share a single file, Claude Code suggests a `CLAUDE.md` that imports `AGENTS.md` with `@AGENTS.md`, followed by the instructions specific to Claude ([Claude Code: Memory](https://code.claude.com/docs/en/memory)):
+
+```markdown filename="CLAUDE.md"
+@AGENTS.md
+
+## Only for Claude Code
+- Before you finish an interface task, run the review-ui skill.
+```
+
+<Callout variant="recommendation">
+
+Write the system's rules in `AGENTS.md`, which almost all agents read, and leave `CLAUDE.md` with the import and what is specific to Claude Code. That way, your team can use whichever agent they prefer with the same rules.
+
+</Callout>
+
+## What to write and what to leave out
+
+| Goes in the instructions file | Goes somewhere else |
+|---|---|
+| The system's non-negotiable rules (tokens, components, accessibility) | The detail of each component: `docs/components/` |
+| The map of `docs/`: where everything is | Multi-step procedures: skills |
+| The commands: generating tokens, validating the documentation, Storybook | The rules for one type of file: rules by path |
+| What to do when something is missing | The change history: `CHANGELOG.md` |
+
+## The template
+
+```markdown filename="AGENTS.md" preview
+# Acme design system: instructions for agents
+
+This repository contains the Acme design system: tokens, React components, and their documentation.
+
+## Non-negotiable rules
+1. Use only components from `src/components`. If what you need doesn't exist, stop and say so; don't create it.
+2. Never write literal values for color, spacing, radius, or typography. Use semantic tokens.
+3. Never make up props. Check them in `docs/components/<name>.md` or with Storybook's `/component-docs` skill.
+4. Don't use components with `status: deprecated`. Use the one in their `replaced_by` field.
+5. WCAG 2.2 AA accessibility: contrast, labels, and visible focus.
+
+## Where everything is
+- Index of components and their status: `docs/inventory.md`
+- Screen recipes: `docs/patterns/`
+- Foundations and system-wide rules: `docs/foundations/` and `docs/rules/`
+- Voice and tone: `docs/content/voice-and-tone.md`
+- Tokens: `tokens/` (generated from Figma; not edited by hand)
+
+## How to build an interface
+1. Look in `docs/patterns/` for a pattern that fits and follow its recipe.
+2. If you start from a Figma design, use the Figma MCP for the context, the variables, and Code Connect.
+3. Read the document for each component you are going to use.
+4. Review the result against the rules above before you finish.
+
+## Commands
+- `npm run tokens`: generates the tokens
+- `npm run storybook`: Storybook
+- `npm run validate:docs`: validates the documentation
+```
+
+The template is about 30 lines long. The rules point to the documents; they don't copy them. If you install Storybook's skills, their own section is added to this file ([Storybook for agents](/design-to-code/storybook-mcp#the-skills)); if you don't use Storybook, remove the two lines that mention it.
+
+## Rules by path
+
+For instructions that apply only when touching certain files, Claude Code supports files in `.claude/rules/` with a `paths` field in the frontmatter. They are loaded only when Claude works with files that match ([Claude Code: Memory](https://code.claude.com/docs/en/memory)):
+
+```markdown filename=".claude/rules/stories.md" preview
+---
+paths:
+  - "src/**/*.stories.tsx"
+---
+
+# Stories
+- Each story shows a single concept.
+- Antipattern stories have tags: ['!manifest'].
+```
+
+## Review the instructions
+
+Instructions go out of date too. Claude Code has two commands that help you find what to remove:
+
+- **`/doctor prompt-audit`** looks for instructions that are outdated or contradict each other. We explain it in [Validate the documentation](/documentation/validate-docs#review-the-instructions-for-agents).
+- **`/skill-doctor`** shows how much context each skill takes up and how much it is used. It requires version 2.1.252 or later ([Claude Code: Commands](https://code.claude.com/docs/en/commands)).
+
+<Callout variant="recommendation">
+
+Run both with every version of the system and whenever you change models. They help you find what to review: the correct rule is still the one in `docs/`.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- The instructions file has the rules that always apply, the map of `docs/`, and the commands, in fewer than 200 lines.
+- Almost all agents read `AGENTS.md`; `CLAUDE.md` can import it with `@AGENTS.md`.
+- Detail goes in the documents; procedures, in skills; the rules for one type of file, in rules by path.
+
+</Takeaways>
+
+## Sources
+
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Claude Code: Commands](https://code.claude.com/docs/en/commands)
+- [AGENTS.md](https://agents.md/)

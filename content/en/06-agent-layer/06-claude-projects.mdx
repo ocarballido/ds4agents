@@ -1,0 +1,66 @@
+---
+title: Claude Projects
+meta_title: "A Claude Project for questions about the design system"
+description: How to give the whole team access to the design system with a Claude Project, which documents to upload, which instructions to write, and what limits it has.
+nav_title: Claude Projects
+lastReviewed: 2026-12-29
+---
+
+Not everyone on the team uses Claude Code. Product, content, and marketing also have questions about the system: which component to use, how to write an error message. A Claude Project with the system's documentation gives them answers that come from your rules.
+
+**On this page**
+
+- [What a Project is](#what-a-project-is)
+- [What to upload](#what-to-upload)
+- [The instructions](#the-instructions)
+- [Limits](#limits)
+- [In short](#in-short)
+
+## What a Project is
+
+A Project is a Claude workspace with its own knowledge and instructions. What you upload to the knowledge is used in all the Project's chats, and the instructions apply to all of them. On paid plans, when the knowledge approaches the context limit, Claude turns on a retrieval mode to expand it. On Team and Enterprise, a Project can be shared with members of the organization, with permission to use it or to edit it ([Claude Help: How can I create and manage projects](https://support.claude.com/en/articles/9519177)).
+
+This page describes classic Projects. On Team and Enterprise there is also a new version, in beta, which an organization owner turns on, and you can create both types ([Claude Help: How can I create and manage projects](https://support.claude.com/en/articles/9519177)). We haven't tested it with a design system.
+
+## What to upload
+
+<Callout variant="recommendation">
+
+Upload the documents that answer the team's questions, not the code:
+
+- `AGENTS.md`, as a summary of the rules.
+- `docs/inventory.md`, to know which components exist.
+- `docs/foundations/`, `docs/patterns/`, and `docs/content/`.
+- The documents for the components people ask about most.
+
+</Callout>
+
+## The instructions
+
+```text filename="Project instructions"
+You are the assistant for the Acme design system.
+Answer only with the components, props, and tokens that appear in the Project's documents.
+If something isn't documented, say so and suggest asking the design system team.
+Cite the document each rule comes from.
+For interface text, apply docs/content/voice-and-tone.md.
+```
+
+## Limits
+
+- **It is a copy.** Uploaded files don't update themselves: when you publish a version of the system, upload them again.
+- **It doesn't generate production interfaces.** That is what Claude Design, with the design system in Claude, and Claude Code, with the repository, are for.
+- **Every chat starts from scratch.** Context is not shared between a Project's chats, except for what is in its knowledge ([Claude Help: How can I create and manage projects](https://support.claude.com/en/articles/9519177)).
+
+<Takeaways>
+
+## In short
+
+- A Project gives the whole team answers that come from the system's documentation.
+- Upload the rules, the inventory, the foundations, the patterns, and the content guide.
+- It is a copy: upload it again with every version of the system.
+
+</Takeaways>
+
+## Sources
+
+- [Claude Help: How can I create and manage projects](https://support.claude.com/en/articles/9519177)

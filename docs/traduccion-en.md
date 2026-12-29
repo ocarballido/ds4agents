@@ -14,7 +14,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `03-tokens` | 4 | Hecho (2026-12-29) |
 | `04-documentation` | 10 | Hecho (2026-12-29) |
 | `05-design-to-code` | 6 | Hecho (2026-12-29) |
-| `06-agent-layer` | 7 | Pendiente |
+| `06-agent-layer` | 7 | Hecho (2026-12-29) |
 | `07-evaluation` | 6 | Pendiente |
 | `98-templates` | 1 | Pendiente |
 | `99-resources` | 2 | Pendiente |
@@ -116,6 +116,10 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 | destino | destination | |
 | web independiente (Claude Design) | standalone web app | Como "standalone Claude Design" en la ayuda de Claude |
 | contrato | contract | |
+| archivo de instrucciones | instructions file | |
+| regla por ruta | rule by path | |
+| ámbito (local, proyecto, usuario) | scope | |
+| diseño de prueba / prompt de prueba | test design / test prompt | |
 
 ### Evaluación
 
@@ -180,6 +184,10 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `04-documentation/07`, plantilla de voz y tono | Adaptada, porque habla del idioma: "Tuteo" es `Address the reader as "you"`, "Tratamiento (tú o usted)" es "Form of address (formal or informal)" y la fila Item / elemento se invierte (Element / item). |
 | `05-design-to-code/05`, recomendación final | Pide copiar en el JSDoc reglas que ya están en `docs/`; en `04-documentation/02`, "cada regla vive en un solo archivo". Además, va en "Qué excluir del manifiesto" y no trata de eso. |
 | `05-design-to-code/02`, estado de error | La introducción habla del valor `Error`; el ejemplo de `getEnum` usa `error`, en minúscula. El inventario del capítulo 1 usa `State=Error`. |
+| `06-agent-layer/02`, plantilla de `AGENTS.md` | El comando es `npm run validate:docs`; en `04-documentation/09`, `package.json` lo llama `docs:check`. Quien siga la guía tendrá un comando que no existe. |
+| `06-agent-layer/07`, "Una primera prueba" | "El agente cargó solo la skill": *solo* puede ser "por su cuenta" o "únicamente". Traducido como "on its own", porque `06-agent-layer/03` dice que la cargó sola por su descripción. |
+| `06-agent-layer/01`, "El contexto es un recurso limitado" | Habla de "los cuarenta documentos de componentes", como `01-audit/01`: un número de ejemplo que no se presenta como tal. |
+| `06-agent-layer/05`, aviso final | "Una versión anterior de esta página lo proponía" se ha conservado, aunque en inglés no hubo versión anterior. |
 
 ## Títulos de capítulo y grupos del menú
 

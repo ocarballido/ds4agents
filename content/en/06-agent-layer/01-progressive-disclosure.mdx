@@ -1,0 +1,73 @@
+---
+title: Progressive disclosure
+meta_title: "Progressive disclosure: what an AI agent always loads and what it loads on demand"
+description: Why the system's documentation isn't loaded into the agent all at once, which pieces are always loaded, which on demand, and which live, and how each one fits in.
+nav_title: Progressive disclosure
+lastReviewed: 2026-12-29
+---
+
+You now have Figma prepared, tokens with descriptions, documentation in Markdown, and connected components. The agent layer decides how the agent finds all of that. The idea that organizes it is progressive disclosure: the minimum, always; the rest, when it is needed.
+
+**On this page**
+
+- [Context is a limited resource](#context-is-a-limited-resource)
+- [Three loading moments](#three-loading-moments)
+- [The pieces of the agent layer](#the-pieces-of-the-agent-layer)
+- [In short](#in-short)
+
+## Context is a limited resource
+
+Anthropic describes an agent's context as a finite resource with diminishing returns: as it fills up, the model's ability to recall accurately what it contains decreases ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). That is why it proposes that agents keep lightweight references, such as file paths, and load the data at the moment they need it. It calls this progressive disclosure.
+
+For a design system, the consequence is clear: the agent doesn't have to read all forty component documents when it starts. It has to know that they exist, where they are, and when to open each one.
+
+## Three loading moments
+
+<Flow caption="What a Claude Code agent loads at each moment.">
+  <FlowGroup title="Always" meta="At the start of every session">
+    <FlowStep title="CLAUDE.md or AGENTS.md" meta="Rules that always apply and the map of docs/" />
+  </FlowGroup>
+  <FlowGroup title="On demand" meta="When the task calls for it">
+    <FlowStep title="Skills" meta="When the task matches their description" />
+    <FlowStep title="Rules by path" meta="When touching files that match" />
+    <FlowStep title="Documents in docs/" meta="When the agent opens them" />
+  </FlowGroup>
+  <FlowGroup title="Live" meta="When the agent calls a tool">
+    <FlowStep title="Figma MCP" meta="Design, variables, and Code Connect" />
+    <FlowStep title="Storybook" meta="Components, props, and stories, with its skills or its MCP" />
+  </FlowGroup>
+</Flow>
+
+Claude Code loads the `CLAUDE.md` files at the start of every session ([Claude Code: Memory](https://code.claude.com/docs/en/memory)). Skills are loaded when the request matches their description, or when they are invoked with `/name` ([Claude Code: Skills](https://code.claude.com/docs/en/skills)). Rules in `.claude/rules/` with a `paths` field are loaded only when Claude works with files that match ([Claude Code: Memory](https://code.claude.com/docs/en/memory)).
+
+## The pieces of the agent layer
+
+| Piece | What it contains | Page |
+|---|---|---|
+| `CLAUDE.md` or `AGENTS.md` | Non-negotiable rules, map of `docs/`, commands | [CLAUDE.md and AGENTS.md](/agent-layer/claude-md) |
+| Skills | Multi-step procedures: creating a screen, reviewing an interface | [Skills](/agent-layer/skills) |
+| MCP servers | Live access to Figma and, if you choose that option, to Storybook | [MCP servers](/agent-layer/mcp-servers) |
+| Design system in Claude | An artifact that Claude Design applies in chats, in Artifacts, and in Claude Code | [Design systems in Claude](/agent-layer/claude-design) |
+| Claude Project | The system for the team's questions | [Claude Projects](/agent-layer/claude-projects) |
+
+<Callout variant="recommendation">
+
+Before you write a line in `CLAUDE.md`, ask yourself whether the agent needs it in **every** session. If it needs it only for one task, it goes in a skill. If only for one type of file, in a rule by path. If it is the detail of a component, in its document in `docs/`.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- Context is limited: the agent loads the minimum and opens the rest when it needs it.
+- `CLAUDE.md` is always loaded; skills and rules by path, on demand; Figma and Storybook data, live.
+- Each piece of information goes in the loading moment that suits it.
+
+</Takeaways>
+
+## Sources
+
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills)

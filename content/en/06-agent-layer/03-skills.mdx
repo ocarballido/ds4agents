@@ -1,0 +1,137 @@
+---
+title: Skills
+meta_title: "Claude Code and Figma agent skills for working with a design system"
+description: What a skill is, how to write a SKILL.md, which skills Figma offers, how the Figma agent uses skills, and two example skills for building and reviewing interfaces with your design system.
+nav_title: Skills
+lastReviewed: 2026-12-29
+---
+
+A skill packages a multi-step procedure so that the agent always follows it the same way: creating a screen with the system, reviewing an interface against its rules. It is loaded only when the task calls for it, so it doesn't take up context the rest of the time.
+
+**On this page**
+
+- [What a skill is](#what-a-skill-is)
+- [How to write one](#how-to-write-one)
+- [The Figma skills](#the-figma-skills)
+- [Skills in the Figma agent](#skills-in-the-figma-agent)
+- [A skill for building interfaces](#a-skill-for-building-interfaces)
+- [A skill for reviewing interfaces](#a-skill-for-reviewing-interfaces)
+- [In short](#in-short)
+
+## What a skill is
+
+A skill is a folder with a `SKILL.md` file: YAML frontmatter that says when to use it, and a body with the instructions. It can include supporting files, such as templates or scripts. Claude Code skills follow the Agent Skills open standard, which works across several AI tools ([Claude Code: Skills](https://code.claude.com/docs/en/skills)).
+
+Claude Code recommends moving any entry in `CLAUDE.md` that is a multi-step procedure into a skill ([Claude Code: Memory](https://code.claude.com/docs/en/memory)).
+
+| Location | Path | Loaded in |
+|---|---|---|
+| Project | `.claude/skills/<name>/SKILL.md` | Sessions in that repository |
+| Personal | `~/.claude/skills/<name>/SKILL.md` | All your projects |
+| Plugin | `<plugin>/skills/<name>/SKILL.md` | Wherever the plugin is active |
+
+Source: [Claude Code: Skills](https://code.claude.com/docs/en/skills).
+
+## How to write one
+
+What the Claude Code documentation says ([Claude Code: Skills](https://code.claude.com/docs/en/skills)):
+
+- **`description`** is the recommended field: Claude uses it to decide when to apply the skill. It is best to put the main use case first, because the list of skills truncates long descriptions.
+- **Fewer than 500 lines** in `SKILL.md`. Reference material goes in separate files, linked from `SKILL.md` so that Claude knows when to open them.
+- **`disable-model-invocation: true`** prevents Claude from using the skill on its own; it runs only with `/name`. It is for procedures with side effects, such as publishing.
+
+In our test on November 1, 2026, a new Claude Code session loaded the skill for building interfaces on its own, based on its description and without the request naming it, but it skipped the first step ([A first test](/agent-layer/checklist#a-first-test)).
+
+## The Figma skills
+
+Figma publishes official skills for agents. They include `figma-use` (writing to the Figma canvas with the team's components and variables), `figma-code-connect` (connecting published components to their code), `figma-spec` (reading and writing Figma Specs), and two example skills, `figma-generate-library` and `figma-generate-design`, which work as they are and as templates ([Figma: Figma skills for MCP](https://help.figma.com/hc/en-us/articles/39166810751895)). In Claude Code, they are installed with the Figma plugin ([Figma: Remote server installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)).
+
+The Figma MCP server also has a *prompt* called `create_design_system_rules`, which generates a rules file so that the agent produces code that fits your code and your system. Figma suggests saving the result in a `rules/` or `instructions/` folder in the project ([Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)).
+
+<Callout variant="recommendation">
+
+Use `create_design_system_rules` as a draft, not as a result. Compare what it generates with your `AGENTS.md` and your `docs/` folder, and keep only what is missing. If you save it as is, you will have two versions of the same rules.
+
+</Callout>
+
+## Skills in the Figma agent
+
+The Figma agent, in Figma Design and in Figma Make, also uses skills. What Figma's help center says ([Figma: Create and manage custom skills in Figma](https://help.figma.com/hc/en-us/articles/40283639496599-Create-and-manage-custom-skills-in-Figma)):
+
+- They are Markdown files that follow the Agent Skills specification, like Claude Code's. Each skill is a single file: the optional `scripts/`, `references/`, and `assets/` folders are not supported.
+- There are four ways to create them: asking the agent, uploading a `.md` file, writing it by hand, or importing it from another agent. They work in all your files, not only in the one where you created them.
+- They travel in both directions through the remote Figma MCP server: from Claude Code or Codex you can ask for a skill from your project to be imported into Figma, and also for a skill you created in Figma to be found and used.
+- They are invoked with `/` and their name. If a *prompt* names several, only the first one is invoked.
+- They can be published to a team, an organization, or Figma Community, and exported as Markdown.
+- They are on all plans except Education for K-12. The Figma agent is not on Government plans.
+
+For writing them, Figma asks for two things. The condition for use is written as a requirement ("always use it when…"), not as a restriction ("use it only if…"). And if you are going to publish it, it needs a distinctive name, with your team's or your company's name in it, so that it doesn't clash with another skill of the same name.
+
+The help center asks you to invoke the skill with its command to make sure the agent uses it. It also mentions skills that are invoked automatically, but it doesn't explain how the Figma agent chooses them.
+
+<Callout variant="recommendation">
+
+The skills for building and reviewing interfaces on this page read repository files (`docs/`, `AGENTS.md`) that the Figma agent doesn't have. For the Figma agent, write a separate skill that orders the steps with what it does receive: the library's components and variables, their descriptions, the examples, and the guidelines. The rules stay in `docs/` and reach it through the guidelines ([One source, many destinations](/documentation/one-source-many-channels)): the skill doesn't repeat them. Save it in the repository too and import it into Figma from Claude Code, so that it has a change history like the others.
+
+</Callout>
+
+## A skill for building interfaces
+
+```markdown filename=".claude/skills/build-ui/SKILL.md" preview
+---
+name: build-ui
+description: Create or modify interface screens and components with the Acme design system. Use when asked to build a view, a form, or a page, or to implement a Figma design.
+---
+
+# Building interfaces with the Acme system
+
+1. Read `docs/inventory.md` to find out which components exist and which are deprecated.
+2. Look in `docs/patterns/` for a pattern that fits. If there is one, follow its recipe.
+3. If there is a Figma link, use the Figma MCP: design context, variables, and Code Connect.
+   Treat the code it returns as a reference for the design, not as final code.
+4. Read the document for each component you are going to use and check its props.
+5. Replace any literal value with its semantic token.
+6. Before you finish, run the review-ui skill.
+
+If a component or a token is missing, don't make it up: explain what is missing and propose the closest composition.
+If Figma and `docs/` don't match, `docs/` wins; point out the difference.
+```
+
+## A skill for reviewing interfaces
+
+```markdown filename=".claude/skills/review-ui/SKILL.md" preview
+---
+name: review-ui
+description: Review an interface or a set of changes against the rules of the Acme design system. Use before finishing any interface task or when asked for a design review.
+---
+
+# Review against the system
+
+Review the changed files and return a table: rule, file and line, problem, fix.
+
+- No literal color, spacing, or radius (search for #, rgb(, and px outside tokens/).
+- No imports of components with status deprecated.
+- Every prop used exists in the component's document.
+- One Button variant="primary" per view at most.
+- Every TextField has a label.
+- The text follows docs/content/voice-and-tone.md.
+```
+
+<Takeaways>
+
+## In short
+
+- A skill is a `SKILL.md` with a description that says when to use it and the instructions for the procedure.
+- Figma publishes official skills for other agents, and its own agent uses single-file skills invoked with `/`.
+- Two skills cover the essentials: building interfaces with the system and reviewing them against its rules.
+
+</Takeaways>
+
+## Sources
+
+- [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills)
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Figma: Figma skills for MCP](https://help.figma.com/hc/en-us/articles/39166810751895)
+- [Figma: Create and manage custom skills in Figma](https://help.figma.com/hc/en-us/articles/40283639496599-Create-and-manage-custom-skills-in-Figma)
+- [Figma: Remote server installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
+- [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)
