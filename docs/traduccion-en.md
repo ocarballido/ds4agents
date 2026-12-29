@@ -13,7 +13,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `02-figma` | 8 | Hecho (2026-12-29) |
 | `03-tokens` | 4 | Hecho (2026-12-29) |
 | `04-documentation` | 10 | Hecho (2026-12-29) |
-| `05-design-to-code` | 6 | Pendiente |
+| `05-design-to-code` | 6 | Hecho (2026-12-29) |
 | `06-agent-layer` | 7 | Pendiente |
 | `07-evaluation` | 6 | Pendiente |
 | `98-templates` | 1 | Pendiente |
@@ -107,6 +107,9 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 | instrucciones para el MCP | MCP instructions | |
 | historia (de Storybook) | story | |
 | manifiesto de componentes | component manifest | |
+| fragmento (de código) | snippet | En un nombre de bloque, "(fragmento)" es "(excerpt)" |
+| etiqueta (`@summary`, `manifest`) / marca | tag | |
+| línea de comandos / interfaz (Code Connect) | command line / UI | |
 | capa de agente | agent layer | |
 | divulgación progresiva | progressive disclosure | |
 | contexto | context | |
@@ -168,13 +171,15 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `02-figma/06`, introducción | "Es la primera función de Figma pensada para escribir reglas de uso que un agente lea": afirmación sin fuente. |
 | `02-figma/02`, tabla de la convención | El ejemplo a evitar `Tamaño` es un nombre en español. En inglés se ha cambiado por `Button size`, porque `Size` solo fallaría por la mayúscula, como `Type`. |
 | `03-tokens/04`, plantilla `rules-tokens.md` | "Los tokens con $deprecated no se usan. Su descripción dice cuál usar": en el resto del capítulo, el sustituto va en el texto de `$deprecated`, no en `$description`. |
-| `03-tokens/03`, "En resumen" | Tiene cuatro viñetas; la convención de `content/README.md` son tres. |
+| `03-tokens/03`, `05-design-to-code/02` y `03`, "En resumen" | Tienen cuatro viñetas; la convención de `content/README.md` son tres. |
 | `04-documentation/01`, frontmatter de `button.md` | Tiene `status: stable` y no lleva `tokens`, que `validate-docs.mjs` exige a los estables: quien lo copie recibe un error. |
 | `04-documentation/05`, plantilla de TextField | El estado `read-only` no está en Props ni entre los que pone el navegador, y los ejemplos usan `type` y `placeholder`, que tampoco están en Props. |
 | `04-documentation/06`, plantilla de patrón | La tabla pide los apartados Componentes y Referencia, y la plantilla solo los lleva en el frontmatter. `components` no incluye `Divider`, que se usa en Variantes. |
 | `04-documentation/03`, "Por dónde empezar" | "Casi ningún sistema los documenta" (los patrones): afirmación sin fuente. |
 | `04-documentation/10`, "El entregable" | La lista no incluye la guía de voz y tono, que sí está en los pasos y en "En resumen". |
 | `04-documentation/07`, plantilla de voz y tono | Adaptada, porque habla del idioma: "Tuteo" es `Address the reader as "you"`, "Tratamiento (tú o usted)" es "Form of address (formal or informal)" y la fila Item / elemento se invierte (Element / item). |
+| `05-design-to-code/05`, recomendación final | Pide copiar en el JSDoc reglas que ya están en `docs/`; en `04-documentation/02`, "cada regla vive en un solo archivo". Además, va en "Qué excluir del manifiesto" y no trata de eso. |
+| `05-design-to-code/02`, estado de error | La introducción habla del valor `Error`; el ejemplo de `getEnum` usa `error`, en minúscula. El inventario del capítulo 1 usa `State=Error`. |
 
 ## Títulos de capítulo y grupos del menú
 

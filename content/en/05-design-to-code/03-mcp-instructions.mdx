@@ -1,0 +1,90 @@
+---
+title: MCP instructions
+meta_title: "MCP instructions in Code Connect: usage rules the agent receives"
+description: How to add instructions to each Code Connect UI connection that the Figma MCP server delivers to the agent as rules, what to write in them, and how the rules arrive if you connect with template files.
+nav_title: MCP instructions
+lastReviewed: 2026-10-22
+---
+
+Code Connect UI lets you write instructions for the agent on each connection. The Figma MCP server includes them next to the component's snippet as user rules. It is the documented way for a usage rule to reach a coding agent that reads your design.
+
+**On this page**
+
+- [What they are](#what-they-are)
+- [How to add them](#how-to-add-them)
+- [With template files](#with-template-files)
+- [What to write](#what-to-write)
+- [Where to get them](#where-to-get-them)
+- [In short](#in-short)
+
+## What they are
+
+In Code Connect UI, each connection can carry custom instructions. Figma includes them in the MCP server's response to guide AI tools ([Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)). Inside the `<CodeConnectSnippet>` tag, the server delivers them as user rules. Typical uses: prop patterns, accessibility requirements, and team conventions ([Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)).
+
+Because they go with each connection, every implementation (React, SwiftUI) can have its own.
+
+## How to add them
+
+1. In Code Connect UI, select a connected component.
+2. Click **Add instructions for MCP**.
+3. Write how the component should be used: props or configuration, accessibility, common variations, and team conventions.
+
+Source: [Figma: Code Connect UI setup](https://developers.figma.com/docs/code-connect/code-connect-ui-setup/).
+
+To check the result, select the connected component, change its properties in Figma, and look at the snippet that is generated. Figma warns that the preview may differ slightly from what the model produces in real use.
+
+## With template files
+
+MCP instructions belong to Code Connect UI. A connection created with the command line appears in Code Connect UI, but you can edit it only from the command line ([Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)). And template files have no field for instructions: they declare the snippet (`example`), an identifier (`id`), and metadata such as `nestable` or `props` ([Figma: Template API](https://developers.figma.com/docs/code-connect/template-api/)).
+
+<Callout variant="recommendation">
+
+If you connect with template files, write the rules in the component's description in Figma, with the `Docs:` line that links to its document in `docs/` ([Descriptions](/figma/descriptions#a-five-line-template)). `get_design_context` delivers the description, with that link, along with the design ([Descriptions](/figma/descriptions#where-they-appear)), and the agent opens the full document in the repository.
+
+</Callout>
+
+## What to write
+
+<Callout variant="recommendation">
+
+The instructions travel with every instance of the component, so they have to be short: three or four rules, the ones that prevent the most mistakes during implementation. Everything else is in the component's document, and the agent finds it through the [repository's instructions file](/agent-layer/claude-md).
+
+</Callout>
+
+```text filename="MCP instructions: Button"
+- One variant="primary" per view at most. All other actions, "secondary" or "ghost".
+- If iconOnly is true, aria-label is required.
+- Import from "@acme/ui", never from the internal components/ folder.
+- For the size, use the size prop; don't add your own CSS.
+```
+
+Some examples of what fits here and what doesn't:
+
+| Fits in the instructions | Goes in the component's document |
+|---|---|
+| "One primary per view at most" | The explanation of why |
+| "aria-label required if iconOnly" | The whole accessibility section |
+| "Import from @acme/ui" | The complete table of props |
+| "Don't use Tag for actions; use Chip" | All the use cases for Tag |
+
+## Where to get them
+
+The instructions are a summary of the Rules section in the component's document ([Components](/documentation/components#the-template)). Write them from there, not the other way around, so that the `docs/` folder remains the only source ([One source, many destinations](/documentation/one-source-many-channels)).
+
+<Takeaways>
+
+## In short
+
+- Code Connect UI lets you write instructions per connection, which the MCP server delivers to the agent as rules.
+- With template files there are no instructions: the rules arrive through the component's description, with its link to `docs/`.
+- Three or four short rules: the ones that prevent the most mistakes during implementation.
+- They are summarized from the Rules section of the component's document.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)
+- [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)
+- [Figma: Code Connect UI setup](https://developers.figma.com/docs/code-connect/code-connect-ui-setup/)
+- [Figma: Template API](https://developers.figma.com/docs/code-connect/template-api/)

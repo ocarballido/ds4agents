@@ -1,0 +1,139 @@
+---
+title: Mapping properties
+meta_title: "Mapping Figma properties to code props with Code Connect"
+description: How to connect a component in Code Connect UI, how to map its Figma properties to code props with a template file, and how to connect many similar components, such as icons, with a batch file.
+nav_title: Mapping properties
+lastReviewed: 2026-10-23
+---
+
+Mapping means telling Code Connect that Figma's `variant` property corresponds to the `variant` prop in the code, and that Figma's `Error` value corresponds to `invalid={true}`. If you aligned the names in chapter 2, almost all the mapping is direct.
+
+**On this page**
+
+- [Connect in Code Connect UI](#connect-in-code-connect-ui)
+- [Map with a template file](#map-with-a-template-file)
+- [Many components with one template](#many-components-with-one-template)
+- [When the names don't match](#when-the-names-dont-match)
+- [In short](#in-short)
+
+## Connect in Code Connect UI
+
+1. In Figma, open the library file with the published components and switch to Dev Mode.
+2. In the menu next to the file name, choose **Library → Connect components to code**.
+3. Select a component from the list.
+4. Enter the path of the component file, for example `src/components/Button.tsx`, and, if you want, the component name.
+5. For another framework, use the add button in the component's row.
+
+If you connect the GitHub repository from the Code Connect settings, the fields autocomplete the paths and you can search for the components. Without GitHub, you type the paths by hand ([Figma: Code Connect UI setup](https://developers.figma.com/docs/code-connect/code-connect-ui-setup/)).
+
+With the UI, the snippet the agent receives is generated from the path, the name, and the Figma properties ([Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)). That is why aligned names matter: the snippet uses the Figma names.
+
+## Map with a template file
+
+With the command line, each component has a template file with the `.figma.ts` suffix. It starts with a comment that has the URL of the component in Figma, reads the properties of the selected instance, and returns the snippet, the imports, and an identifier ([Figma: Template files](https://developers.figma.com/docs/code-connect/template-files/)).
+
+```ts filename="src/components/Button/Button.figma.ts"
+// url=https://www.figma.com/design/<file>?node-id=<node>
+import figma from 'figma'
+
+const instance = figma.selectedInstance
+
+const label = instance.getString('label')
+const variant = instance.getEnum('variant', {
+  primary: 'primary',
+  secondary: 'secondary',
+  ghost: 'ghost',
+})
+const disabled = instance.getBoolean('disabled')
+
+export default {
+  example: figma.code`<Button variant="${variant}" disabled={${disabled}}>${label}</Button>`,
+  imports: ['import { Button } from "@acme/ui"'],
+  id: 'button',
+}
+```
+
+The project configuration says which files are templates:
+
+```json filename="figma.config.json"
+{
+  "codeConnect": {
+    "include": ["**/*.figma.ts", "**/*.figma.batch.json"],
+    "label": "React",
+    "language": "jsx"
+  }
+}
+```
+
+`language` controls only the syntax highlighting of the snippet in Dev Mode. It is set in the configuration file, not in each template, and markdown is not among the supported values ([Figma: Config file](https://developers.figma.com/docs/code-connect/api/config-file)). An MDX snippet is therefore highlighted as `jsx`.
+
+You publish the connections with `npx figma connect publish` ([Figma: Template files](https://developers.figma.com/docs/code-connect/template-files/)). The methods for reading properties (`getString`, `getEnum`, `getBoolean`, `getInstanceSwap`, `getSlot`, and others) are in the [template API reference](https://developers.figma.com/docs/code-connect/template-api/).
+
+## Many components with one template
+
+A batch file connects many components with the same structure using a single template. The typical case is icons. There are two files ([Figma: Batch files](https://developers.figma.com/docs/code-connect/batch-files/)):
+
+- `*.figma.batch.ts`: the template. It reads each component's data from `figma.batch`.
+- `*.figma.batch.json`: the list of components. Each entry has `url` (required) and, if you want, `component` and `source`, which replace the `// component=` and `// source=` comments of a regular template. Any other fields you add also reach `figma.batch`.
+
+```ts filename="src/icons/icons.figma.batch.ts"
+import figma from 'figma'
+
+export default {
+  example: figma.code`<${figma.batch.component} />`,
+  id: figma.batch.id,
+}
+```
+
+```json filename="src/icons/icons.figma.batch.json"
+{
+  "components": [
+    { "url": "https://www.figma.com/design/<file>?node-id=<node>", "component": "IconArrow", "id": "icon-arrow" },
+    { "url": "https://www.figma.com/design/<file>?node-id=<node>", "component": "IconClose", "id": "icon-close" }
+  ]
+}
+```
+
+If the `include` in `figma.config.json` is your own, as in the previous example, add the `**/*.figma.batch.json` pattern. You don't need to list the `.figma.batch.ts` template: it is read when the list is processed ([Figma: Batch files](https://developers.figma.com/docs/code-connect/batch-files/)).
+
+We verified this with the remote Figma MCP server on October 22, 2026: for entries without `component`, the server didn't return the component name.
+
+<Callout variant="recommendation">
+
+Fill in `component` in every entry of the list, even though it is optional.
+
+</Callout>
+
+## When the names don't match
+
+`getEnum` takes an object that translates each Figma value into the code value ([Figma: Template API](https://developers.figma.com/docs/code-connect/template-api/)). This is how you map, for example, a variant state to a boolean:
+
+```ts filename="TextField.figma.ts (excerpt)"
+const invalid = instance.getEnum('state', { default: false, error: true })
+```
+
+<Callout variant="recommendation">
+
+Every translation like this is a hidden rule that has to be maintained. If a component needs more than one or two, consider aligning the names in Figma or in code ([Code inventory](/audit/code-inventory#what-to-do-with-each-difference)).
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- In Code Connect UI, the component path is enough; the snippet uses the Figma names.
+- With the command line, one `.figma.ts` file per component translates properties into props.
+- For many similar components, such as icons, a batch file: one template and one list, with `component` in every entry.
+- Every translation between different names is a rule to maintain: it is better to align the names.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Code Connect UI setup](https://developers.figma.com/docs/code-connect/code-connect-ui-setup/)
+- [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)
+- [Figma: Template files](https://developers.figma.com/docs/code-connect/template-files/)
+- [Figma: Template API](https://developers.figma.com/docs/code-connect/template-api/)
+- [Figma: Batch files](https://developers.figma.com/docs/code-connect/batch-files/)
+- [Figma: Config file](https://developers.figma.com/docs/code-connect/api/config-file)

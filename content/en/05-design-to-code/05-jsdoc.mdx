@@ -1,0 +1,121 @@
+---
+title: JSDoc for agents
+meta_title: "JSDoc on components and props for the Storybook manifest"
+description: How to write the JSDoc comments on a component, its props, and its stories so that they reach the Storybook manifest, and how to exclude antipatterns.
+nav_title: JSDoc for agents
+lastReviewed: 2026-12-29
+---
+
+Prop types say which values a component accepts. JSDoc comments say when to use it. Storybook extracts those comments into the manifest the agent reads, so they are the way to put usage rules inside the code itself.
+
+**On this page**
+
+- [JSDoc and TypeScript](#jsdoc-and-typescript)
+- [The component summary](#the-component-summary)
+- [The description of each prop](#the-description-of-each-prop)
+- [Stories that explain why](#stories-that-explain-why)
+- [What to exclude from the manifest](#what-to-exclude-from-the-manifest)
+- [In short](#in-short)
+
+## JSDoc and TypeScript
+
+TypeScript documents the shape of the props: which values each one accepts. It doesn't document the intent: when to use each value. Only a comment can hold that.
+
+JSDoc started as a documentation generator for JavaScript ([JSDoc: Getting started](https://jsdoc.app/about-getting-started)). It is not a formal standard but a very widespread comment convention that TypeScript and editors recognize. In `.ts` and `.tsx` files, TypeScript uses only the documentation tags, such as `@deprecated`, `@see`, and `@link`; the other tags are for typing JavaScript files ([TypeScript: JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)).
+
+In this guide we use JSDoc because Storybook extracts those comments into the manifest the agent reads ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)). Code Connect works differently: what it delivers to the agent comes from its [`.figma.ts` template](/design-to-code/mapping-props#map-with-a-template-file) or from its [MCP instructions](/design-to-code/mcp-instructions), if you use Code Connect UI, not from these comments ([Code Connect](/design-to-code/code-connect#what-the-agent-receives)).
+
+## The component summary
+
+Storybook extracts the JSDoc comment above the exported component into the manifest. The agent receives the `@summary` tag if there is one or, if not, a truncated description. Storybook recommends that the summary say when to use the component ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)):
+
+```tsx filename="Button.tsx"
+/**
+ * Use it for actions that stay on the current page. To navigate, use Link.
+ * One variant="primary" per view at most.
+ *
+ * @summary for actions that stay on the current page
+ */
+export const Button = (props: ButtonProps) => { /* … */ };
+```
+
+If you can't edit the component's code, because it is generated or comes from another library, write the comment above the `meta` in its stories file. If there is a description in both places, the one on `meta` wins ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)).
+
+## The description of each prop
+
+Document each prop with a comment in its interface, because the agent uses it to understand how to use the component ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)):
+
+```tsx filename="Button.tsx"
+export interface ButtonProps {
+  /** Visual hierarchy. "danger" only for destructive actions that can't be undone. */
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  /** "sm" only inside tables and filter bars. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Required if iconOnly is true. */
+  'aria-label'?: string;
+}
+```
+
+Storybook 11 extracts the prop types on its server, with the TypeScript compiler, and this is on by default. The previous React extractors, `react-docgen` and `react-docgen-typescript`, are deprecated and will be removed in Storybook 12: if your configuration selects them with `docgenServer: false`, remove that setting ([Storybook: Migration guide](https://storybook.js.org/docs/releases/migration-guide)).
+
+## Stories that explain why
+
+Stories are the manifest's usage examples. Storybook asks that their description explain **why** to use that story, not what it shows, and that each story focus on a single concept ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)):
+
+```tsx filename="Button.stories.tsx"
+/**
+ * For the primary action in a view. Avoid more than one per view.
+ *
+ * @summary for the primary action in a view
+ */
+export const Primary: Story = {
+  args: { variant: 'primary', children: 'Save changes' },
+};
+```
+
+Order matters: the agent receives the first three stories that have code in full. For the rest, it receives the `@summary` or, if they don't have one, the first 90 characters of the description ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)).
+
+<Callout variant="recommendation">
+
+Put the three stories your team reuses most first, and write the `@summary` for all the others.
+
+</Callout>
+
+The examples on this page use the CSF 3 story format. Storybook 11 proposes CSF 4, which creates stories with functions (`preview.meta`, `meta.story`), and keeps the previous formats ([Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)).
+
+## What to exclude from the manifest
+
+Too little context keeps the agent from using the components well; too much irrelevant context hurts its performance. Storybook uses the `manifest` tag to decide what goes in, and recommends excluding stories that show antipatterns and the pages of deprecated components ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)):
+
+```tsx filename="Button.stories.tsx"
+// Story for people: it shows the mistake. It doesn't go in the manifest.
+export const TwoPrimariesAntiPattern: Story = {
+  tags: ['!manifest'],
+};
+```
+
+To exclude a whole file, you remove the `manifest` tag from the `meta` in the default export, and for an MDX page you add `tags={['!manifest']}` to its `Meta` block.
+
+<Callout variant="recommendation">
+
+Copy the "when to use" and the prop rules from the component's document into the JSDoc. If you maintain both by hand, review them together in the same pull request ([Validate the documentation](/documentation/validate-docs)).
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- Types say which values a prop accepts; JSDoc says when to use it, and Storybook passes it to the manifest.
+- The component's `@summary` says when to use it, and each prop has a comment with its usage rule.
+- Antipatterns and deprecated items are excluded from the manifest with `!manifest`.
+
+</Takeaways>
+
+## Sources
+
+- [Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)
+- [Storybook: Migration guide](https://storybook.js.org/docs/releases/migration-guide)
+- [Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)
+- [TypeScript: JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)
+- [JSDoc: Getting started](https://jsdoc.app/about-getting-started)
