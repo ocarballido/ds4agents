@@ -26,14 +26,14 @@ The tools already give shape to this idea. Storybook recommends excluding from i
 
 An agent doesn't read the whole system every time. It works with a limited context window, and Anthropic describes that context as a finite resource with diminishing returns: every piece of data that goes in uses up part of the model's attention ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). Storybook says it from the component side: too little context keeps the agent from using the components well, but too much irrelevant context also hurts its performance ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)).
 
-The practical consequence: documenting all forty components in the same detail doesn't help. What helps is knowing which ones matter, documenting those well, and marking the rest.
+The practical consequence: documenting every component in the same detail doesn't help. What helps is knowing which ones matter, documenting those well, and marking the rest.
 
 ## What the audit measures
 
 | Question | What you record for each component |
 |---|---|
 | What exists | Name, atomic level, and functional category |
-| What status it has | Stable, beta, or deprecated, and its replacement if it is deprecated |
+| What status it has | Stable, beta, deprecated, only in Figma, or only in code, and its replacement if it is deprecated |
 | Where it exists | Only in Figma, only in code, or in both |
 | Whether they match | Differences in name, properties, or values |
 | Whether it is used | Insertions and detaches, if you have library analytics |

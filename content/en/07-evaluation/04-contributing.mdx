@@ -60,7 +60,7 @@ The second-to-last item prevents the contradictions that, according to Claude Co
 2. Write the replacement in its Figma description and move it to the Deprecated page ([Library structure](/figma/library-structure#keep-deprecated-items-out-of-the-library)).
 3. Add the `!manifest` tag to its Storybook story, so that it doesn't reach the agent ([JSDoc for agents](/design-to-code/jsdoc#what-to-exclude-from-the-manifest)).
 4. Record it in the Deprecated section of the changelog.
-5. Keep it for at least one major version before you remove it.
+5. Remove it in the next major version, no earlier: if it is deprecated in 1.4.0, you can remove it in 2.0.0.
 
 ## Roles
 
@@ -79,7 +79,7 @@ On a small team, one person covers several roles. What matters is that the proce
 
 - Changes are made in a branch and follow an order: design, code, document, Code Connect, evaluations, and changelog.
 - A component without every item in the Definition of Done is not done; its status is decided by the code and the validation, not by the documentation.
-- A component is retired with a replacement, out of the manifest, and with at least one major version of notice.
+- A component is retired with a replacement, out of the manifest, and is not removed before the next major version.
 
 </Takeaways>
 

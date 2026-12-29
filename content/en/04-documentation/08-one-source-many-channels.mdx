@@ -28,6 +28,7 @@ Each tool reads the system's rules in a different place: the Figma agent, in the
 | Design system in Claude | Claude Design, in chats, in Artifacts, and in Claude Code | In beta; it is an artifact created from a chat or published with `/design-sync` from the repository | [Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design) |
 | Project knowledge | The chats in that Project | Used in all its chats | [Claude Help: Projects](https://support.claude.com/en/articles/9519177) |
 | Storybook MDX documentation | Agents that query Storybook, with its skills or its MCP | Only what is written in the MDX | [Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices) |
+| Component JSDoc | Agents that query Storybook, with its skills or its MCP | The component's `@summary` or, if there isn't one, a truncated description | [Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices) |
 | `DESIGN.md` | Agents that support the format | In alpha; tokens in YAML and text in Markdown | [DESIGN.md](https://github.com/google-labs-code/design.md) |
 
 <Flow caption="The docs folder as the single source of the rules, published to each destination.">

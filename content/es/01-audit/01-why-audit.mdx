@@ -26,14 +26,14 @@ Las herramientas ya dan forma a esta idea. Storybook recomienda excluir de su ma
 
 Un agente no lee el sistema entero cada vez. Trabaja con una ventana de contexto limitada, y Anthropic describe ese contexto como un recurso finito, con rendimientos decrecientes: cada dato que entra consume parte de la atención del modelo ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). Storybook lo dice desde el lado de los componentes: poco contexto impide al agente usar bien los componentes, pero demasiado contexto irrelevante también empeora su rendimiento ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)).
 
-La consecuencia práctica: documentar los cuarenta componentes con el mismo detalle no ayuda. Ayuda saber cuáles importan, documentar bien esos y marcar el resto.
+La consecuencia práctica: documentar todos los componentes con el mismo detalle no ayuda. Ayuda saber cuáles importan, documentar bien esos y marcar el resto.
 
 ## Qué mide la auditoría
 
 | Pregunta | Qué anotas por componente |
 |---|---|
 | Qué existe | Nombre, nivel atómico y categoría funcional |
-| En qué estado está | Estable, beta u obsoleto, y su sustituto si es obsoleto |
+| En qué estado está | Estable, beta, obsoleto, solo en Figma o solo en código, y su sustituto si es obsoleto |
 | Dónde existe | Solo en Figma, solo en código o en los dos |
 | Si coinciden | Diferencias de nombre, de propiedades o de valores |
 | Si se usa | Inserciones y separaciones, si tienes analíticas de librería |

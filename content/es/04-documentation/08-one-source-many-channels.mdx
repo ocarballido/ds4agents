@@ -28,6 +28,7 @@ Cada herramienta lee las reglas del sistema en un sitio distinto: el agente de F
 | Sistema de diseño en Claude | Claude Design, en los chats, en Artifacts y en Claude Code | En beta; es un artifact que se crea desde un chat o se publica con `/design-sync` desde el repositorio | [Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design) |
 | Conocimiento de un Project | Los chats de ese Project | Se usa en todos sus chats | [Claude Help: Projects](https://support.claude.com/en/articles/9519177) |
 | Documentación MDX de Storybook | Agentes que consultan Storybook, con sus skills o su MCP | Solo lo escrito en el MDX | [Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices) |
+| JSDoc de los componentes | Agentes que consultan Storybook, con sus skills o su MCP | El `@summary` del componente o, si no hay, una descripción recortada | [Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices) |
 | `DESIGN.md` | Los agentes que admitan el formato | En versión alfa; tokens en YAML y texto en Markdown | [DESIGN.md](https://github.com/google-labs-code/design.md) |
 
 <Flow caption="La carpeta docs como fuente única de las reglas, publicada en cada destino.">

@@ -27,11 +27,11 @@ Without patterns, an agent that has to build a form chooses components one by on
 | Section | What to write |
 |---|---|
 | Problem | What the user needs to do |
-| Components | The list of components it uses, as links to their documents |
+| Components | The list of components it uses, in `components` in the frontmatter |
 | Recipe | The steps in order, with the component, props, and tokens for each one |
 | Variants | The changes for common cases |
 | Antipatterns | The common mistakes, with the reason |
-| Reference | The link to its example in Figma |
+| Reference | The link to its example in Figma, in `figma` in the frontmatter |
 
 ## The template
 
@@ -40,7 +40,7 @@ Without patterns, an agent that has to build a form chooses components one by on
 name: Login
 type: pattern
 status: stable
-components: [Card, TextField, Button, Link, Alert]
+components: [Card, TextField, Button, Link, Alert, Divider]
 figma: https://www.figma.com/design/<file>?node-id=<node>
 ---
 

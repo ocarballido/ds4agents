@@ -14,6 +14,7 @@ Los tipos de las props dicen qué valores admite un componente. Los comentarios 
 - [El resumen del componente](#el-resumen-del-componente)
 - [La descripción de cada prop](#la-descripción-de-cada-prop)
 - [Historias que explican el porqué](#historias-que-explican-el-porqué)
+- [Del documento al JSDoc](#del-documento-al-jsdoc)
 - [Qué excluir del manifiesto](#qué-excluir-del-manifiesto)
 - [En resumen](#en-resumen)
 
@@ -83,6 +84,14 @@ Pon primero las tres historias que más reutiliza tu equipo y escribe el `@summa
 
 Los ejemplos de esta página usan el formato de historias CSF 3. Storybook 11 propone CSF 4, que crea las historias con funciones (`preview.meta`, `meta.story`), y mantiene los formatos anteriores ([Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)).
 
+## Del documento al JSDoc
+
+<Callout variant="recommendation">
+
+La regla vive en el documento del componente, en `docs/components/`. El JSDoc es un destino más, como la descripción de Figma ([Una fuente, varios destinos](/documentation/one-source-many-channels)): lleva un resumen del "cuándo usar" y de las reglas de las props. Si una regla cambia, cámbiala primero en el documento y actualiza el JSDoc en el mismo pull request.
+
+</Callout>
+
 ## Qué excluir del manifiesto
 
 Poco contexto impide al agente usar bien los componentes; demasiado contexto irrelevante empeora su rendimiento. Storybook usa la etiqueta `manifest` para decidir qué entra, y recomienda excluir las historias que muestran antipatrones y las páginas de componentes obsoletos ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)):
@@ -95,12 +104,6 @@ export const TwoPrimariesAntiPattern: Story = {
 ```
 
 Para excluir un archivo entero se quita la etiqueta `manifest` del `meta` de la exportación por defecto, y para una página MDX se añade `tags={['!manifest']}` a su bloque `Meta`.
-
-<Callout variant="recommendation">
-
-Copia en el JSDoc el "cuándo usar" y las reglas de las props desde el documento del componente. Si mantienes los dos a mano, revísalos juntos en el mismo pull request ([Validar la documentación](/documentation/validate-docs)).
-
-</Callout>
 
 <Takeaways>
 

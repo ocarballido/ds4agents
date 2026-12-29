@@ -133,7 +133,7 @@ For a coding agent, the equivalent places are the component's document in `docs/
 
 We did it with our system's pilot on November 2, 2026: nine tasks split as in the table (four with a pattern, two without a pattern, one from Figma, and two trap tasks), each one in a new Claude Code session with no context, scored with the [three types of grader](/evaluation/rubric#three-types-of-grader). Three things we didn't expect and one we missed:
 
-- **One trial per task, not three.** Each trial is a complete agent session plus its review, and seven trials used up more than half of our account's usage in five hours. With all nine tasks passed on the first trial, we skipped the other two: the result is pass@1 and says nothing about consistency.
+- **One trial per task, not three.** Each trial is a complete agent session plus its review, and seven trials used up more than half of our Claude account's five-hour usage limit. With all nine tasks passed on the first trial, we skipped the other two: the result is pass@1 and says nothing about consistency.
 - **All nine tasks scored a 3.** They barely distinguish a good trial from a bad one. Besides, the rubric measures the use of the system, not the content: two agents wrote content of their own and said so, and the score doesn't reflect it.
 - **The agent followed the design even though it contradicted a decision.** The Figma frame for the task had text from before a project decision that the agent had in its context, and the agent copied it as it was.
 - **We didn't do the comparison without the system.** With nine top scores and nothing to compare them with, we don't know how much our documentation contributes. That is why we propose it now.

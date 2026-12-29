@@ -165,39 +165,17 @@ Se completa al traducir cada script.
 
 ## Frases ambiguas o posibles errores
 
-No se corrigen en la traducción. Los revisa Oscar.
+Las que salieron al traducir están resueltas (Oscar, 2026-12-29; decisión G51 y `docs/historial.md`). Si aparece otra al actualizar una traducción, no se corrige por cuenta propia: se anota aquí y la revisa Oscar.
+
+Diferencias entre los dos idiomas que son a propósito:
 
 | Dónde | Qué |
 |---|---|
-| `messages/es.json`, `Home.metaDescription` | Dice "Una guía abierta en español". Resuelto (Oscar, 2026-12-29): en inglés se quita "in Spanish". |
-| `messages/en.json`, claves que ya existían | Tres textos del curso de designtokens101 decían "lesson". Resuelto (Oscar, 2026-12-29): "Contents" y "page". |
-| `00-start-here/02`, "Lo que no se ve en el dibujo" | "Storybook lo resume en cómo trabaja un agente con sus skills": *sus* puede ser de Storybook o del agente. Traducido como las skills de Storybook. |
-| `00-start-here/02`, tabla de reglas y "Fuentes" | La misma fuente aparece con dos títulos: "Claude Code: Memory" y "Claude Code: How Claude remembers your project". También "Claude Help: Set up your design system" y "…in Claude Design" (aquí y en `04-requirements`). Se conservan los dos. |
-| `00-start-here/04`, analíticas de librería | La tabla da Education solo para K-12, y la nota solo excluye Starter y Professional. Falta decir qué pasa con el resto de Education. |
-| `01-audit/01`, "Más contexto no es mejor contexto" | "Documentar los cuarenta componentes": es la primera vez que se habla de cuarenta. Traducido como "all forty components". |
-| `01-audit/01` y `02`, columna Estado | Dicen "Estable, beta u obsoleto", pero la tabla de estados y la plantilla tienen cinco (`figma-only` y `code-only`). |
-| `01-audit/02`, `03` y `05`, columnas del inventario | Las páginas piden las columnas Propiedades, Variables, Descripción y Diferencias, y la plantilla de `05` no las tiene (las diferencias van en un apartado). |
-| `02-figma/01`, "Una estructura de páginas" | "Lo importante no es el nombre de cada una", pero la página Examples sí tiene que llamarse así para que Figma reconozca los ejemplos, como dice la misma página más abajo. |
-| `02-figma/06`, introducción | "Es la primera función de Figma pensada para escribir reglas de uso que un agente lea": afirmación sin fuente. |
-| `02-figma/02`, tabla de la convención | El ejemplo a evitar `Tamaño` es un nombre en español. En inglés se ha cambiado por `Button size`, porque `Size` solo fallaría por la mayúscula, como `Type`. |
-| `03-tokens/04`, plantilla `rules-tokens.md` | "Los tokens con $deprecated no se usan. Su descripción dice cuál usar": en el resto del capítulo, el sustituto va en el texto de `$deprecated`, no en `$description`. |
-| `03-tokens/03`, `05-design-to-code/02` y `03`, "En resumen" | Tienen cuatro viñetas; la convención de `content/README.md` son tres. |
-| `04-documentation/01`, frontmatter de `button.md` | Tiene `status: stable` y no lleva `tokens`, que `validate-docs.mjs` exige a los estables: quien lo copie recibe un error. |
-| `04-documentation/05`, plantilla de TextField | El estado `read-only` no está en Props ni entre los que pone el navegador, y los ejemplos usan `type` y `placeholder`, que tampoco están en Props. |
-| `04-documentation/06`, plantilla de patrón | La tabla pide los apartados Componentes y Referencia, y la plantilla solo los lleva en el frontmatter. `components` no incluye `Divider`, que se usa en Variantes. |
-| `04-documentation/03`, "Por dónde empezar" | "Casi ningún sistema los documenta" (los patrones): afirmación sin fuente. |
-| `04-documentation/10`, "El entregable" | La lista no incluye la guía de voz y tono, que sí está en los pasos y en "En resumen". |
-| `04-documentation/07`, plantilla de voz y tono | Adaptada, porque habla del idioma: "Tuteo" es `Address the reader as "you"`, "Tratamiento (tú o usted)" es "Form of address (formal or informal)" y la fila Item / elemento se invierte (Element / item). |
-| `05-design-to-code/05`, recomendación final | Pide copiar en el JSDoc reglas que ya están en `docs/`; en `04-documentation/02`, "cada regla vive en un solo archivo". Además, va en "Qué excluir del manifiesto" y no trata de eso. |
-| `05-design-to-code/02`, estado de error | La introducción habla del valor `Error`; el ejemplo de `getEnum` usa `error`, en minúscula. El inventario del capítulo 1 usa `State=Error`. |
-| `06-agent-layer/02`, plantilla de `AGENTS.md` | El comando es `npm run validate:docs`; en `04-documentation/09`, `package.json` lo llama `docs:check`. Quien siga la guía tendrá un comando que no existe. Resuelto (Oscar, 2026-12-29): `docs:check` en los dos idiomas. |
-| `06-agent-layer/07`, "Una primera prueba" | "El agente cargó solo la skill": *solo* puede ser "por su cuenta" o "únicamente". Traducido como "on its own", porque `06-agent-layer/03` dice que la cargó sola por su descripción. |
-| `06-agent-layer/01`, "El contexto es un recurso limitado" | Habla de "los cuarenta documentos de componentes", como `01-audit/01`: un número de ejemplo que no se presenta como tal. |
-| `06-agent-layer/05`, aviso final | "Una versión anterior de esta página lo proponía" se ha conservado, aunque en inglés no hubo versión anterior. |
-| `07-evaluation/03`, la rúbrica | La nota 2 admite "uno o dos valores literales" sin "romper una regla escrita", pero la guía pide escribir "nunca valores literales" como regla (`AGENTS.md`, `rules-tokens.md`): ese caso sería a la vez un 2 y un 1. |
-| `07-evaluation/02`, "Nuestra primera tanda" | "Más de la mitad del uso de nuestra cuenta en cinco horas": puede ser el límite de uso de cinco horas de Claude o el tiempo que se tardó en gastarlo. Traducido literal. |
-| `07-evaluation/04`, "Retirar un componente" | "Mantenlo al menos una versión mayor antes de eliminarlo": no queda claro si se puede eliminar en la siguiente mayor. En los ejemplos, LegacyButton queda obsoleto en 1.4.0 y se elimina en 2.0.0. |
-| `99-resources/02`, tabla de términos | En inglés, las filas van en el orden alfabético inglés: no coinciden una a una con las del original. |
+| `02-figma/02`, tabla de la convención | El ejemplo a evitar `Tamaño` es `Button size` en inglés, porque `Size` solo fallaría por la mayúscula, como `Type`. |
+| `04-documentation/07`, plantilla de voz y tono | Habla del idioma: "Tuteo" es `Address the reader as "you"`, "Tratamiento (tú o usted)" es "Form of address (formal or informal)" y la fila Item / elemento se invierte (Element / item). |
+| `06-agent-layer/05`, aviso final | "Una versión anterior de esta página lo proponía" solo está en español: la página en inglés no tuvo versión anterior. |
+| `99-resources/02`, tabla de términos | En inglés, las filas van en el orden alfabético inglés. |
+| Fuentes | En el texto, el título corto ("Claude Code: Memory"); en "Fuentes", el completo ("Claude Code: How Claude remembers your project"). Igual en los dos idiomas. |
 
 ## Títulos de capítulo y grupos del menú
 
@@ -464,6 +442,7 @@ La lee `tools/check-translation.mjs`: si cambia un encabezado en inglés, se cam
 | `/design-to-code/jsdoc` | El resumen del componente | The component summary | `el-resumen-del-componente` | `the-component-summary` |
 | `/design-to-code/jsdoc` | La descripción de cada prop | The description of each prop | `la-descripción-de-cada-prop` | `the-description-of-each-prop` |
 | `/design-to-code/jsdoc` | Historias que explican el porqué | Stories that explain why | `historias-que-explican-el-porqué` | `stories-that-explain-why` |
+| `/design-to-code/jsdoc` | Del documento al JSDoc | From the document to JSDoc | `del-documento-al-jsdoc` | `from-the-document-to-jsdoc` |
 | `/design-to-code/jsdoc` | Qué excluir del manifiesto | What to exclude from the manifest | `qué-excluir-del-manifiesto` | `what-to-exclude-from-the-manifest` |
 | `/design-to-code/checklist` | El entregable | The deliverable | `el-entregable` | `the-deliverable` |
 | `/design-to-code/checklist` | Pasos | Steps | `pasos` | `steps` |

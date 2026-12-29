@@ -14,6 +14,7 @@ Prop types say which values a component accepts. JSDoc comments say when to use 
 - [The component summary](#the-component-summary)
 - [The description of each prop](#the-description-of-each-prop)
 - [Stories that explain why](#stories-that-explain-why)
+- [From the document to JSDoc](#from-the-document-to-jsdoc)
 - [What to exclude from the manifest](#what-to-exclude-from-the-manifest)
 - [In short](#in-short)
 
@@ -83,6 +84,14 @@ Put the three stories your team reuses most first, and write the `@summary` for 
 
 The examples on this page use the CSF 3 story format. Storybook 11 proposes CSF 4, which creates stories with functions (`preview.meta`, `meta.story`), and keeps the previous formats ([Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)).
 
+## From the document to JSDoc
+
+<Callout variant="recommendation">
+
+The rule lives in the component's document, in `docs/components/`. JSDoc is one more destination, like the Figma description ([One source, many destinations](/documentation/one-source-many-channels)): it carries a summary of the "when to use" and the prop rules. If a rule changes, change it first in the document and update the JSDoc in the same pull request.
+
+</Callout>
+
 ## What to exclude from the manifest
 
 Too little context keeps the agent from using the components well; too much irrelevant context hurts its performance. Storybook uses the `manifest` tag to decide what goes in, and recommends excluding stories that show antipatterns and the pages of deprecated components ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)):
@@ -95,12 +104,6 @@ export const TwoPrimariesAntiPattern: Story = {
 ```
 
 To exclude a whole file, you remove the `manifest` tag from the `meta` in the default export, and for an MDX page you add `tags={['!manifest']}` to its `Meta` block.
-
-<Callout variant="recommendation">
-
-Copy the "when to use" and the prop rules from the component's document into the JSDoc. If you maintain both by hand, review them together in the same pull request ([Validate the documentation](/documentation/validate-docs)).
-
-</Callout>
 
 <Takeaways>
 

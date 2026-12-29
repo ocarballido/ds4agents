@@ -60,7 +60,7 @@ El penúltimo punto evita las contradicciones que, según Claude Code, hacen que
 2. Escribe el sustituto en su descripción de Figma y muévelo a la página Deprecated ([Estructura de la librería](/figma/library-structure#lo-obsoleto-fuera-de-la-librería)).
 3. Añade a su historia de Storybook la etiqueta `!manifest`, para que no llegue al agente ([JSDoc para agentes](/design-to-code/jsdoc#qué-excluir-del-manifiesto)).
 4. Anótalo en la sección Deprecated del changelog.
-5. Mantenlo al menos una versión mayor antes de eliminarlo.
+5. Elimínalo en la siguiente versión mayor, no antes: si queda obsoleto en la 1.4.0, puedes quitarlo en la 2.0.0.
 
 ## Roles
 
@@ -79,7 +79,7 @@ En un equipo pequeño, una persona cubre varios roles. Lo que importa es que el 
 
 - Los cambios se hacen en una rama y siguen un orden: diseño, código, documento, Code Connect, evaluaciones y changelog.
 - Un componente sin todos los puntos de la Definition of Done no está terminado; su estado lo deciden el código y la validación, no la documentación.
-- Un componente se retira con sustituto, fuera del manifiesto y con al menos una versión mayor de aviso.
+- Un componente se retira con sustituto, fuera del manifiesto, y no se elimina antes de la siguiente versión mayor.
 
 </Takeaways>
 

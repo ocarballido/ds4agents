@@ -2,6 +2,16 @@
 
 Detalle de lo hecho en cada frente, con fecha. Lo más reciente, arriba.
 
+## 2026-12-29 · Contenido · Dudas del original (G51)
+
+- Resueltas en español y en inglés las dudas anotadas al traducir. Oscar decide cuatro (G51); las demás tenían una sola respuesta.
+- Contrastado con su fuente: las analíticas de librería están en Education solo para K-12 (ayuda de Figma, editada el 2026-10-27); las skills de las que habla `00-start-here/02` son las de Storybook; "más de la mitad del uso en cinco horas" era el límite de cinco horas de Claude (del 10 % al 72 %, V65 en designtokens101).
+- Afirmaciones sin fuente retiradas: "la primera función de Figma pensada para escribir reglas de uso que un agente lea" (`02-figma/06`) y "casi ningún sistema los documenta" (`04-documentation/03`).
+- Plantillas corregidas: `button.md` lleva `tokens`; TextField, sin el estado `read-only` y con los atributos nativos de `<input>`; login, con `Divider`; en `rules-tokens.md`, el sustituto está en el texto de `$deprecated`.
+- Contradicciones: los cinco estados del inventario, el nombre obligatorio de la página Examples, el valor `error` de `state`, la guía de voz y tono en el entregable del capítulo 4 y "los cuarenta componentes". "En resumen", con tres viñetas en las tres páginas que tenían cuatro.
+- `/design-to-code/jsdoc` tiene un apartado nuevo, "Del documento al JSDoc", y `/documentation/one-source-many-channels`, el JSDoc en la tabla de destinos.
+- `lastReviewed` no cambia: no se han vuelto a revisar las fuentes de las páginas.
+
 ## 2026-12-29 · Contenido y desarrollo · La guía en inglés (G49, G50)
 
 - Traducidas las 53 páginas, los `meta.json` y las claves de `messages/en.json` que faltaban, un commit por capítulo. Oscar aprueba el glosario y el tono con el primero. Criterios, glosario y dudas del original en `docs/traduccion-en.md`.

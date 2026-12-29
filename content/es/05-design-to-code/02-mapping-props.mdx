@@ -6,7 +6,7 @@ nav_title: Mapear propiedades
 lastReviewed: 2026-10-23
 ---
 
-Mapear es decir a Code Connect que la propiedad `variant` de Figma corresponde a la prop `variant` del código, y que el valor `Error` de Figma corresponde a `invalid={true}`. Si en el capítulo 2 alineaste los nombres, casi todo el mapeo es directo.
+Mapear es decir a Code Connect que la propiedad `variant` de Figma corresponde a la prop `variant` del código, y que el valor `error` de Figma corresponde a `invalid={true}`. Si en el capítulo 2 alineaste los nombres, casi todo el mapeo es directo.
 
 **En esta página**
 
@@ -123,8 +123,7 @@ Cada traducción así es una regla escondida que hay que mantener. Si un compone
 ## En resumen
 
 - En Code Connect UI basta con la ruta del componente; el fragmento usa los nombres de Figma.
-- Con la línea de comandos, un archivo `.figma.ts` por componente traduce propiedades a props.
-- Para muchos componentes iguales, como los iconos, un archivo batch: una plantilla y una lista, con `component` en cada entrada.
+- Con la línea de comandos, un archivo `.figma.ts` por componente traduce propiedades a props; para muchos componentes iguales, como los iconos, basta un archivo batch.
 - Cada traducción entre nombres distintos es una regla que mantener: mejor alinear los nombres.
 
 </Takeaways>
