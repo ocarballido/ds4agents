@@ -1,0 +1,89 @@
+---
+title: Contributing
+meta_title: "Contribution process and component Definition of Done for AI agents"
+description: How to add or change a component without breaking what agents read, which Definition of Done it has to meet, and how to retire a component.
+nav_title: Contributing
+lastReviewed: 2026-10-22
+---
+
+A system prepared for agents degrades as soon as someone adds a component without a document or changes a prop without updating Code Connect. The contribution process prevents that: it says what a component needs in order to be considered done.
+
+**On this page**
+
+- [The process](#the-process)
+- [Definition of Done](#definition-of-done)
+- [Retire a component](#retire-a-component)
+- [Roles](#roles)
+- [In short](#in-short)
+
+## The process
+
+Figma's guide to design systems suggests making changes in a branch, so as not to disrupt the people who use the library, and reviewing and approving them before merging them into a version. Figma's branching feature is on the Organization and Enterprise plans ([Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)).
+
+<Callout variant="recommendation">
+
+A change to the system follows these steps, in this order:
+
+1. **Proposal:** the problem, where it would be used, and which existing component doesn't solve it.
+2. **Design** in a branch of the Figma library.
+3. **Code** and its Storybook story.
+4. **Document** in `docs/`, with frontmatter.
+5. **Code Connect** and its rules for the agent: MCP instructions with Code Connect UI, or the description with its link to `docs/` with template files.
+6. **Evaluations:** the regression ones still pass.
+7. **Changelog** and publishing to every destination.
+
+</Callout>
+
+## Definition of Done
+
+```markdown filename="CONTRIBUTING.md (excerpt)"
+## Component Definition of Done
+- [ ] It meets the Ready for AI list in Figma
+- [ ] It uses only semantic or component tokens
+- [ ] It has a document in docs/components/ and passes validation
+- [ ] It is connected with Code Connect, with MCP instructions (Code Connect UI) or with the description and its link to docs/ (templates)
+- [ ] It has a story with @summary, and JSDoc on its props
+- [ ] The regression evaluations still pass
+- [ ] It doesn't contradict any rule written in docs/rules/ or in AGENTS.md
+- [ ] It has an entry in CHANGELOG.md
+
+Without every item, the component is not done.
+```
+
+The Definition of Done says when a component is done, not what its status is. The status follows the criteria in the [inventory](/audit/figma-inventory#the-status-of-each-component): if it lacks code or validation, or has open issues, it is `beta`; if it lacks only the document, that is recorded in the Doc column.
+
+The second-to-last item prevents the contradictions that, according to Claude Code, make the agent pick an instruction at random ([Claude Code: Memory](https://code.claude.com/docs/en/memory)).
+
+## Retire a component
+
+1. Change it to `status: deprecated` and add `replaced_by` in its document.
+2. Write the replacement in its Figma description and move it to the Deprecated page ([Library structure](/figma/library-structure#keep-deprecated-items-out-of-the-library)).
+3. Add the `!manifest` tag to its Storybook story, so that it doesn't reach the agent ([JSDoc for agents](/design-to-code/jsdoc#what-to-exclude-from-the-manifest)).
+4. Record it in the Deprecated section of the changelog.
+5. Keep it for at least one major version before you remove it.
+
+## Roles
+
+| Role | Responsibility |
+|---|---|
+| System owner | Decides, reviews contributions, and publishes versions |
+| Design lead | The Figma library, the guidelines, and the documentation |
+| Development lead | The components, the tokens, Code Connect, and continuous integration |
+| Contributor | Proposes and builds following the process |
+
+On a small team, one person covers several roles. What matters is that the process is written down.
+
+<Takeaways>
+
+## In short
+
+- Changes are made in a branch and follow an order: design, code, document, Code Connect, evaluations, and changelog.
+- A component without every item in the Definition of Done is not done; its status is decided by the code and the validation, not by the documentation.
+- A component is retired with a replacement, out of the manifest, and with at least one major version of notice.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)

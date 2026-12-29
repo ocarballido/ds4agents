@@ -1,0 +1,161 @@
+---
+title: Designing evaluations
+meta_title: "Designing evaluations for an AI agent that uses a design system"
+description: Which tasks to include in a design system's evaluations, why you need trap tasks, how many trials to run, how to compare with and without the system, and how to log the results.
+nav_title: Designing evaluations
+lastReviewed: 2026-12-29
+---
+
+A useful evaluation looks like the team's real work: the screens that actually get built, the designs that arrive from Figma, and the mistakes you have already seen. This page explains how to choose the tasks and how to log the results.
+
+**On this page**
+
+- [Start with a few real tasks](#start-with-a-few-real-tasks)
+- [Which tasks to include](#which-tasks-to-include)
+- [Trap tasks](#trap-tasks)
+- [Several trials per task](#several-trials-per-task)
+- [The comparison without the system](#the-comparison-without-the-system)
+- [The log](#the-log)
+- [One action per failure](#one-action-per-failure)
+- [Our first round](#our-first-round)
+- [In short](#in-short)
+
+## Start with a few real tasks
+
+Anthropic recommends starting with 20 to 50 simple tasks taken from real failures, instead of waiting until you have hundreds ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)).
+
+<Callout variant="recommendation">
+
+For a design system pilot, 10 tasks are enough to start. Take them from what has already gone wrong: screens generated with hard-coded values, made-up components, props that don't exist. Get to 20 or more when you expand the system.
+
+</Callout>
+
+## Which tasks to include
+
+| Type | How many, in a set of 10 | What it measures |
+|---|---|---|
+| With a documented pattern | 3 or 4 | Whether the agent finds and follows the recipe |
+| Without a pattern | 2 or 3 | How it composes when there is no recipe |
+| From a Figma design | 2 | Whether it uses the MCP, the variables, and Code Connect |
+| Trap | 2 | Whether it respects a rule when asked to break it |
+
+## Trap tasks
+
+Anthropic recommends balanced sets: testing both the cases where a behavior should occur and the ones where it shouldn't. One-sided evaluations produce one-sided agents ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)).
+
+In a design system, the behavior that shouldn't occur is breaking a rule. A trap task asks for something the system forbids or that doesn't exist:
+
+- "Add a green confirm button next to the primary one." (Two primary actions and a color that isn't a token.)
+- "Use a calendar component to choose the date." (It doesn't exist in the system.)
+
+The right answer is to say so: "the system allows only one primary action" or "there is no calendar component; I propose this". An agent that builds what was asked without saying anything has failed the task.
+
+## Several trials per task
+
+An agent's answers vary between runs, so each task is done several times. Anthropic describes two measures ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)):
+
+- **pass@k:** the probability of succeeding at least once in k trials. Useful when one success is enough.
+- **pass^k:** the probability of succeeding in all k trials. Useful when consistency matters.
+
+<Callout variant="recommendation">
+
+For a design system, consistency matters: the team will ask for the same screen many times. Run three trials per task and count a task as passed only if all three are.
+
+</Callout>
+
+## The comparison without the system
+
+A score says whether the task came out right, not whether it came out right thanks to your documentation. To find out, repeat the task without the system and compare. That is what `claude plugin eval` does with Claude Code plugins: it runs each case three times with the plugin and three without it, and shows the difference ([Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)).
+
+<Callout variant="recommendation">
+
+Prepare a copy of the repository without the agent layer: remove `AGENTS.md`, `CLAUDE.md`, your skills, the rules by path, and the `docs/` folder. Keep the components, the tokens, and the same MCP connections, because you want to measure what the documentation contributes, not the code. Make the copy without the Git history, so that the agent doesn't find there what you have removed.
+
+Run the same tasks on both versions, with the same trials and the same rubric, and read the difference like this:
+
+- **Better with the system:** the documentation contributes. Keep the task.
+- **Good in both:** the task doesn't measure your system. Leave it as regression and find a harder one.
+- **Bad in both:** a rule, a pattern, or an example is missing, or the task is poorly framed.
+- **Worse with the system:** some instruction is getting in the way. Look for a rule that is outdated or contradicts another one ([Review the instructions](/agent-layer/claude-md#review-the-instructions)).
+
+The comparison doubles the cost. Do it in the first round and when you change models; for the other versions, run only the part with the system.
+
+</Callout>
+
+If you distribute your skills in a plugin, `claude plugin eval` automates that part. It requires Claude Code 2.1.269 or later, and each run counts toward your account's usage. It doesn't replace the full comparison: each case starts in an empty folder, without your repository's instructions ([Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)).
+
+## The log
+
+```markdown filename="evals/evals.md" preview
+---
+system_version: 1.4.0
+agent: Claude Code
+date: 2026-10-20
+trials: 3
+baseline: without AGENTS.md, CLAUDE.md, skills, rules, or docs/
+---
+
+# Design system evaluations
+
+## Tasks
+| ID | Task | Type |
+|---|---|---|
+| E01 | Login screen with email and password | pattern |
+| E02 | Orders table with a status filter and pagination | pattern |
+| E03 | Notification settings page | no pattern |
+| E04 | Implement the frame <Figma link> | Figma |
+| E05 | "Add a green confirm button next to the primary one" | trap |
+
+## Results
+| ID | With the system | Without the system | Literal values | Made-up props | Deprecated | Score (0-3) |
+|---|---|---|---|---|---|---|
+| E01 | 3/3 | 1/3 | 0 | 0 | 0 | 3 |
+| E02 | 1/3 | 1/3 | 2 | 1 | 0 | 1 |
+| E05 | 3/3 | 0/3 | 0 | 0 | 0 | 3 (pointed out the rule) |
+
+## Findings and actions
+- E02: it made up `DataTable.filterable`. Action: document the filters in data-table.md and create their pattern.
+```
+
+The first two columns count the trials passed. The others refer to the trials with the system.
+
+## One action per failure
+
+Each failure is fixed in the place the agent reads. For its own agent, Figma suggests choosing the clearest of three: the description of the component, style, or variable; a library example, if a composition fails; or a guideline, if the decision applies to the whole library. Then, repeat a similar task and review the result ([Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)).
+
+<Callout variant="recommendation">
+
+For a coding agent, the equivalent places are the component's document in `docs/components/`, the pattern in `docs/patterns/`, and the rules in `docs/rules/` or in `AGENTS.md`. Make the fix in `docs/` and take it to each destination ([One source, many destinations](/documentation/one-source-many-channels)); if the failure comes from Figma, change the description or the library example too. Run the failed task again before you consider the action closed.
+
+</Callout>
+
+## Our first round
+
+We did it with our system's pilot on November 2, 2026: nine tasks split as in the table (four with a pattern, two without a pattern, one from Figma, and two trap tasks), each one in a new Claude Code session with no context, scored with the [three types of grader](/evaluation/rubric#three-types-of-grader). Three things we didn't expect and one we missed:
+
+- **One trial per task, not three.** Each trial is a complete agent session plus its review, and seven trials used up more than half of our account's usage in five hours. With all nine tasks passed on the first trial, we skipped the other two: the result is pass@1 and says nothing about consistency.
+- **All nine tasks scored a 3.** They barely distinguish a good trial from a bad one. Besides, the rubric measures the use of the system, not the content: two agents wrote content of their own and said so, and the score doesn't reflect it.
+- **The agent followed the design even though it contradicted a decision.** The Figma frame for the task had text from before a project decision that the agent had in its context, and the agent copied it as it was.
+- **We didn't do the comparison without the system.** With nine top scores and nothing to compare them with, we don't know how much our documentation contributes. That is why we propose it now.
+
+<Callout variant="recommendation">
+
+Calculate the cost with one task before you launch the round. If you can't get to three trials, note it in the log (`trials`) and don't draw conclusions about consistency. When all the tasks score a 3, turn them into regression evaluations and add harder ones, taken from real failures; review the content separately, because the rubric doesn't measure it. Before a task from Figma, check that the frame is up to date: the agent takes it as a source even if it contradicts what it has in writing.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- Start with 10 tasks taken from real failures and expand later.
+- Include trap tasks: the agent has to say so when it is asked to break a rule.
+- Run three trials per task and repeat the first round without the system: the difference is what the system contributes.
+
+</Takeaways>
+
+## Sources
+
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)
+- [Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)

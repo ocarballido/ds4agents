@@ -1,0 +1,101 @@
+---
+title: Changelog
+meta_title: "Versioning and publishing a design system prepared for AI agents"
+description: How to version the system with semantic versioning, which changes break what an agent uses, how to write the changelog, and which destinations to update in each version.
+nav_title: Changelog
+lastReviewed: 2026-11-01
+---
+
+Every version of the system changes what agents read. The changelog says what has changed; the publishing checklist makes sure that every destination gets the change.
+
+**On this page**
+
+- [Semantic versioning](#semantic-versioning)
+- [What breaks an agent](#what-breaks-an-agent)
+- [The changelog](#the-changelog)
+- [Publish to every destination](#publish-to-every-destination)
+- [In short](#in-short)
+
+## Semantic versioning
+
+Figma's guide to design systems recommends semantic versioning, with a changelog entry for each version ([Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)). According to the specification ([Semantic Versioning 2.0.0](https://semver.org/)):
+
+- **Major:** incompatible changes.
+- **Minor:** new, compatible features.
+- **Patch:** compatible fixes.
+
+DesignToken101 applies the same scheme to its token system ([DesignToken101: Version the system](https://designtokens101.com/final-exercise/version-the-system)).
+
+## What breaks an agent
+
+| Change | Version | Why |
+|---|---|---|
+| Renaming or removing a prop | Major | Code generated with the old prop stops working |
+| Removing a component or a token | Major | Same |
+| Changing a usage rule ("one at most" to "two at most") | Minor | The old code still works, but the agent behaves differently |
+| Adding a component, a token, or a pattern | Minor | |
+| Fixing a description or an example | Patch | |
+
+<Callout variant="recommendation">
+
+A rule change doesn't break the code, but it changes what the agent does. Run the evaluations again on every minor version, not only on major ones.
+
+</Callout>
+
+## The changelog
+
+Keep a Changelog proposes one entry per version, the most recent at the top, with a date, and the changes grouped into Added, Changed, Deprecated, Removed, Fixed, and Security. It also recommends an Unreleased section at the beginning to note down what is coming ([Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)).
+
+```markdown filename="CHANGELOG.md" preview
+# Changelog
+
+This system follows semantic versioning.
+
+## [Unreleased]
+
+## [1.4.0] - 2026-10-20
+### Added
+- DataTable: filters by column (`filters` prop). Document and list-with-filters pattern.
+### Changed
+- TextField: in Figma, `State=Error` is now called `invalid`, as in code.
+### Deprecated
+- LegacyButton. Use Button. Removed in 2.0.0.
+```
+
+<Callout variant="recommendation">
+
+Link to `CHANGELOG.md` from `AGENTS.md`. That way, the agent can find out that a component it encounters in old code is deprecated, and since when.
+
+</Callout>
+
+## Publish to every destination
+
+A version is not published until every destination in [One source, many destinations](/documentation/one-source-many-channels) reflects it:
+
+```markdown filename="Publishing checklist"
+- [ ] Tokens exported and generated
+- [ ] Figma guidelines generated from docs/ and uploaded
+- [ ] Figma library published, with a version note (after uploading the guidelines)
+- [ ] Code Connect published
+- [ ] Design system in Claude updated with /design-sync (or by hand, if it was created from a chat)
+- [ ] Documents in the Claude Project replaced
+- [ ] Regression evaluations passed and logged in evals.md
+- [ ] CHANGELOG.md with a date
+```
+
+<Takeaways>
+
+## In short
+
+- Semantic versioning: removing or renaming something the agent uses is a major version.
+- A rule change doesn't break the code but does change the agent: evaluate on minor versions too.
+- A version is published when every destination reflects it.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)
+- [Semantic Versioning 2.0.0](https://semver.org/)
+- [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
+- [DesignToken101: Version the system](https://designtokens101.com/final-exercise/version-the-system) (in Spanish)

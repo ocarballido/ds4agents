@@ -1,0 +1,78 @@
+---
+title: Why evaluate
+meta_title: "Why evaluate how an AI agent uses your design system"
+description: Why you need to measure what an agent generates with your system before and after every change, and which vocabulary Anthropic uses for agent evaluations.
+nav_title: Why evaluate
+lastReviewed: 2026-12-29
+---
+
+After six chapters, you have Figma prepared, documentation, Code Connect, and an agent layer. But you don't know whether it works until you measure it. And every change to the documentation, the model, or the tool can make the result better or worse without anyone noticing.
+
+**On this page**
+
+- [Without measurement, everything seems to work](#without-measurement-everything-seems-to-work)
+- [The vocabulary of an evaluation](#the-vocabulary-of-an-evaluation)
+- [Two types of evaluation](#two-types-of-evaluation)
+- [With and without the system](#with-and-without-the-system)
+- [When to evaluate](#when-to-evaluate)
+- [In short](#in-short)
+
+## Without measurement, everything seems to work
+
+A one-off test ("I asked for a login and it came out fine") doesn't say much. The agent doesn't always answer the same request the same way, and a good result may be luck. To know whether the system works with agents, you need a fixed set of tasks, repeated over time.
+
+## The vocabulary of an evaluation
+
+Anthropic uses these terms for evaluating agents ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)):
+
+| Term | What it is | In a design system |
+|---|---|---|
+| Task | A test with defined inputs and success criteria | "Create the login screen" |
+| Trial | Each time the agent does the task | Several runs of the same request |
+| Grader | The logic that scores one aspect of the result | A script that searches for literal values |
+| Transcript | The complete record of the trial: outputs, tool calls, reasoning | Whether the agent opened `docs/patterns/login.md` |
+| Outcome | The final state when the trial ends | The code for the screen |
+
+The difference between transcript and outcome matters: an agent can say that it followed the pattern and not have done so. Anthropic insists on reading the transcripts of many trials, because that is the only way to see whether a failure is the agent's or the grader's.
+
+## Two types of evaluation
+
+Anthropic distinguishes two ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)):
+
+- **Capability:** what the agent does well. They start with a low success rate; they are the tasks you want to improve.
+- **Regression:** whether the agent still does well what it already did. They should be close to 100%. A capability evaluation that reaches a high rate becomes a regression one.
+
+In a design system, the screens with a documented pattern are, at first, capability evaluations. Once they come out right, they stay as regression evaluations: if a change to the documentation breaks them, you will know.
+
+## With and without the system
+
+A high score alone doesn't say that the system helped: the agent may do the task just as well without it. Claude Code explains it this way for its plugins, and that is why `claude plugin eval` repeats each case without the plugin and shows both scores and their difference ([Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)).
+
+The same comparison works for a design system: the task is done with your documentation and your instructions, and again without them. The difference is what your work contributes. How to set it up is in [Designing evaluations](/evaluation/design-evals#the-comparison-without-the-system).
+
+## When to evaluate
+
+<Callout variant="recommendation">
+
+- When you finish the pilot, with and without the system, to have the baseline.
+- After every version of the system, or after a big change to `AGENTS.md` or the skills.
+- When you change models or tools.
+
+If the score drops, look first at the documentation of the component that failed: almost always, a written rule or an example is missing.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- A one-off test doesn't tell you whether the system works: you need a fixed set of tasks, repeated.
+- Capability evaluations measure what you want to improve; regression ones, what you don't want to break.
+- Comparing each task with and without the system tells you how much the system contributes.
+
+</Takeaways>
+
+## Sources
+
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- [Claude Code: Test plugins with evals](https://code.claude.com/docs/en/plugin-evals)

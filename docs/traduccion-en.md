@@ -15,7 +15,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `04-documentation` | 10 | Hecho (2026-12-29) |
 | `05-design-to-code` | 6 | Hecho (2026-12-29) |
 | `06-agent-layer` | 7 | Hecho (2026-12-29) |
-| `07-evaluation` | 6 | Pendiente |
+| `07-evaluation` | 6 | Hecho (2026-12-29) |
 | `98-templates` | 1 | Pendiente |
 | `99-resources` | 2 | Pendiente |
 
@@ -133,6 +133,11 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 | línea de base | baseline | |
 | registro | log | |
 | fallo | failure | |
+| transcripción / resultado (de un intento) | transcript / outcome | Términos de Anthropic; *result* en los demás casos |
+| de capacidad / de regresión | capability / regression | |
+| constancia | consistency | |
+| avisar (en una tarea trampa) | say so, point out the rule | |
+| versión mayor, menor, parche | major, minor, patch version | |
 
 ## Textos que leen los scripts
 
@@ -155,6 +160,7 @@ Se completa al traducir cada script.
 | Cuándo usar y cuándo no, Anatomía, Props, Estados, Reglas, Accesibilidad, Ejemplos (Correcto, Incorrecto) | When to use and when not to, Anatomy, Props, States, Rules, Accessibility, Examples (Correct, Incorrect) | Plantilla de componente (`04-documentation/05`) |
 | Problema, Receta, Variantes, Antipatrones | Problem, Recipe, Variants, Antipatterns | Plantilla de patrón (`04-documentation/06`) |
 | Principios, Tokens semánticos, Reglas para agentes | Principles, Semantic tokens, Rules for agents | Plantilla de fundamento (`04-documentation/04`) |
+| "Valores literales", "Primitivos usados directamente", "Componentes obsoletos", "ninguno" | "Literal values", "Primitives used directly", "Deprecated components", "none" | Mensajes de `check-ui.sh` (`07-evaluation/03`) |
 | "Obsoleto desde 1.4.0. Usa Button" | "Deprecated since 1.4.0. Use Button" | Descripción de un componente obsoleto (`02-figma/01`) |
 
 ## Frases ambiguas o posibles errores
@@ -188,6 +194,9 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `06-agent-layer/07`, "Una primera prueba" | "El agente cargó solo la skill": *solo* puede ser "por su cuenta" o "únicamente". Traducido como "on its own", porque `06-agent-layer/03` dice que la cargó sola por su descripción. |
 | `06-agent-layer/01`, "El contexto es un recurso limitado" | Habla de "los cuarenta documentos de componentes", como `01-audit/01`: un número de ejemplo que no se presenta como tal. |
 | `06-agent-layer/05`, aviso final | "Una versión anterior de esta página lo proponía" se ha conservado, aunque en inglés no hubo versión anterior. |
+| `07-evaluation/03`, la rúbrica | La nota 2 admite "uno o dos valores literales" sin "romper una regla escrita", pero la guía pide escribir "nunca valores literales" como regla (`AGENTS.md`, `rules-tokens.md`): ese caso sería a la vez un 2 y un 1. |
+| `07-evaluation/02`, "Nuestra primera tanda" | "Más de la mitad del uso de nuestra cuenta en cinco horas": puede ser el límite de uso de cinco horas de Claude o el tiempo que se tardó en gastarlo. Traducido literal. |
+| `07-evaluation/04`, "Retirar un componente" | "Mantenlo al menos una versión mayor antes de eliminarlo": no queda claro si se puede eliminar en la siguiente mayor. En los ejemplos, LegacyButton queda obsoleto en 1.4.0 y se elimina en 2.0.0. |
 
 ## Títulos de capítulo y grupos del menú
 
