@@ -77,6 +77,8 @@ const internal = (text) => [...text.matchAll(INTERNAL)].map((m) => (m[1] ?? m[2]
 const TEXT_PROPS = /\b(title|meta|caption)="[^"]*"/g;
 const tags = (text) => all(text.replace(/`[^`\n]*`/g, ''), /<\/?[A-Z][^>]*>/g).map((tag) => tag.replace(TEXT_PROPS, '$1'));
 const tableRows = (text) => all(text, /^\s*\|.*$/gm).map((row) => `${row.replace(/\\\||`[^`]*`/g, '').split('|').length - 2} columnas`);
+// Un filename con espacios es un texto ("Descripción de Button") y se traduce; sin espacios, una ruta que no cambia.
+const info = (text) => text.replace(/filename="[^"]* [^"]*"/, 'filename=texto');
 const listItems = (text) => all(text, /^\s*(?:[-*]|\d+\.) /gm).map((item) => item.trim());
 const inlineCode = (text) => all(text, /`([^`\n]+)`/g);
 const numbers = (text) => all(text.replace(URLS, '').replace(/(\d)[.,](?=\d{3}\b)/g, '$1'), /\d+(?:[.,]\d+)*/g).map((n) => n.replace(',', '.'));
@@ -124,7 +126,7 @@ for (const chapter of chapters) {
 
     const code = (doc) => doc.code.flatMap((block) => block.lines).join('\n');
     same('URL externas', all(es.text, URLS), all(en.text, URLS), page);
-    same('URL en bloques de código', all(code(es), URLS), all(code(en), URLS), page);
+    same('URL en bloques de código', all(code(es), URLS).map((url) => url.replace('ejemplo.com', 'example.com')), all(code(en), URLS), page);
     const translate = ([target, anchor]) => {
       if (!anchor) return target;
       const row = lookup(target || route, decodeURIComponent(anchor));
@@ -132,7 +134,7 @@ for (const chapter of chapters) {
       return `${target}#${row?.anchor}`;
     };
     same('enlaces internos', internal(es.text).map(translate), internal(en.text).map((l) => l.join('#')), page);
-    same('bloques de código', es.code.map((b) => b.info), en.code.map((b) => b.info), page);
+    same('bloques de código', es.code.map((b) => info(b.info)), en.code.map((b) => info(b.info)), page);
     es.code.forEach((block, i) => {
       if (en.code[i] && en.code[i].lines.length !== block.lines.length) {
         warnings.push(`${page}: bloque ${i + 1} (${block.info}) con ${block.lines.length} líneas en es y ${en.code[i].lines.length} en en`);

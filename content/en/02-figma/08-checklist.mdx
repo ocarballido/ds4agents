@@ -1,0 +1,72 @@
+---
+title: Checklist
+meta_title: "Checklist: preparing a Figma library for AI agents"
+description: The Ready for AI list for each Figma component, the steps to apply it to the library, and the criteria for calling the phase done.
+nav_title: Checklist
+lastReviewed: 2026-12-29
+---
+
+This checklist sums up the work of preparing Figma: what each component must meet, the steps to apply it to the library, and the criteria for calling it done. Use it with every new or modified component.
+
+**On this page**
+
+- [The deliverable](#the-deliverable)
+- [Ready for AI, by component](#ready-for-ai-by-component)
+- [Steps](#steps)
+- [Completion criteria](#completion-criteria)
+- [In short](#in-short)
+
+## The deliverable
+
+A published library in which the components in scope meet the Ready for AI list, with a first guidelines file (`anti-patterns.md`) and one example for each pilot pattern that has a design. Guidelines are not on the Starter plan ([Requirements](/start-here/requirements)).
+
+## Ready for AI, by component
+
+<Callout variant="recommendation">
+
+This list is ours and sums up the chapter. Adapt it to your system.
+
+</Callout>
+
+```markdown filename="Ready for AI: TextField"
+- [ ] It is a component set with properties named as in code
+- [ ] All its visual properties use variables (no hard-coded values)
+- [ ] It uses auto layout and responds well when resized
+- [ ] Its inner layers are named by function (Label, Input, HelperText)
+- [ ] It has a description that follows the five-line template, and a documentation link
+- [ ] It has annotations for the behavior that can't be seen (validation, focus, error)
+- [ ] It has dev resources: Markdown document, Storybook, and code
+- [ ] Its antipatterns are in the library guidelines
+- [ ] The MCP check returns names, variables, and annotations
+```
+
+## Steps
+
+1. Order the library pages and hide deprecated items ([Library structure](/figma/library-structure)).
+2. Align the names of components, properties, and layers with the code ([Naming](/figma/naming)).
+3. Write the descriptions, annotations, and dev resources ([Descriptions](/figma/descriptions), [Annotations](/figma/annotations), [Dev resources](/figma/dev-resources)).
+4. Write your team's three most common antipatterns as scenarios, upload them as guidelines, and publish the library ([Library guidelines](/figma/library-guidelines#upload-and-maintain-them)).
+5. Turn the reference screen of each pilot pattern that has a design in Figma into an example ([Library structure](/figma/library-structure#the-library-examples)).
+6. Check each component with the [check prompt](/figma/verify-with-mcp#how-to-ask-for-the-check) and record in `inventory.md` what doesn't arrive.
+
+## Completion criteria
+
+- The MCP check of each component in scope returns no `Frame` or `Group` in the layer names.
+- In the `get_design_context` response, every color, space, and radius comes out as a variable. `get_variable_defs` doesn't work for this: it lists the variables the selection uses, not the hard-coded values.
+- The published library has at least one guidelines file.
+- Each pattern in scope that has a design in Figma is a library example: a component on the Examples page or with the `_example` suffix.
+- `inventory.md` says which components meet the list and what the others are missing.
+
+<Takeaways>
+
+## In short
+
+- The Ready for AI list sums up what each Figma component needs for an agent to understand it.
+- The deliverable is the prepared library, with a first guidelines file.
+- What MCP doesn't return is recorded and solved another way.
+
+</Takeaways>
+
+## Sources
+
+This checklist sums up the pages in the chapter. The sources are on each of them.

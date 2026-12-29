@@ -1,0 +1,74 @@
+---
+title: Annotations
+meta_title: "Figma annotations to explain behavior to an AI agent"
+description: Which behavior to document with Figma annotations, how to write them so they are understood without ambiguity, and what limitations they have.
+nav_title: Annotations
+lastReviewed: 2026-10-21
+---
+
+A static design doesn't say what happens when someone clicks, when the screen gets narrower, or while the data loads. Figma annotations let you write that behavior on the design itself, and Figma's guide for the MCP server recommends them for what can't be shown in the drawing.
+
+**On this page**
+
+- [What annotations are](#what-annotations-are)
+- [What to annotate](#what-to-annotate)
+- [How to write them](#how-to-write-them)
+- [Limitations](#limitations)
+- [In Figma](#in-figma)
+- [In short](#in-short)
+
+## What annotations are
+
+An annotation is a note attached to a layer. It can contain free text, layer properties (alignment, size), or both; the properties stay up to date if the design changes ([Figma: Add measurements and annotate designs](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs)).
+
+Every file comes with four categories: **Development**, **Interaction**, **Accessibility**, and **Content**. You can rename, edit, or delete them, and the changes affect only that file.
+
+Figma's guide for the MCP server recommends adding annotations to explain what is hard to show in the design, such as behavior, alignment, or the response to different sizes ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+## What to annotate
+
+| Category | What to annotate | Example |
+|---|---|---|
+| Interaction | What happens on interaction | "On blur, validates the field. The error message replaces the helper text." |
+| Development | How it adapts or loads | "Below 360 px, the image moves to the top and takes up the full width." |
+| Accessibility | What the drawing doesn't show | "Focus is trapped inside the modal. Esc closes it, except for destructive actions." |
+| Content | Content limits | "The title is truncated at two lines with an ellipsis." |
+
+## How to write them
+
+<Callout variant="recommendation">
+
+- **One idea per annotation.** If you need "and also", they are two annotations.
+- **Measurable conditions.** "Below 360 px", not "on small screens".
+- **Verb and result.** "On click, opens the side panel", not "side panel".
+- **On the component**, when the behavior belongs to the component; if it is a component set, on the variant it applies to (we explain why in [Limitations](#limitations)). On a screen, when it belongs to that screen.
+
+</Callout>
+
+Rules that apply to the whole system ("never two primary buttons in one view") are not annotations: they go in the [library guidelines](/figma/library-guidelines) and in the [documentation](/documentation/writing-for-agents).
+
+## Limitations
+
+- **Seats:** adding annotations requires a Full seat and edit access; viewing them, a Full or Dev seat ([Figma: Add measurements and annotate designs](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs)).
+- **Component sets:** we verified this with the remote Figma MCP server and `get_design_context` on October 21, 2026. An annotation on the component set didn't reach the agent. On a variant, it did: as an attribute of the element (`data-interaction-annotations`, `data-accessibility-annotations`) and tied to that combination of properties. On a component without variants it arrives the same way, as an attribute.
+- **Nested instances:** on the Figma forum, several users report that annotations inside nested instances don't reach the agent through the MCP server ([Figma Forum: MCP server not displaying annotations from nested component instances](https://forum.figma.com/report-a-problem-6/figma-mcp-server-not-displaying-annotations-from-nested-component-instances-42958)). This is a user report, not official documentation, but it is worth checking in your file.
+
+## In Figma
+
+Select a layer, open the annotation tool, and write the text or add properties. Annotations are visible in Dev Mode by default, and you can filter them by category ([Figma: Add measurements and annotate designs](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs)). To create them in bulk, the help center points to the Figma plugin API.
+
+<Takeaways>
+
+## In short
+
+- Annotations describe the behavior that the drawing doesn't show.
+- One idea per annotation, with measurable conditions and the expected result.
+- Rules for the whole system go in the guidelines and in the documentation, not in annotations.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Add measurements and annotate designs](https://help.figma.com/hc/en-us/articles/20774752502935-Add-measurements-and-annotate-designs)
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)
+- [Figma Forum: MCP server not displaying annotations from nested component instances](https://forum.figma.com/report-a-problem-6/figma-mcp-server-not-displaying-annotations-from-nested-component-instances-42958) (forum)

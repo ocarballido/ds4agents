@@ -1,0 +1,82 @@
+---
+title: Naming
+meta_title: "Naming components, properties, and layers in Figma for AI agents"
+description: A naming convention for Figma components, properties, variant values, and layers, aligned with the code so that the agent and Code Connect don't have to translate.
+nav_title: Naming
+lastReviewed: 2026-10-20
+---
+
+The name is the first thing an agent reads about each piece. Figma says so in its guide for the MCP server: a name that describes the function helps the agent understand what each layer is and how it should work. This page proposes a convention aligned with the code.
+
+**On this page**
+
+- [Why names matter](#why-names-matter)
+- [Property types](#property-types)
+- [A convention aligned with code](#a-convention-aligned-with-code)
+- [Inner layers](#inner-layers)
+- [Variables](#variables)
+- [In short](#in-short)
+
+## Why names matter
+
+Figma's guide for the MCP server asks you to replace default names like `Frame1268` or `Group5` with names that describe the function, like `CardContainer`, `ProductImage`, or `CTA_Button` ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+There is a second reason: Code Connect translates Figma properties into code props. If the names match, the translation is direct. If they don't, every difference is a translation rule that someone has to write and maintain ([Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)).
+
+## Property types
+
+Figma has five types of component property ([Figma: Explore component properties](https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties)):
+
+| Type | What it is for | Usual equivalent in code |
+|---|---|---|
+| Variant | Variant attributes: state, size, color. Only in component sets | A prop with a closed set of values (`variant`, `size`) |
+| Boolean | Showing or hiding a layer, such as an icon | A boolean prop or the presence of a child |
+| Instance swap | Which nested instance can be swapped, and for which ones | A prop that takes a component (`icon`) |
+| Text | Which text can be edited | A text prop or `children` |
+| Slot | An area where you can add and arrange content without detaching the instance | `children` or a content prop |
+
+## A convention aligned with code
+
+<Callout variant="recommendation">
+
+We propose this convention. There is one underlying rule: **the name in Figma is the same as in code**. If your code uses another convention, follow the code's.
+
+</Callout>
+
+| Element | Convention | Correct | Avoid |
+|---|---|---|---|
+| Component | PascalCase, as in code | `TextField` | `Input text v2 FINAL` |
+| Property | camelCase, like the prop | `variant`, `size`, `iconStart` | `Type`, `Button size` |
+| Variant value | Like the value in code | `primary`, `md` | `Primary Button`, `Medium` |
+| Boolean | Like the prop | `disabled`, `hasIcon` | `On/Off` |
+| Interaction state | A `state` property only for what is not a prop | `state: hover, focus` | Mixing `hover` with `disabled` |
+
+The last point avoids a common mistake: in code, `disabled` is a prop and `hover` is not (the browser sets it). If both are values of the same variant in Figma, mapping to code gets complicated.
+
+## Inner layers
+
+Name each layer by its function inside the component: `Label`, `Input`, `HelperText`, `LeadingIcon`. These are the names you will use for the anatomy in the documentation ([chapter 4](/documentation/components)), so the agent will find the same word in both places.
+
+## Variables
+
+Variables follow their own convention, by layers: primitive, semantic, and component. DesignToken101 devotes a whole module to naming them ([DesignToken101: Anatomy of a name](https://designtokens101.com/naming/anatomy-of-a-name)) and explains how a Figma name translates to DTCG and CSS ([DesignToken101: One name in Figma, DTCG, and CSS](https://designtokens101.com/naming/name-constraints)).
+
+What matters in this guide is that every visual property of a component uses a variable, not a hard-coded value. Figma's guide asks for this so that the agent references your tokens instead of copying values ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+<Takeaways>
+
+## In short
+
+- Naming by function helps the agent understand each layer.
+- The name in Figma is the same as in code: component, property, and value.
+- Every visual property uses a variable, not a hard-coded value.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)
+- [Figma: Explore component properties](https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties)
+- [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)
+- [DesignToken101: Anatomy of a name](https://designtokens101.com/naming/anatomy-of-a-name) (in Spanish)
+- [DesignToken101: One name in Figma, DTCG, and CSS](https://designtokens101.com/naming/name-constraints) (in Spanish)

@@ -10,7 +10,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 |---|---|---|
 | `00-start-here` | 4 | Hecho (2026-12-29) |
 | `01-audit` | 5 | Hecho (2026-12-29) |
-| `02-figma` | 8 | Pendiente |
+| `02-figma` | 8 | Hecho (2026-12-29) |
 | `03-tokens` | 4 | Pendiente |
 | `04-documentation` | 10 | Pendiente |
 | `05-design-to-code` | 6 | Pendiente |
@@ -31,6 +31,8 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 - No se añaden, quitan ni suavizan afirmaciones. Se conservan las fechas de las pruebas, `lastReviewed` y los avisos de lo que no se ha probado.
 - No cambian las URL externas, los títulos de las fuentes, los nombres de productos y menús, los comandos, las rutas, las props, los tokens ni las variantes de componentes. En los enlaces internos solo cambia el ancla.
 - En los bloques de código se traducen comentarios, textos de ejemplo y plantillas. Un texto que busca un script se traduce igual en el script y en la plantilla que lee (tabla "Textos que leen los scripts").
+- Los títulos de las páginas de DesignToken101 se traducen, porque esa web solo está en español, y en "Sources" llevan "(in Spanish)".
+- Las URL de ejemplo con `ejemplo.com` pasan a `example.com`. El `filename` de un bloque se traduce si es un texto con espacios, no si es una ruta.
 - Millares con coma (5,000) y decimales con punto (1.50).
 
 ## Glosario
@@ -79,6 +81,9 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 | sustituto | replacement | |
 | separaciones | detaches | Término de las analíticas de Figma |
 | inventar (un componente) | make up | |
+| antipatrón | antipattern | El archivo es `anti-patterns.md` |
+| comprobación con el MCP / prompt de comprobación | MCP check / check prompt | |
+| foro de Figma | Figma forum | |
 
 ### Figma, código y agentes
 
@@ -129,6 +134,10 @@ Se completa al traducir cada script.
 | Sustituto, Desde | Replacement, Since | Tabla de obsoletos |
 | Cobertura, Variables, Nombres, Contexto en Figma, Tokens, Documentación, Vínculo con el código, Gobernanza, Media | Coverage, Variables, Names, Context in Figma, Tokens, Documentation, Link to code, Governance, Average | Scorecard |
 | "pendiente" | "pending" | Decisión de una diferencia |
+| Usar, No usar, Tokens, Docs | Use, Don't use, Tokens, Docs | Descripción de Figma de cinco líneas (`02-figma/03`) |
+| `# Antipatrones` | `# Antipatterns` | `anti-patterns.md` (`02-figma/06`) |
+| Descripción, Sí, No, Motivo | Description, Do, Don't, Reason | Escenarios de las guidelines y de `docs/`. No confundir con Sí / No del inventario |
+| "Obsoleto desde 1.4.0. Usa Button" | "Deprecated since 1.4.0. Use Button" | Descripción de un componente obsoleto (`02-figma/01`) |
 
 ## Frases ambiguas o posibles errores
 
@@ -144,6 +153,9 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `01-audit/01`, "Más contexto no es mejor contexto" | "Documentar los cuarenta componentes": es la primera vez que se habla de cuarenta. Traducido como "all forty components". |
 | `01-audit/01` y `02`, columna Estado | Dicen "Estable, beta u obsoleto", pero la tabla de estados y la plantilla tienen cinco (`figma-only` y `code-only`). |
 | `01-audit/02`, `03` y `05`, columnas del inventario | Las páginas piden las columnas Propiedades, Variables, Descripción y Diferencias, y la plantilla de `05` no las tiene (las diferencias van en un apartado). |
+| `02-figma/01`, "Una estructura de páginas" | "Lo importante no es el nombre de cada una", pero la página Examples sí tiene que llamarse así para que Figma reconozca los ejemplos, como dice la misma página más abajo. |
+| `02-figma/06`, introducción | "Es la primera función de Figma pensada para escribir reglas de uso que un agente lea": afirmación sin fuente. |
+| `02-figma/02`, tabla de la convención | El ejemplo a evitar `Tamaño` es un nombre en español. En inglés se ha cambiado por `Button size`, porque `Size` solo fallaría por la mayúscula, como `Type`. |
 
 ## Títulos de capítulo y grupos del menú
 

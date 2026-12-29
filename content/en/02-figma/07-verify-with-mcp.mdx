@@ -1,0 +1,84 @@
+---
+title: Verify with MCP
+meta_title: "Verify what an AI agent receives from a Figma component"
+description: How to use the Figma MCP server's tools to see what context an agent receives from a component, and what to review in the response.
+nav_title: Verify with MCP
+lastReviewed: 2026-10-21
+---
+
+After you prepare a component, it is worth checking what an agent receives from it. The Figma MCP server has read tools that show exactly that. If a piece of data doesn't appear in the response, the agent doesn't know about it.
+
+**On this page**
+
+- [The read tools](#the-read-tools)
+- [How to ask for the check](#how-to-ask-for-the-check)
+- [What to review in the response](#what-to-review-in-the-response)
+- [Small selections](#small-selections)
+- [In short](#in-short)
+
+## The read tools
+
+These are the Figma MCP server's most useful read tools for checking a component ([Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)):
+
+| Tool | What it returns |
+|---|---|
+| `get_design_context` | Code and design context for a layer or selection |
+| `get_variable_defs` | The variables and styles the selection uses: colors, spacing, typography |
+| `get_code_connect_map` | For each instance: component name, location in the code, and snippet, if there is one |
+| `get_metadata` | A lightweight XML outline of the layers in the selection |
+| `get_screenshot` | An image of the selection |
+| `search_design_system` | Components, variables, and styles from the connected libraries (remote server only) |
+
+We explain how to connect the MCP server to your agent in [MCP servers](/agent-layer/mcp-servers).
+
+## How to ask for the check
+
+Figma's guide asks you to write to the agent as if you were briefing a colleague: the more specific you are, the better the result ([Figma: Write effective prompts](https://developers.figma.com/docs/figma-mcp-server/write-effective-prompts/)). For a check, ask for read-only work and for the agent to show you the response as is:
+
+```text filename="Check prompt"
+Use get_design_context and get_variable_defs with this Figma link: <link to the component>.
+Don't generate code. Show me, without summarizing:
+1. The names of the component's layers and properties.
+2. The variables it uses and whether any value is left without a variable.
+3. The annotations or descriptions that appear in the response.
+4. If there is Code Connect, the code snippet and the instructions.
+```
+
+## What to review in the response
+
+<Callout variant="recommendation">
+
+Review the response with this list. Each "no" takes you to a page in this chapter:
+
+- Do the layer names describe their function? → [Naming](/figma/naming)
+- Do all the visual properties use a variable? → [Naming](/figma/naming#variables)
+- Do the behavior annotations appear? → [Annotations](/figma/annotations)
+- Do the links to documentation and code appear? → [Dev resources](/figma/dev-resources)
+- Does the component come with its code component? → [Code Connect](/design-to-code/code-connect)
+
+</Callout>
+
+In our test with the remote server (October 21, 2026), annotations appear in the `get_design_context` code as `data-…-annotations` attributes, and the description and dev resources appear in a separate section, "Component descriptions".
+
+Record in `inventory.md` what doesn't arrive. Some things won't arrive even if they are done well: for example, annotations inside nested instances, as users report on the [Figma forum](https://forum.figma.com/report-a-problem-6/figma-mcp-server-not-displaying-annotations-from-nested-component-instances-42958). What doesn't arrive through MCP has to arrive through the repository files ([chapter 6](/agent-layer/claude-md)).
+
+## Small selections
+
+Large selections can slow the tools down, cause errors, or return incomplete results. Figma recommends working in parts, for example a component, a card, or a header, and in large designs asking for `get_metadata` first to get the outline, and then for the context of only what you need ([Figma: Avoid selecting large, heavy frames](https://developers.figma.com/docs/figma-mcp-server/avoid-large-frames/)).
+
+<Takeaways>
+
+## In short
+
+- `get_design_context`, `get_variable_defs`, and `get_code_connect_map` show what the agent receives.
+- If a piece of data doesn't appear in the response, the agent doesn't know about it.
+- Check component by component: large selections give incomplete responses.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)
+- [Figma: Write effective prompts to guide the AI](https://developers.figma.com/docs/figma-mcp-server/write-effective-prompts/)
+- [Figma: Avoid selecting large, heavy frames](https://developers.figma.com/docs/figma-mcp-server/avoid-large-frames/)
+- [Figma Forum: MCP server not displaying annotations from nested component instances](https://forum.figma.com/report-a-problem-6/figma-mcp-server-not-displaying-annotations-from-nested-component-instances-42958) (forum)
