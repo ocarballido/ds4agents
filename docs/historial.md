@@ -10,7 +10,8 @@ Detalle de lo hecho en cada frente, con fecha. Lo más reciente, arriba.
 - `LanguageSwitcher` recuperado solo aquí (excepción a G02). Con `Link`, Next.js precargaba mal la otra versión: un bucle de redirecciones en los 404 y una petición fallida de `/privacy` al pasar al español. Con enlaces normales, no hay ninguno de los dos.
 - 404: con el layout raíz en `[locale]`, Next.js responde 404 pero pinta el contenido en el navegador, no en el HTML inicial. Sin JavaScript, esa página sale vacía; antes no. `global-not-found` lo resolvería, pero es experimental.
 - Fuentes legales de `/en/privacy` (AEPD y BOE): las mismas que en español, con el aviso de que están en español.
-- Comprobado: `npm test`, `check:translation`, `check:tokens`, `build` y `check:content` sin errores. Con la build en local y Playwright: cambio de idioma en portada, páginas, privacidad y 404, en escritorio y en el panel móvil; se mantienen la página y el tema, `lang` cambia y no hay cookies; sin scroll horizontal a 320 px. Sin probar en Vercel.
+- Comprobado: `npm test`, `check:translation`, `check:tokens`, `build` y `check:content` sin errores. Con la build en local y Playwright: cambio de idioma en portada, páginas, privacidad y 404, en escritorio y en el panel móvil; se mantienen la página y el tema, `lang` cambia y no hay cookies; sin scroll horizontal a 320 px.
+- Fusionado en `main` el mismo día (pull request 1) y comprobado en producción: las 108 direcciones del sitemap responden 200 con su `lang`, `/es/…` redirige, los 404 dan 404 y no hay cookies.
 
 ## 2026-12-29 · Contenido · Primera /design-sync con el flujo nuevo (G48)
 

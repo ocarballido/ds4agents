@@ -21,7 +21,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 
 ## Publicación
 
-Hecha en la rama `feat/en` (G50, 2026-12-29): rutas `/en`, selector de idioma, privacidad y 404 en inglés, metadatos, sitemap y comprobaciones. Falta que Oscar revise y fusione la rama.
+Hecha (G50, 2026-12-29): rutas `/en`, selector de idioma, privacidad y 404 en inglés, metadatos, sitemap y comprobaciones. En producción desde el mismo día.
 
 ## Criterios
 
