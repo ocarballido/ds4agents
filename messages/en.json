@@ -9,10 +9,10 @@
     "label": "In code"
   },
   "Sidebar": {
-    "label": "Lessons"
+    "label": "Contents"
   },
   "Lesson": {
-    "untranslated": "This lesson is not translated yet. It is shown in {language}."
+    "untranslated": "This page is not translated yet. It is shown in {language}."
   },
   "Languages": {
     "en": "English",
@@ -55,7 +55,7 @@
     "system": "System mode"
   },
   "PageNav": {
-    "label": "Previous and next lesson",
+    "label": "Previous and next page",
     "previous": "Previous",
     "next": "Next"
   },
@@ -74,7 +74,7 @@
   },
   "Home": {
     "metaTitle": "ds4agents · Design systems AI agents can read",
-    "metaDescription": "An open guide in Spanish about how to document a Figma design system and connect it to AI agents so they use its components, tokens, and rules.",
+    "metaDescription": "An open guide to documenting a Figma design system and connecting it to AI agents so they use its components, tokens, and rules.",
     "title": "Design systems for AI agents",
     "subtitle": "Our research, open to the community",
     "intro": "This guide brings together what we have researched about preparing a Figma design system so that an AI agent uses it well: auditing it, organizing Figma, turning decisions into tokens and Markdown documents, and connecting them to agents like Claude. Every technical claim links to its official source, and this website uses the same design system as DesignToken101.",

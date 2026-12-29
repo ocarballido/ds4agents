@@ -19,6 +19,10 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `98-templates` | 1 | Pendiente |
 | `99-resources` | 2 | Pendiente |
 
+## Paso final: publicar el inglés
+
+Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idioma y el inglés queda listo para publicar. Va después de `99-resources`, en la misma rama. Incluye las rutas `/en`, el selector, la página de privacidad en inglés, los metadatos y el sitemap por idioma, y que `npm test` y `npm run check:content` comprueben también el inglés. Pendiente.
+
 ## Criterios
 
 - Inglés americano, claro y directo, en segunda persona. Sin guiones largos. Coma de serie ("components, tokens, and rules").
@@ -119,8 +123,8 @@ No se corrigen en la traducción. Los revisa Oscar.
 
 | Dónde | Qué |
 |---|---|
-| `messages/es.json`, `Home.metaDescription` | Dice "Una guía abierta en español". Traducido tal cual ("An open guide in Spanish"), pero no será cierto en la versión en inglés. |
-| `messages/en.json`, claves que ya existían | `Sidebar.label` ("Lessons"), `Lesson.untranslated` ("This lesson…") y `PageNav.label` ("Previous and next lesson") son del curso de designtokens101 y van contra G10. No se han cambiado: la tarea solo pedía completar las que faltan. |
+| `messages/es.json`, `Home.metaDescription` | Dice "Una guía abierta en español". Resuelto (Oscar, 2026-12-29): en inglés se quita "in Spanish". |
+| `messages/en.json`, claves que ya existían | Tres textos del curso de designtokens101 decían "lesson". Resuelto (Oscar, 2026-12-29): "Contents" y "page". |
 | `00-start-here/02`, "Lo que no se ve en el dibujo" | "Storybook lo resume en cómo trabaja un agente con sus skills": *sus* puede ser de Storybook o del agente. Traducido como las skills de Storybook. |
 | `00-start-here/02`, tabla de reglas y "Fuentes" | La misma fuente aparece con dos títulos: "Claude Code: Memory" y "Claude Code: How Claude remembers your project". También "Claude Help: Set up your design system" y "…in Claude Design" (aquí y en `04-requirements`). Se conservan los dos. |
 | `00-start-here/04`, analíticas de librería | La tabla da Education solo para K-12, y la nota solo excluye Starter y Professional. Falta decir qué pasa con el resto de Education. |
