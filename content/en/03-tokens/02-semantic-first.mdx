@@ -24,7 +24,7 @@ A token system usually has two or three layers: values, intents, and sometimes c
 | Semantic | What it is used for | `color.action.primary`, `space.inset.md` | Yes |
 | Component | A decision for one component | `button.primary.background` | Only inside that component |
 
-DesignToken101 explains the layers and how they relate through aliases ([DesignToken101: The layers](https://designtokens101.com/relations/layers)). In DTCG, an alias is written with curly braces and always points to the `$value` of the target token: `"$value": "{color.blue.600}"` ([Format Module: Curly brace syntax](https://www.designtokens.org/tr/2025.10/format/#curly-brace-syntax-token-references)).
+DesignToken101 explains the layers and how they relate through aliases ([DesignToken101: The layers](https://designtokens101.com/en/relations/layers)). In DTCG, an alias is written with curly braces and always points to the `$value` of the target token: `"$value": "{color.blue.600}"` ([Format Module: Curly brace syntax](https://www.designtokens.org/tr/2025.10/format/#curly-brace-syntax-token-references)).
 
 ## The rule for the agent
 
@@ -46,7 +46,7 @@ Many systems publish a scale without a semantic layer, and components use it dir
 
 </Callout>
 
-In Figma, you reinforce the rule by hiding the primitives when publishing, so that they don't appear when someone applies variables. Figma lets you hide a variable when publishing, or a whole collection if its name starts with `_` or `.` ([Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)). DesignToken101 hides its primitives variable by variable ([DesignToken101: The complete collection](https://designtokens101.com/primitives/primitives-collection)).
+In Figma, you reinforce the rule by hiding the primitives when publishing, so that they don't appear when someone applies variables. Figma lets you hide a variable when publishing, or a whole collection if its name starts with `_` or `.` ([Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)). DesignToken101 hides its primitives variable by variable ([DesignToken101: The complete collection](https://designtokens101.com/en/primitives/primitives-collection)).
 
 ## How to check it
 
@@ -94,5 +94,5 @@ We haven't checked whether Figma exports or imports `$deprecated` on variables. 
 - [Design Tokens Format Module 2025.10: Curly brace syntax](https://www.designtokens.org/tr/2025.10/format/#curly-brace-syntax-token-references)
 - [Design Tokens Format Module 2025.10: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)
 - [Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)
-- [DesignToken101: The layers](https://designtokens101.com/relations/layers) (in Spanish)
-- [DesignToken101: The complete collection](https://designtokens101.com/primitives/primitives-collection) (in Spanish)
+- [DesignToken101: The layers](https://designtokens101.com/en/relations/layers)
+- [DesignToken101: The complete collection](https://designtokens101.com/en/primitives/primitives-collection)

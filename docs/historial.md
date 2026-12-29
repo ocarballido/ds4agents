@@ -2,6 +2,11 @@
 
 Detalle de lo hecho en cada frente, con fecha. Lo más reciente, arriba.
 
+## 2026-12-29 · Contenido y desarrollo · Enlaces a designtokens101 en inglés (G52)
+
+- 28 enlaces de `content/en/` pasan a `https://designtokens101.com/en` y se quitan 12 avisos "(in Spanish)". Los de las fuentes legales de `/en/privacy` se quedan. Los títulos citados coinciden con los de las páginas en inglés.
+- `LanguageSwitcher.tsx`, `patterns/lesson-page.md` y tres apartados de `componentes-v1.md`, copiados de designtokens101. Fuera la excepción de `CLAUDE.md`.
+
 ## 2026-12-29 · Contenido · Dudas del original (G51)
 
 - Resueltas en español y en inglés las dudas anotadas al traducir. Oscar decide cuatro (G51); las demás tenían una sola respuesta.
