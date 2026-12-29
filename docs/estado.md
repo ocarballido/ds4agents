@@ -16,6 +16,7 @@ Qué sigue abierto. **Corto a propósito**: se carga al empezar cada sesión. El
 | 6 | Diseño y desarrollo | Aplicar la guía al propio sistema (G22), en designtokens101 | Hecho (2026-11-02): fases 1 a 7 (G40) |
 | 7 | Desarrollo | Medición de visitas (G42) | Hecho (2026-11-19): activa en producción en los dos sitios; pie copiado de designtokens101 (V69) |
 | 8 | Contenido | Revisión contra la documentación oficial (G43 a G47) | Hecho (2026-12-29): 53 páginas revisadas; quedan las pruebas con el piloto |
+| 9 | Contenido | Traducción al inglés (G49), en la rama `feat/en` | En curso, por capítulos: `docs/traduccion-en.md` |
 
 ## Pendiente
 

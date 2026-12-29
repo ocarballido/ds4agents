@@ -38,7 +38,7 @@ Lee bajo demanda, cuando el trabajo lo pida:
 
 ## Estructura del repositorio
 
-- `content/es/NN-seccion/NN-pagina.mdx`: páginas de la guía, una carpeta por capítulo. Solo español.
+- `content/es/NN-seccion/NN-pagina.mdx`: páginas de la guía, una carpeta por capítulo. El español es la fuente; la traducción al inglés va en `content/en/` (G49, `docs/traduccion-en.md`).
 - `docs/`: documentos compartidos.
 - `tools/`: comprobación del contenido compilado (`npm run build && npm run check:content`), comprobación de tokens (`npm run check:tokens`), normalización de la exportación de Figma (`figma-to-dtcg.mjs`) y scripts de escalas y contraste del sistema (`python3 tools/scales.py`, `python3 tools/semantic.py`).
 - `tests/`: `npm test` comprueba la estructura del contenido (frontmatter y `meta.json`).

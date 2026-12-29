@@ -24,7 +24,12 @@
   "CodeBlock": {
     "copy": "Copy code",
     "copied": "Copied",
-    "label": "Code"
+    "label": "Code",
+    "mark": "note",
+    "tabs": "View the Markdown or its preview",
+    "markdown": "Markdown",
+    "preview": "Preview",
+    "frontmatter": "Frontmatter"
   },
   "Table": {
     "label": "Table"
@@ -57,6 +62,22 @@
   "SiteFooter": {
     "createdBy": "A website by:",
     "notice": "This website was made with help from Claude (Anthropic) and reviewed by a person.",
-    "authorSite": "Oscar Carballido, personal website"
+    "authorSite": "Oscar Carballido, personal website",
+    "reportError": "Found an error?",
+    "reportLink": "Report it on GitHub",
+    "privacyQuestion": "What data do we collect?",
+    "privacyLink": "Read the privacy policy"
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "description": "What we measure about your visits, how we do it without cookies, and what rights you have."
+  },
+  "Home": {
+    "metaTitle": "ds4agents · Design systems AI agents can read",
+    "metaDescription": "An open guide in Spanish about how to document a Figma design system and connect it to AI agents so they use its components, tokens, and rules.",
+    "title": "Design systems for AI agents",
+    "subtitle": "Our research, open to the community",
+    "intro": "This guide brings together what we have researched about preparing a Figma design system so that an AI agent uses it well: auditing it, organizing Figma, turning decisions into tokens and Markdown documents, and connecting them to agents like Claude. Every technical claim links to its official source, and this website uses the same design system as DesignToken101.",
+    "start": "Read the guide"
   }
 }
