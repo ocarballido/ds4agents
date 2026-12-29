@@ -2,7 +2,7 @@
 
 Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El español es la fuente: si una página cambia en español, se actualiza aquí y en `content/en/`.
 
-**Para continuar:** traduce el primer capítulo pendiente, comprueba con `node tools/check-translation.mjs <capítulo>` y `npm test`, márcalo como hecho y haz un commit. Después, para y espera el visto bueno de Oscar. Rama: `feat/en`, sin push ni merge.
+**Al cambiar una página en español:** cambia su traducción en el mismo commit, con el glosario y los criterios de este documento, y comprueba con `npm run check:translation` y `npm test`. Si cambia un encabezado, cambia también la tabla de encabezados y anclas.
 
 ## Capítulos
 
@@ -19,9 +19,9 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `98-templates` | 1 | Hecho (2026-12-29) |
 | `99-resources` | 2 | Hecho (2026-12-29) |
 
-## Paso final: publicar el inglés
+## Publicación
 
-Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idioma y el inglés queda listo para publicar. Va después de `99-resources`, en la misma rama. Incluye las rutas `/en`, el selector, la página de privacidad en inglés, los metadatos y el sitemap por idioma, y que `npm test` y `npm run check:content` comprueben también el inglés. Pendiente.
+Hecha en la rama `feat/en` (G50, 2026-12-29): rutas `/en`, selector de idioma, privacidad y 404 en inglés, metadatos, sitemap y comprobaciones. Falta que Oscar revise y fusione la rama.
 
 ## Criterios
 

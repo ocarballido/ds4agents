@@ -17,6 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: tools/ci-step.sh npm test
+      - run: tools/ci-step.sh npm run check:translation
       - run: tools/ci-step.sh npm run check:tokens
       - run: tools/ci-step.sh npm run build
       - run: tools/ci-step.sh npm run check:content

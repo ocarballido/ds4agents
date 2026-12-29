@@ -23,7 +23,7 @@ content/
 ```
 
 - **Orden por prefijo numérico de dos cifras**, como la documentación de Next.js ([Docs Contribution Guide](https://nextjs.org/docs/community/contribution-guide)). El prefijo no aparece en la URL.
-- **Mismos nombres de archivo en todos los idiomas**, para que cada página y su traducción compartan ruta. Los slugs están en inglés porque el inglés es el idioma por defecto. *Decisión provisional: se puede cambiar antes de publicar.*
+- **Mismos nombres de archivo en todos los idiomas**, para que cada página y su traducción compartan ruta. Los slugs están en inglés en los dos idiomas. El español es la fuente (G49): si cambia una página de `es/`, se actualiza la de `en/` en el mismo commit y se comprueba con `npm run check:translation`. Glosario y criterios: `docs/traduccion-en.md`.
 - **Cada carpeta de sección tiene un `meta.json`** con el nombre que se ve en el sidebar: `{"title": "Empezar aquí"}`. Es la convención de Fumadocs (V05). Si en un idioma falta el `meta.json` o una página, la web usa la versión en español y avisa de que no está traducida (V02).
 - **Grupos del sidebar (C17):** `content/{locale}/meta.json` lista las carpetas de sección en orden, con separadores `"---Texto---"` (convención de Fumadocs). Una sección nueva se añade también ahí.
 - Los enlaces internos se escriben sin idioma ni prefijo numérico: `/start-here/what-is-dtcg`. El componente que sustituya a `a` en `mdx-components.tsx` debe usar el `Link` de next-intl para añadir el idioma.
