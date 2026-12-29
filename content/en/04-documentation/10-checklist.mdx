@@ -1,0 +1,61 @@
+---
+title: Checklist
+meta_title: "Checklist: design system documentation for AI agents"
+description: The deliverable for the documentation phase (the docs folder with foundations, components, patterns, and rules), the steps, and the criteria for calling it done.
+nav_title: Checklist
+lastReviewed: 2026-12-29
+---
+
+This checklist sums up the documentation phase: the deliverable, the steps to produce it, and the criteria for calling it done. Use it too when you document each new component or pattern.
+
+**On this page**
+
+- [The deliverable](#the-deliverable)
+- [Steps](#steps)
+- [Completion criteria](#completion-criteria)
+- [In short](#in-short)
+
+## The deliverable
+
+The repository's `docs/` folder, with the structure from [Why Markdown](/documentation/why-markdown#the-docs-folder):
+
+- `inventory.md`, from the audit.
+- At least one foundation, such as `foundations/color.md`.
+- One document per component in scope.
+- At least one pattern.
+- `rules/`, with the token rule and the antipatterns.
+- The Figma guidelines generated from `docs/`, uploaded and published with the library.
+
+## Steps
+
+1. Create the folder structure and move `inventory.md` and `rules-tokens.md` there.
+2. Write a foundation with the [color template](/documentation/foundations#color-template).
+3. Write one document per component with the [component template](/documentation/components#the-template); for atoms, remove the sections that don't apply ([Depth by level](/documentation/depth-by-level)).
+4. Write a pattern with the [pattern template](/documentation/patterns#the-template).
+5. Write the voice and tone guide ([Content](/documentation/content-guidelines)).
+6. Move the antipatterns you uploaded to Figma to `docs/rules/anti-patterns.md`.
+7. Go over each document with the table in [Writing for agents](/documentation/writing-for-agents#rules-that-can-be-checked): every "try to" or "better" becomes a rule that can be checked.
+8. Generate the guidelines with the script in [One source, many destinations](/documentation/one-source-many-channels#generate-the-figma-guidelines), upload them, and publish the library.
+9. Add the [validation script](/documentation/validate-docs#a-validation-script) to continuous integration ([How to run it](/documentation/validate-docs#how-to-run-it)).
+
+## Completion criteria
+
+- Every component in scope has a document with complete frontmatter.
+- Every "Don't use" has its alternative.
+- The pattern has a recipe with components, props, and tokens.
+- The validation script returns no errors.
+- The Figma guidelines weigh less than 100 KB and come from `docs/`.
+
+<Takeaways>
+
+## In short
+
+- The deliverable is the `docs/` folder: foundations, components, patterns, content, and rules.
+- The rules can be checked, and every prohibition has an alternative.
+- The Figma guidelines are generated from `docs/`, the only source.
+
+</Takeaways>
+
+## Sources
+
+This checklist sums up the pages in the chapter. The sources are on each of them.

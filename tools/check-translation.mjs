@@ -77,12 +77,13 @@ const internal = (text) => [...text.matchAll(INTERNAL)].map((m) => (m[1] ?? m[2]
 const TEXT_PROPS = /\b(title|meta|caption)="[^"]*"/g;
 const tags = (text) => all(text.replace(/`[^`\n]*`/g, ''), /<\/?[A-Z][^>]*>/g).map((tag) => tag.replace(TEXT_PROPS, '$1'));
 const tableRows = (text) => all(text, /^\s*\|.*$/gm).map((row) => `${row.replace(/\\\||`[^`]*`/g, '').split('|').length - 2} columnas`);
-// Un filename con espacios es un texto ("Descripción de Button") y se traduce; sin espacios, una ruta que no cambia.
-const info = (text) => text.replace(/filename="[^"]* [^"]*"/, 'filename=texto');
+// Un filename con espacios o sin punto es un texto ("Descripción de Button", "Escenario") y se traduce; si no, una ruta que no cambia.
+const info = (text) => text.replace(/filename="(?:[^"]* [^"]*|[^".]*)"/, 'filename=texto');
 const listItems = (text) => all(text, /^\s*(?:[-*]|\d+\.) /gm).map((item) => item.trim());
 const inlineCode = (text) => all(text, /`([^`\n]+)`/g);
 const numbers = (text) => all(text.replace(URLS, '').replace(/(\d)[.,](?=\d{3}\b)/g, '$1'), /\d+(?:[.,]\d+)*/g).map((n) => n.replace(',', '.'));
-const SPANISH = /[áéíóúüñÁÉÍÓÚÑ¿¡«»]|(?<![\w/.#-])(?:el|la|los|las|un|una|del|al|que|con|para|por|se|es|y|en|de|si|sin|cuando|como|más|página|capítulo|sí)(?![\w/-]|\.\w)/i;
+const SPANISH = /[áéíóúüñÁÉÍÓÚÑ¿¡«»]|(?<![\w/.#-])(?:el|la|los|las|un|una|del|al|que|con|para|por|se|es|en|de|si|sin|cuando|como|más|página|capítulo|sí)(?![\w/-]|\.\w)/i;
+const SPANISH_Y = /(?<![\w/.#-])y(?![\w/-]|\.\w)/; // en minúscula: "use Y" es inglés
 
 const chapters = fs.readdirSync(path.join(ROOT, 'content/es')).filter((n) => /^\d{2}-/.test(n) && (!only || n === only));
 if (!chapters.length) throw new Error(`No existe el capítulo ${only}`);
@@ -149,7 +150,7 @@ for (const chapter of chapters) {
 
     source.split('\n').forEach((line, i) => {
       const clean = line.replace(URLS, '');
-      if (SPANISH.test(clean)) errors.push(`${page}:${i + 1}: posible resto en español: ${line.trim()}`);
+      if (SPANISH.test(clean) || SPANISH_Y.test(clean)) errors.push(`${page}:${i + 1}: posible resto en español: ${line.trim()}`);
       if (line.includes('—')) errors.push(`${page}:${i + 1}: guion largo`);
     });
     try {

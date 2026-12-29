@@ -1,0 +1,93 @@
+---
+title: Patterns
+meta_title: "Documenting screen patterns so an AI agent can compose them"
+description: How to document a screen pattern as a step-by-step recipe an agent can follow, with its variants and antipatterns, and how to link it to its example in the Figma library.
+nav_title: Patterns
+lastReviewed: 2026-10-20
+---
+
+A component says what one piece is like. A pattern says how several are combined to solve a screen: a login, a list with filters, a detail view. For an agent that has to create a new screen, the pattern is the most useful documentation in the system.
+
+**On this page**
+
+- [Why patterns](#why-patterns)
+- [What goes in a pattern](#what-goes-in-a-pattern)
+- [The template](#the-template)
+- [The pattern in Figma](#the-pattern-in-figma)
+- [In short](#in-short)
+
+## Why patterns
+
+Anthropic recommends giving an agent canonical examples of the expected behavior rather than lists of edge cases ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). A pattern is exactly that: the canonical example of a screen.
+
+Without patterns, an agent that has to build a form chooses components one by one and combines them its own way. With a pattern, it follows a recipe the team has already validated. Figma's help for guidelines lists established patterns among the first things worth writing ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+
+## What goes in a pattern
+
+| Section | What to write |
+|---|---|
+| Problem | What the user needs to do |
+| Components | The list of components it uses, as links to their documents |
+| Recipe | The steps in order, with the component, props, and tokens for each one |
+| Variants | The changes for common cases |
+| Antipatterns | The common mistakes, with the reason |
+| Reference | The link to its example in Figma |
+
+## The template
+
+```markdown filename="docs/patterns/login.md" preview
+---
+name: Login
+type: pattern
+status: stable
+components: [Card, TextField, Button, Link, Alert]
+figma: https://www.figma.com/design/<file>?node-id=<node>
+---
+
+# Pattern: login
+
+## Problem
+The user signs in with an email and a password.
+
+## Recipe
+1. Container: centered `Card`, maximum width 400 px, padding `space.inset.lg`.
+2. Title: `heading.md` style, text "Log in".
+3. `TextField` type="email", label "Email", autocomplete="email".
+4. `TextField` type="password", label "Password", with a button to show it.
+5. `Link` "Forgot your password?", right-aligned.
+6. `Button` variant="primary", full width, text "Continue".
+7. Server errors: `Alert` variant="error" above the form, not in the fields.
+
+## Variants
+- With external login: one `Button` variant="secondary" per provider, below a `Divider` with the text "or".
+
+## Antipatterns
+- Two primary buttons: "Continue" and "Create account" can't both be `primary`.
+- Validating the password while the user types: the error appears before they finish.
+```
+
+## The pattern in Figma
+
+In the library, each pattern has its example: a component on the **Examples** page, with annotations for its behavior ([Library structure](/figma/library-structure#the-library-examples)). Figma recognizes as examples the components on that page and the ones with the `_example` suffix, and its agent uses them as a reference for a complete composition ([Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)). The document links to the example, and the example links to the document with a dev resource ([Dev resources](/figma/dev-resources)).
+
+<Callout variant="recommendation">
+
+Document your pilot's two patterns first. Then, the ones that repeat most in your products: in most systems, five or ten patterns cover almost all the screens.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- A pattern is the canonical example of a screen: what helps an agent most when creating new screens.
+- The recipe gives the steps in order, with components, props, and tokens.
+- Each pattern has its example in the Figma library, linked to its document.
+
+</Takeaways>
+
+## Sources
+
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)

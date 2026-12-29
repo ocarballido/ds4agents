@@ -12,7 +12,7 @@ Seguimiento de la traducción de `content/es/` a `content/en/` (G49). El españo
 | `01-audit` | 5 | Hecho (2026-12-29) |
 | `02-figma` | 8 | Hecho (2026-12-29) |
 | `03-tokens` | 4 | Hecho (2026-12-29) |
-| `04-documentation` | 10 | Pendiente |
+| `04-documentation` | 10 | Hecho (2026-12-29) |
 | `05-design-to-code` | 6 | Pendiente |
 | `06-agent-layer` | 7 | Pendiente |
 | `07-evaluation` | 6 | Pendiente |
@@ -87,6 +87,9 @@ Oscar (2026-12-29): al terminar los capítulos se implementa el selector de idio
 | antipatrón | antipattern | El archivo es `anti-patterns.md` |
 | comprobación con el MCP / prompt de comprobación | MCP check / check prompt | |
 | foro de Figma | Figma forum | |
+| regla comprobable | rule that can be checked | |
+| receta | recipe | |
+| "altura correcta" | "right altitude" | Término de Anthropic |
 
 ### Figma, código y agentes
 
@@ -140,6 +143,11 @@ Se completa al traducir cada script.
 | Usar, No usar, Tokens, Docs | Use, Don't use, Tokens, Docs | Descripción de Figma de cinco líneas (`02-figma/03`) |
 | `# Antipatrones` | `# Antipatterns` | `anti-patterns.md` (`02-figma/06`) |
 | Descripción, Sí, No, Motivo | Description, Do, Don't, Reason | Escenarios de las guidelines y de `docs/`. No confundir con Sí / No del inventario |
+| `'| Componente'`, `'Sí'` | `'| Component'`, `'Yes'` | `validate-docs.mjs` busca la tabla y la columna Doc de `docs/inventory.md` (`04-documentation/09`) |
+| "Documentación sin errores", `sin "tokens"` | "Documentation has no errors", `without "tokens"` | Mensajes de `validate-docs.mjs`, citados en la misma página |
+| Cuándo usar y cuándo no, Anatomía, Props, Estados, Reglas, Accesibilidad, Ejemplos (Correcto, Incorrecto) | When to use and when not to, Anatomy, Props, States, Rules, Accessibility, Examples (Correct, Incorrect) | Plantilla de componente (`04-documentation/05`) |
+| Problema, Receta, Variantes, Antipatrones | Problem, Recipe, Variants, Antipatterns | Plantilla de patrón (`04-documentation/06`) |
+| Principios, Tokens semánticos, Reglas para agentes | Principles, Semantic tokens, Rules for agents | Plantilla de fundamento (`04-documentation/04`) |
 | "Obsoleto desde 1.4.0. Usa Button" | "Deprecated since 1.4.0. Use Button" | Descripción de un componente obsoleto (`02-figma/01`) |
 
 ## Frases ambiguas o posibles errores
@@ -161,6 +169,12 @@ No se corrigen en la traducción. Los revisa Oscar.
 | `02-figma/02`, tabla de la convención | El ejemplo a evitar `Tamaño` es un nombre en español. En inglés se ha cambiado por `Button size`, porque `Size` solo fallaría por la mayúscula, como `Type`. |
 | `03-tokens/04`, plantilla `rules-tokens.md` | "Los tokens con $deprecated no se usan. Su descripción dice cuál usar": en el resto del capítulo, el sustituto va en el texto de `$deprecated`, no en `$description`. |
 | `03-tokens/03`, "En resumen" | Tiene cuatro viñetas; la convención de `content/README.md` son tres. |
+| `04-documentation/01`, frontmatter de `button.md` | Tiene `status: stable` y no lleva `tokens`, que `validate-docs.mjs` exige a los estables: quien lo copie recibe un error. |
+| `04-documentation/05`, plantilla de TextField | El estado `read-only` no está en Props ni entre los que pone el navegador, y los ejemplos usan `type` y `placeholder`, que tampoco están en Props. |
+| `04-documentation/06`, plantilla de patrón | La tabla pide los apartados Componentes y Referencia, y la plantilla solo los lleva en el frontmatter. `components` no incluye `Divider`, que se usa en Variantes. |
+| `04-documentation/03`, "Por dónde empezar" | "Casi ningún sistema los documenta" (los patrones): afirmación sin fuente. |
+| `04-documentation/10`, "El entregable" | La lista no incluye la guía de voz y tono, que sí está en los pasos y en "En resumen". |
+| `04-documentation/07`, plantilla de voz y tono | Adaptada, porque habla del idioma: "Tuteo" es `Address the reader as "you"`, "Tratamiento (tú o usted)" es "Form of address (formal or informal)" y la fila Item / elemento se invierte (Element / item). |
 
 ## Títulos de capítulo y grupos del menú
 

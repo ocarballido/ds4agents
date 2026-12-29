@@ -1,0 +1,88 @@
+---
+title: Content
+meta_title: "Voice, tone, and microcopy guide in a design system for AI agents"
+description: How to document a design system's voice, tone, and interface text so that an agent writes buttons, errors, and messages the way your team would.
+nav_title: Content
+lastReviewed: 2026-10-20
+---
+
+An agent that generates a screen also writes its text: buttons, errors, empty states. If it doesn't have a guide, it writes the way it writes by default. This page proposes what to document so that the text sounds like your product.
+
+**On this page**
+
+- [Why document content](#why-document-content)
+- [What to document](#what-to-document)
+- [The template](#the-template)
+- [In short](#in-short)
+
+## Why document content
+
+Figma's guide to documenting design systems points out that each audience needs something different: developers need references to the tokens, and writers need, for example, guidance on error messages ([Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)). An agent does both jobs at once, so it needs both things.
+
+## What to document
+
+| Element | What to write |
+|---|---|
+| Voice | Form of address (formal or informal), grammatical person, sentence length |
+| Buttons | Form of the text: verb and object, maximum number of words |
+| Errors | What happened and how to fix it; never blame the user |
+| Empty states | What is missing and what the next action is |
+| Confirmations | What was done, in the past tense |
+| Forbidden words | The ones your team doesn't use, with their alternative |
+| Glossary | The names of the things in your product, always the same |
+
+## The template
+
+```markdown filename="docs/content/voice-and-tone.md" preview
+---
+title: Voice and tone
+type: content
+status: stable
+---
+
+# Voice and tone
+
+## Voice
+- Address the reader as "you". Sentences of 20 words at most.
+- Active voice: "We saved your changes", not "Your changes have been saved".
+
+## Buttons
+- Imperative verb and object: "Save changes", "Create project".
+- Three words at most.
+- Never "Accept" or "OK" if you can name the action.
+
+## Errors
+- What happened and how to fix it: "We couldn't save. Check your connection and try again."
+- Never blame the user. Never error codes without an explanation.
+- No exclamation points.
+
+## Words
+| Don't use | Use |
+|---|---|
+| Oops | (nothing: go to the message) |
+| User (in the interface) | you, or the name of the role |
+| Element | item, or the name of the object |
+
+## Product glossary
+- Project: the container for files. Never "workspace" or "folder".
+```
+
+<Callout variant="recommendation">
+
+The product glossary is the part that prevents the most mistakes. An agent that doesn't have one calls the same thing by three names on the same screen.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- An agent writes the interface text: it needs the content guide as much as the component one.
+- Document voice, buttons, errors, empty states, forbidden words, and the product glossary.
+- Write complete examples, not adjectives about the tone.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)

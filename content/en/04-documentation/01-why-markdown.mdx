@@ -1,0 +1,111 @@
+---
+title: Why Markdown
+meta_title: "Why document a design system in Markdown for AI agents"
+description: Why Markdown with frontmatter is the common format for agent documentation, what advantages it has over plain text or PDF, and how to organize the repository's docs folder.
+nav_title: Why Markdown
+lastReviewed: 2026-12-29
+---
+
+A design system's documentation for agents has to be readable in Figma, in the repository, in Claude, and on the system's website. Markdown is the only format that all those destinations support. This page explains why, and how to organize the files.
+
+**On this page**
+
+- [The format everyone reads](#the-format-everyone-reads)
+- [Structure the model can use](#structure-the-model-can-use)
+- [Frontmatter: data as well as text](#frontmatter-data-as-well-as-text)
+- [The docs folder](#the-docs-folder)
+- [In short](#in-short)
+
+## The format everyone reads
+
+| Destination | Format it reads | Source |
+|---|---|---|
+| Claude Code | `CLAUDE.md` and `AGENTS.md`, in Markdown | [Claude Code: Memory](https://code.claude.com/docs/en/memory) |
+| Claude Code and Figma skills | `SKILL.md`, Markdown with YAML frontmatter | [Claude Code: Skills](https://code.claude.com/docs/en/skills) |
+| Coding agents in general | `AGENTS.md`, Markdown with no required fields | [AGENTS.md](https://agents.md/) |
+| Agents that support `DESIGN.md` | Tokens in YAML and text in Markdown, in alpha ([one more destination](/documentation/one-source-many-channels#designmd-one-more-destination)) | [DESIGN.md](https://github.com/google-labs-code/design.md) |
+| Figma agent | Guidelines in `.md`, `.txt`, or `.json` | [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511) |
+| Documentation websites | `llms.txt`, a proposed Markdown index for LLMs | [llms.txt](https://llmstxt.org/) |
+
+Figma's guidelines support plain text, but the other destinations expect Markdown. A PDF or a screenshot doesn't work: an agent can't quote a rule from an image or link to a section of a PDF.
+
+## Structure the model can use
+
+Markdown separates sections with headings, puts rules in lists, and puts properties in tables. That structure helps whoever reads it, person or model, find the part they need without reading everything.
+
+Anthropic recommends organizing instructions for agents into distinct sections, with Markdown headings or XML tags, and notes that the exact format matters less and less as models improve ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). What does matter is that each rule is in a predictable place.
+
+## Frontmatter: data as well as text
+
+Frontmatter is a YAML block at the start of the file, between two `---` lines. Claude Code uses it in skills to know when to load them ([Claude Code: Skills](https://code.claude.com/docs/en/skills)), and this very website uses it on every page.
+
+In the system's documentation, frontmatter turns each file into a record:
+
+```markdown filename="docs/components/button.md (header)"
+---
+name: Button
+level: atom
+category: actions
+status: stable
+figma: https://www.figma.com/design/<file>?node-id=<node>
+code: src/components/Button/Button.tsx
+---
+```
+
+With that, a script can list the stable components, check that they all have a link to Figma and to code, or generate the index the agent reads ([Validate the documentation](/documentation/validate-docs)).
+
+## The docs folder
+
+<Callout variant="recommendation">
+
+The `docs/` folder lives at the root of the component library repository, next to `src/`, `tokens/`, and the Storybook configuration. There are two reasons: the [validation script](/documentation/validate-docs) checks code paths (`code: src/...`), and `CLAUDE.md`, the skills, and Code Connect live in that same repository.
+
+- If the system's documentation website is in another repository, it consumes the library's `docs/` folder; it doesn't keep a copy.
+- If your team doesn't have code yet (chapters 1 to 4), start with a repository that holds only documentation and tokens. Once the library exists, `docs/` moves into it.
+
+Inside `docs/`, we propose this structure: one file per component and per pattern, with a lowercase, hyphenated name.
+
+</Callout>
+
+```text filename="Component library repository"
+docs/
+├── inventory.md              component index and scorecard (ch. 1)
+├── foundations/
+│   ├── color.md
+│   ├── typography.md
+│   ├── spacing.md
+│   ├── radius.md
+│   └── accessibility.md
+├── components/
+│   ├── button.md
+│   └── text-field.md         one per component
+├── patterns/
+│   └── login.md              one per pattern
+├── content/
+│   └── voice-and-tone.md
+└── rules/
+    ├── rules-tokens.md
+    └── anti-patterns.md
+```
+
+The following pages explain what to write in each folder. The `rules/` folder collects the rules that apply to the whole system, like the token rule from [chapter 3](/tokens/checklist#the-deliverable).
+
+<Takeaways>
+
+## In short
+
+- Markdown is the common format of Claude Code, skills, AGENTS.md, and Figma's guidelines.
+- Headings, lists, and tables help the model find each rule.
+- Frontmatter turns each document into a record that a script can check.
+
+</Takeaways>
+
+## Sources
+
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills)
+- [AGENTS.md](https://agents.md/)
+- [DESIGN.md](https://github.com/google-labs-code/design.md)
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [llms.txt](https://llmstxt.org/)
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
