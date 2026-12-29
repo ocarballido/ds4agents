@@ -31,7 +31,7 @@ Hecha (G50, 2026-12-29): rutas `/en`, selector de idioma, privacidad y 404 en in
 - No se añaden, quitan ni suavizan afirmaciones. Se conservan las fechas de las pruebas, `lastReviewed` y los avisos de lo que no se ha probado.
 - No cambian las URL externas, los títulos de las fuentes, los nombres de productos y menús, los comandos, las rutas, las props, los tokens ni las variantes de componentes. En los enlaces internos solo cambia el ancla.
 - En los bloques de código se traducen comentarios, textos de ejemplo y plantillas. Un texto que busca un script se traduce igual en el script y en la plantilla que lee (tabla "Textos que leen los scripts").
-- Los títulos de las páginas de DesignToken101 se traducen, porque esa web solo está en español, y en "Sources" llevan "(in Spanish)".
+- Los enlaces a designtokens101.com van a su versión en inglés (`/en`), con el título que tiene allí la página (G52). El comprobador lo exige.
 - Las URL de ejemplo con `ejemplo.com` pasan a `example.com`. El `filename` de un bloque se traduce si es un texto con espacios, no si es una ruta.
 - Millares con coma (5,000) y decimales con punto (1.50).
 

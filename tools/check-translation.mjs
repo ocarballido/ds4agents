@@ -126,7 +126,9 @@ for (const chapter of chapters) {
     });
 
     const code = (doc) => doc.code.flatMap((block) => block.lines).join('\n');
-    same('URL externas', all(es.text, URLS), all(en.text, URLS), page);
+    // G52: en inglés, los enlaces a designtokens101.com van a su versión en inglés (/en).
+    const dt101 = (url) => url.replace(/^https:\/\/designtokens101\.com(?=\/|$)/, 'https://designtokens101.com/en');
+    same('URL externas', all(es.text, URLS).map(dt101), all(en.text, URLS), page);
     same('URL en bloques de código', all(code(es), URLS).map((url) => url.replace('ejemplo.com', 'example.com')), all(code(en), URLS), page);
     const translate = ([target, anchor]) => {
       if (!anchor) return target;

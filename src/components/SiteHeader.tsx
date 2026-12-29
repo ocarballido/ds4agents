@@ -8,7 +8,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { Link } from '@/i18n/navigation';
 
 // Anatomía: docs/sistema/componentes-v1.md §4.7. Región header.
-// Escritorio (size=large): logotipo, selector de idioma (G50, solo en ds4agents) y de tema.
+// Escritorio (size=large): logotipo y selectores de idioma (G50) y de tema.
 // Móvil (size=small, por debajo de 64rem): logotipo y botón de menú; los selectores pasan al panel (D19, D21).
 // V28: sticky arriba, con el contenido pasando por debajo difuminado (background/neutral/translucent y
 // blur/300). Con prefers-reduced-transparency, fondo opaco.

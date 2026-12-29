@@ -20,7 +20,6 @@ Lee bajo demanda, cuando el trabajo lo pida:
 
 - **Takeaways (G15):** usa el icono `BookOpenText` de lucide-react, no `li:graduation-cap`. Figma y `docs/sistema/libreria/components/takeaways.md` muestran el birrete; en ds4agents manda esta excepción.
 - **Cierre de cada página:** se llama "En resumen", no "Lo que te llevas" (`takeaways.md`).
-- **LanguageSwitcher (G50):** existe solo en ds4agents. `docs/sistema/componentes-v1.md` lo da por retirado (§4.4) y describe la cabecera sin él (§4.7); aquí la cabecera y el panel móvil lo llevan antes de `ThemeToggle`.
 - **Textos y rutas de ejemplo:** los de los documentos de la librería son de designtokens101 (por ejemplo, "Empezar el curso" o `/start-here/what-is-designtoken101` en `button.md`). En ds4agents se usan los suyos.
 - **Página de lección (`patterns/lesson-page.md`):**
   - En ds4agents, el capítulo 98 es Plantillas; no hay `content/es/98-tools/`.
