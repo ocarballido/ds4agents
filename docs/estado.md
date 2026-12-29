@@ -2,7 +2,7 @@
 
 Qué sigue abierto. **Corto a propósito**: se carga al empezar cada sesión. El detalle de lo hecho va en `docs/historial.md`.
 
-Última actualización: 2026-12-29, G43 a G47: la guía, revisada contra la documentación oficial (Claude Design, guidelines de Figma, Storybook 11, evaluaciones con línea de base y `DESIGN.md`). Antes, 2026-11-19, G42 terminada: pie copiado de designtokens101 (V69), excepción temporal cerrada, contacto por los issues de GitHub y sin preguntar a Vercel. Antes, el mismo día, G42: medición de visitas con Vercel Web Analytics y Search Console, `/privacy` y enlace en el pie. Antes, 2026-11-02, TokensDS publicado como 1.3.0 y `components.md` subido a las guidelines (Oscar). Antes, el mismo día, G41: cierre de lo abierto (CodePreview `stable`, G39, `check-ui.sh`). Antes, el mismo día, G40: fase 7 terminada y, con ella, G22; hallazgos principales de la primera tanda de evaluaciones en el capítulo 7. Antes, 2026-11-01: G39 (serie de Figma para su agente) y fase 6 terminada (G38).
+Última actualización: 2026-12-29, G48: primera `/design-sync` con el flujo nuevo, hecha por Oscar en designtokens101 y recogida en el capítulo 6. Antes, el mismo día, G43 a G47: la guía, revisada contra la documentación oficial (Claude Design, guidelines de Figma, Storybook 11, evaluaciones con línea de base y `DESIGN.md`). Antes, 2026-11-19, G42 terminada: pie copiado de designtokens101 (V69), excepción temporal cerrada, contacto por los issues de GitHub y sin preguntar a Vercel. Antes, el mismo día, G42: medición de visitas con Vercel Web Analytics y Search Console, `/privacy` y enlace en el pie. Antes, 2026-11-02, TokensDS publicado como 1.3.0 y `components.md` subido a las guidelines (Oscar). Antes, el mismo día, G41: cierre de lo abierto (CodePreview `stable`, G39, `check-ui.sh`). Antes, el mismo día, G40: fase 7 terminada y, con ella, G22; hallazgos principales de la primera tanda de evaluaciones en el capítulo 7. Antes, 2026-11-01: G39 (serie de Figma para su agente) y fase 6 terminada (G38).
 
 ## Plan general
 
@@ -27,7 +27,7 @@ Todo está decidido. Lo que queda necesita a Oscar o tiene fecha.
 - **Revisión:** leer las páginas en el navegador. Criterio propio marcado como recomendación: rúbrica, scorecard, extensiones por nivel, categorías funcionales, estructura de páginas, plantillas y scripts.
 
 **Pruebas con el piloto (G43 a G46), en designtokens101**
-- **`/design-sync` con el flujo nuevo:** actualizar Claude Code a 2.1.349 o posterior, duplicar DesignToken101 en Claude, ejecutar `/design-sync` con el enlace del artifact y guardar `.design-sync/artifact.json`. No se puede deshacer, así que la confirma Oscar. Después, repetir el diseño de prueba y cambiar en `/agent-layer/claude-design` la nota de que las pruebas son anteriores a diciembre.
+- **Diseño de prueba con el flujo nuevo (Oscar):** en un chat nuevo de Claude, con DesignToken101, repetir la página de lección y comprobar `Takeaways` y que no dibuje el menú, la cabecera ni el pie. Después, actualizar "Comprobarlo con un diseño de prueba" en `/agent-layer/claude-design`.
 - **Guidelines por MCP:** subir las de TokensDS con el servidor MCP de Figma, revisarlas y publicar (Oscar). Después, quitar de `/documentation/one-source-many-channels` la frase "Todavía no hemos probado esta subida".
 - **Línea de base:** en la próxima tanda de evaluaciones.
 
@@ -38,6 +38,5 @@ Todo está decidido. Lo que queda necesita a Oscar o tiene fecha.
 - Figma: si los ejemplos de la librería llegan por el servidor MCP (las guidelines, no: solo se gestionan, según la ayuda); si un ejemplo oculto al publicar sigue contando; si Figma exporta `$deprecated`; qué pasa con las instancias de un componente oculto al publicar; por qué el mapa de un marco devuelve iconos sueltos de componentes no conectados; si el agente de Figma elige una skill por su descripción.
 - Vercel (G42): en qué categoría de su DPA entran los datos de Web Analytics, cuánto tiempo los conserva y cómo calcula el hash con el que reconoce a quien visita la web. Oscar no se lo preguntará, y `/privacy` no lo afirma.
 - Figma: si Code Connect está en Education (la ayuda dice que sí; la documentación para desarrolladores no lo nombra).
-- Claude: si `/design-sync`, con el flujo nuevo, sube también la documentación de los componentes y el README del sistema.
 - `DESIGN.md`: qué herramientas lo leen.
 - Las pruebas con el servidor MCP remoto (capítulos 2 y 3, 2026-10-21) son de un archivo: repetirlas si cambia el servidor.

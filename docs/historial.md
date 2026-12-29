@@ -2,6 +2,14 @@
 
 Detalle de lo hecho en cada frente, con fecha. Lo más reciente, arriba.
 
+## 2026-12-29 · Contenido · Primera /design-sync con el flujo nuevo (G48)
+
+- Oscar ejecuta `/design-sync` en designtokens101 (Claude Code 2.1.358), sobre el sistema movido el 2026-11-01 y con una copia hecha antes. Detalle en `proyecto/historial.md` de ese repositorio (V71).
+- Comprobado aquí con el servidor MCP de artifacts, en lectura: el artifact tiene los cinco componentes con su `README.md`, seis documentos en `guidelines/`, los tokens y el README del sistema con la cabecera de convenciones. El `README.md` de Takeaways lleva los ejemplos en JSX.
+- `/agent-layer/claude-design`: apartado "Qué vimos al publicar el nuestro", nota de las pruebas de octubre y noviembre al día, y ruta de la lista de sistemas corregida (**Settings → Capabilities → Manage**; Oscar no veía Design systems en Settings).
+- Los 761.000 tokens son el cálculo del plan de la skill, no el consumo medido.
+- El diseño de prueba no se ha repetido: tiene que hacerlo un chat sin el contexto de esta sesión.
+
 ## 2026-12-29 · Contenido · Revisión contra la documentación oficial (G43 a G47)
 
 - Oscar pide revisar el contenido, las tendencias y las fuentes oficiales, y decir si hay que actualizar la guía o su metodología. La sesión propone tres correcciones urgentes, cuatro cambios de método y unos retoques, y Oscar los aprueba para los dos repositorios.

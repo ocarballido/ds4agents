@@ -84,11 +84,25 @@ Qué necesita ([Claude Code: Check why /design-sync didn't publish](https://code
 | Artifact | Ser propietario o editor, y que no tenga un enlace público |
 | Tamaño | 4.080 archivos y 256 MiB como máximo |
 
+### Qué vimos al publicar el nuestro
+
+El 29 de diciembre de 2026 publicamos con Claude Code 2.1.358 los cinco componentes de nuestro piloto, sobre un sistema que venía de la web independiente. Es una sola prueba, con un solo repositorio:
+
+- **La documentación también llega.** Cada componente tiene en Claude un `README.md` con el contenido de su documento de `docs/components/`. Los fundamentos, los patrones y las reglas están en `guidelines/`. Las carpetas de origen las indica nuestro `.design-sync/config.json`.
+- **La primera vez puede gastar muchos tokens.** Claude lee entero cada archivo antes de enviarlo. Eran 21 archivos y 1,5 MB, y su plan calculó 761.000 tokens, casi todos por la copia de React en modo desarrollo que acompaña a los componentes (1,2 MB). Las siguientes veces solo se envía lo que cambia.
+- **Las plantillas creadas en Claude no se actualizan.** La sincronización borró 31 archivos de la estructura anterior. Nuestra plantilla de página se conservó, pero cargaba dos de los archivos borrados y se quedó sin estilos ni componentes. Hubo que corregir sus rutas a mano.
+
+<Callout variant="recommendation">
+
+Haz la primera sincronización al empezar una sesión de uso, no al final. Lee el plan que te enseña Claude, con el número de archivos y los tokens, antes de aceptarlo. Después, abre las plantillas que hayas creado en Claude y comprueba que siguen cargando los componentes.
+
+</Callout>
+
 ## Comprobarlo con un diseño de prueba
 
 Una vez creado, empieza un diseño con el sistema y comprueba que el resultado encaja con tu marca ([Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)). Hazlo antes de fijarlo como sistema por defecto de la organización, y con una petición real.
 
-Con nuestro sistema, la página de la guía falló dos veces, el 23 de octubre y el 1 de noviembre de 2026. Las pruebas son anteriores al cambio de diciembre: `/design-sync` todavía subía el sistema a la web independiente, y no las hemos repetido con el flujo actual. Los dos fallos estaban en el material que subimos, no en Claude:
+Con nuestro sistema, la página de la guía falló dos veces, el 23 de octubre y el 1 de noviembre de 2026. Son pruebas anteriores al cambio de diciembre, cuando `/design-sync` todavía subía el sistema a la web independiente. El sistema ya está publicado con el flujo actual, pero no hemos repetido el diseño de prueba. Los dos fallos estaban en el material que subimos, no en Claude:
 
 - **Los ejemplos en MDX no bastaban.** Claude Design escribió el resumen de la página con un `h2` y una lista normales, y `Takeaways` falló, porque necesita sus componentes `Heading2` y `UnorderedList`. El documento del componente, que subimos con él, solo tenía ejemplos en MDX. Con un ejemplo en JSX, salió bien a la primera.
 - **Los componentes que faltan se inventan.** Subimos solo los cinco componentes del piloto, pero el patrón de la página pide el menú lateral, la cabecera y el pie. El agente los dibujó a su manera. Cuando la guía del sistema (el README que se subió con él) dijo que no están y que se diseñe solo la columna de contenido, el siguiente diseño salió sin ellos.
@@ -119,8 +133,8 @@ La web independiente de Claude Design, claude.ai/design, cerró el 14 de diciemb
 
 **Si ya lo moviste.** `/design-sync` puede seguir actualizándolo si le das su enlace ([Claude Code: Sync to a design system that moved](https://code.claude.com/docs/en/artifacts#move-a-design-system-from-standalone-claude-design)):
 
-1. Copia el enlace del artifact desde **Settings → Design systems**.
-2. Abre el artifact y elige **Duplicate** en el menú del título, para tener una copia.
+1. Copia el enlace del artifact: ábrelo desde la lista de **Settings → Capabilities**, con **Manage** junto a **Design systems**, o desde **Settings → Design systems** si no aparece allí.
+2. Abre el artifact y elige **Duplicate** en el menú del título, para tener una copia. En la lista aparecerán los dos: sincroniza con el original, no con la copia.
 3. Ejecuta `/design-sync` y, cuando Claude pregunte dónde sincronizar, responde con el enlace.
 4. Revisa los archivos que va a sustituir o borrar, y confirma.
 
