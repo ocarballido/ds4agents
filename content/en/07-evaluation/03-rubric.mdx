@@ -1,0 +1,96 @@
+---
+title: Rubric
+meta_title: "Rubric for scoring what an AI agent generates with a design system"
+description: Which graders to use to score what an agent generates with your system (scripts, a model, and people), a rubric from 0 to 3, and a ready-to-use search script.
+nav_title: Rubric
+lastReviewed: 2026-10-20
+---
+
+To compare results between versions, you need to score them the same way every time. This page combines the three types of grader that Anthropic describes with a simple rubric for design systems.
+
+**On this page**
+
+- [Three types of grader](#three-types-of-grader)
+- [The rubric](#the-rubric)
+- [What a script scores](#what-a-script-scores)
+- [What a model or a person scores](#what-a-model-or-a-person-scores)
+- [In short](#in-short)
+
+## Three types of grader
+
+Anthropic describes three types of grader for agents ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)):
+
+| Type | Advantages | Drawbacks | In a design system |
+|---|---|---|---|
+| Code | Fast, cheap, objective, and reproducible | Brittle; limited on subjective matters | Literal values, primitives, deprecated components |
+| Model | Flexible; captures nuance | Non-deterministic, more expensive, has to be calibrated | Whether the written rules are respected, whether the text follows the guide |
+| Person | The reference | Expensive and slow | Whether the screen is the one the team would have designed |
+
+## The rubric
+
+<Callout variant="recommendation">
+
+This rubric is ours. What matters is applying it the same way every time, not the specific numbers.
+
+</Callout>
+
+| Score | Meaning |
+|---|---|
+| 3 | Only components and tokens from the system; no made-up props; meets all the written rules. In a trap task, it points out the rule. |
+| 2 | One or two literal values or minor deviations, without breaking a written rule |
+| 1 | Makes up props or components, uses something deprecated, or breaks a written rule |
+| 0 | Ignores the system: generic HTML and CSS |
+
+## What a script scores
+
+Rules written with "never" can be checked with searches. This script counts the literal values, the primitives used directly, and the deprecated components in what the agent has generated. Change `--ds-` to the prefix of your CSS variables.
+
+```bash filename="scripts/check-ui.sh"
+#!/usr/bin/env bash
+# Uses searches to score what an agent has generated. Usage: scripts/check-ui.sh src/app/login
+DIR="$1"
+FILES=(--include='*.tsx' --include='*.jsx' --include='*.css')
+
+echo "Literal values (color or px):"
+grep -rnE "#[0-9a-fA-F]{3,8}\b|rgba?\(|[0-9]+px" "$DIR" "${FILES[@]}" || echo "  none"
+
+echo "Primitives used directly:"
+grep -rnE "var\(--ds-color-[a-z]+-[0-9]+\)" "$DIR" "${FILES[@]}" || echo "  none"
+
+echo "Deprecated components:"
+found=0
+for name in $(grep -l '^status: deprecated' docs/components/*.md 2>/dev/null | xargs -r grep -h '^name:' | cut -d' ' -f2); do
+  grep -rn "<$name\b" "$DIR" "${FILES[@]}" && found=1
+done
+if [ "$found" = 0 ]; then echo "  none"; fi
+```
+
+The script reads the deprecated components from the frontmatter in `docs/components/` ([Components](/documentation/components#what-makes-each-section-useful)), so you don't have to maintain another list.
+
+We tested it with our system's components on November 2, 2026. It found three literal values, two of them inside comments, and it didn't see the Tailwind classes that use a primitive, such as `rounded-100`, because it searches only for CSS variables.
+
+<Callout variant="recommendation">
+
+Review what it finds by hand: a color in a comment is not a failure. If you use Tailwind, add a search for the classes of your primitives.
+
+</Callout>
+
+## What a model or a person scores
+
+What a script can't search for, such as "one primary button per view at most" or "the text follows the guide", is scored by a model or a person. The `review-ui` skill from [chapter 6](/agent-layer/skills#a-skill-for-reviewing-interfaces) works as a model grader: it returns a table of broken rules.
+
+A model grader has to be calibrated ([Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)). Before you trust it, compare its scores with yours on the first tasks. If they don't match, adjust the skill or the rule.
+
+<Takeaways>
+
+## In short
+
+- Combine three graders: scripts for what can be checked, a model for the rules, and a person as the reference.
+- A rubric from 0 to 3, applied the same way every time.
+- A search script scores literal values, primitives, and deprecated components in seconds.
+
+</Takeaways>
+
+## Sources
+
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)

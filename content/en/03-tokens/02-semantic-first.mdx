@@ -1,0 +1,98 @@
+---
+title: Semantic tokens first
+meta_title: "Why an AI agent should use semantic tokens and not primitives"
+description: Which token layers exist, which one an agent should use when it generates designs or code, and how to write that rule so that it can be checked.
+nav_title: Semantic tokens first
+lastReviewed: 2026-10-21
+---
+
+A token system usually has two or three layers: values, intents, and sometimes component decisions. An agent that picks the wrong layer produces code that breaks when the theme changes. This page proposes a simple rule that can be checked.
+
+**On this page**
+
+- [The layers](#the-layers)
+- [The rule for the agent](#the-rule-for-the-agent)
+- [How to check it](#how-to-check-it)
+- [Deprecated tokens](#deprecated-tokens)
+- [In short](#in-short)
+
+## The layers
+
+| Layer | What it names | Example | Does the agent use it |
+|---|---|---|---|
+| Primitive | Which value it is | `color.blue.600`, `space.400` | No |
+| Semantic | What it is used for | `color.action.primary`, `space.inset.md` | Yes |
+| Component | A decision for one component | `button.primary.background` | Only inside that component |
+
+DesignToken101 explains the layers and how they relate through aliases ([DesignToken101: The layers](https://designtokens101.com/relations/layers)). In DTCG, an alias is written with curly braces and always points to the `$value` of the target token: `"$value": "{color.blue.600}"` ([Format Module: Curly brace syntax](https://www.designtokens.org/tr/2025.10/format/#curly-brace-syntax-token-references)).
+
+## The rule for the agent
+
+<Callout variant="recommendation">
+
+Write the rule in the [guidelines](/figma/library-guidelines) and in the [repository's instructions file](/agent-layer/claude-md), in these words or similar ones:
+
+- Use only semantic or component tokens. Never primitives.
+- Never write a literal value for color, spacing, radius, or typography.
+- If no semantic token fits, don't use a primitive: say so and propose the missing token.
+
+</Callout>
+
+The third point is the most important one. Without it, an agent that doesn't find the right token picks the closest value, and the system grows with exceptions that nobody decided on.
+
+<Callout variant="recommendation">
+
+Many systems publish a scale without a semantic layer, and components use it directly. Spacing is the typical case. Then the rule can't say "never primitives": it has to say, by category, which layer to use. For example, the designtokens101 rule says that color is used only through semantic tokens, and spacing and border width through their scale, which has no semantic layer ([designtokens101: docs/rules/rules-tokens.md](https://github.com/ocarballido/design-tokens-101/blob/main/docs/rules/rules-tokens.md)).
+
+</Callout>
+
+In Figma, you reinforce the rule by hiding the primitives when publishing, so that they don't appear when someone applies variables. Figma lets you hide a variable when publishing, or a whole collection if its name starts with `_` or `.` ([Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)). DesignToken101 hides its primitives variable by variable ([DesignToken101: The complete collection](https://designtokens101.com/primitives/primitives-collection)).
+
+## How to check it
+
+A rule with "never" can be checked with a script, without reading the code by hand:
+
+- Search for hex values, `rgb(`, or `px` outside the tokens folder.
+- Search for references to primitives (`--ds-color-blue-`) outside the tokens folder.
+
+In [chapter 7](/evaluation/rubric) we use these searches to score what an agent generates.
+
+## Deprecated tokens
+
+DTCG lets you mark a token as deprecated with `$deprecated`: `true`, `false`, or a text that explains the reason ([Format Module: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)). The text is what the agent needs to know what to use instead:
+
+```json filename="tokens/semantic.tokens.json (excerpt)"
+{
+  "color": {
+    "$type": "color",
+    "brand": {
+      "$value": "{color.blue.600}",
+      "$deprecated": "Use color.action.primary. Removed in 2.0.0."
+    }
+  }
+}
+```
+
+<Callout variant="note">
+
+We haven't checked whether Figma exports or imports `$deprecated` on variables. If your tokens come from Figma, you may have to add it in the repository.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- The agent uses semantic or component tokens, never primitives or literal values.
+- If there is no suitable token, the agent says so; it doesn't pick the closest value.
+- `$deprecated` with a text says what to use instead of the deprecated token.
+
+</Takeaways>
+
+## Sources
+
+- [Design Tokens Format Module 2025.10: Curly brace syntax](https://www.designtokens.org/tr/2025.10/format/#curly-brace-syntax-token-references)
+- [Design Tokens Format Module 2025.10: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)
+- [Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)
+- [DesignToken101: The layers](https://designtokens101.com/relations/layers) (in Spanish)
+- [DesignToken101: The complete collection](https://designtokens101.com/primitives/primitives-collection) (in Spanish)

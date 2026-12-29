@@ -1,0 +1,74 @@
+---
+title: Code inventory
+meta_title: "Cross-checking Figma components against code components"
+description: How to list the components in the code library, cross-check them against the Figma inventory, and record every difference in name, properties, or existence.
+nav_title: Code inventory
+lastReviewed: 2026-10-20
+---
+
+The agent that implements a design writes code, so what exists in the code is what it can use without making things up. On this page, you cross-check the Figma inventory against the component library and record every difference.
+
+**On this page**
+
+- [Where the list comes from](#where-the-list-comes-from)
+- [The cross-check](#the-cross-check)
+- [The four types of difference](#the-four-types-of-difference)
+- [What to do with each difference](#what-to-do-with-each-difference)
+- [In short](#in-short)
+
+## Where the list comes from
+
+Three possible sources, from most to least reliable:
+
+1. **Storybook, if you use it.** The component manifest that Storybook generates describes the available components and their properties, extracted through static analysis of the stories and the code ([Storybook: Manifests](https://storybook.js.org/docs/ai/reference/manifests)).
+2. **Code Connect, if it is already running.** In Dev Mode, **Library → Connect components to code** lists the library's published components and shows which ones are connected ([Figma: Code Connect UI setup](https://developers.figma.com/docs/code-connect/code-connect-ui-setup/)).
+3. **The components folder in the repository.** One folder per component is usually enough to list the names and open each file to see its props.
+
+If you don't write code, ask someone in development for this list, with the props for each component. An agent with access to the repository can generate it too.
+
+## The cross-check
+
+Add two columns to the inventory: **Code** (whether it exists and under what name) and **Differences**. Here is an example with four typical cases:
+
+| Component | Figma | Code | Differences |
+|---|---|---|---|
+| Button | `Button`, `variant: primary, secondary, ghost` | `Button`, `variant: 'primary' \| 'secondary' \| 'ghost'` | None |
+| TextField | `Text field`, `State: Default, Error` | `TextField`, `invalid: boolean` | Name and error property |
+| Tag | `Tag` | Doesn't exist | Only in Figma |
+| Toast | Doesn't exist | `Toast` | Only in code |
+
+## The four types of difference
+
+- **Name.** `Text field` in Figma and `TextField` in code. An agent may or may not match them; don't leave it up to the agent.
+- **Properties.** Figma expresses the error as a variant value (`State=Error`) and the code as a boolean (`invalid`). Code Connect can translate one into the other, but every translation is one more rule to maintain ([Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)).
+- **Only in Figma.** The agent that implements that design will have to make up the component.
+- **Only in code.** The design agent won't use it, because it doesn't see it in the library.
+
+## What to do with each difference
+
+<Callout variant="recommendation">
+
+Don't fix the differences during the audit: record them. Then choose one of these outcomes for each one and write it in the Differences column:
+
+- **Align the name** in Figma or in code (in [chapter 2](/figma/naming) we propose a convention).
+- **Implement** the component that exists only in Figma, or **remove it** from the library if it isn't going to be implemented.
+- **Design** in Figma the component that exists only in code, if designers need it.
+- **Accept** the difference and document it in Code Connect, if aligning it costs more than it brings.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- The code list comes from Storybook, Code Connect, or the components folder.
+- Differences are in name, properties, or existence.
+- During the audit, you record the differences; you resolve them in the following chapters.
+
+</Takeaways>
+
+## Sources
+
+- [Storybook: Manifests](https://storybook.js.org/docs/ai/reference/manifests)
+- [Figma: Code Connect UI setup](https://developers.figma.com/docs/code-connect/code-connect-ui-setup/)
+- [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)

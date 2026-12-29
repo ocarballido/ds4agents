@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "00-start-here",
+    "---Prepare the system---",
+    "01-audit",
+    "02-figma",
+    "03-tokens",
+    "04-documentation",
+    "---Connect to AI---",
+    "05-design-to-code",
+    "06-agent-layer",
+    "07-evaluation",
+    "---Reference---",
+    "98-templates",
+    "99-resources"
+  ]
+}

@@ -2,6 +2,16 @@
 
 Detalle de lo hecho en cada frente, con fecha. Lo más reciente, arriba.
 
+## 2026-12-29 · Contenido y desarrollo · La guía en inglés (G49, G50)
+
+- Traducidas las 53 páginas, los `meta.json` y las claves de `messages/en.json` que faltaban, un commit por capítulo. Oscar aprueba el glosario y el tono con el primero. Criterios, glosario y dudas del original en `docs/traduccion-en.md`.
+- `tools/check-translation.mjs` compara cada página con su original (encabezados, enlaces, anclas, bloques, tablas, componentes, restos en español) y la compila. Los scripts de la guía (`validate-docs`, `build-figma-guidelines`, `check-ui`) se han ejecutado en los dos idiomas, con el mismo resultado.
+- Rutas: el layout raíz pasa a `app/[locale]`. Se recupera de designtokens101 (antes de V45) el enrutado de next-intl, con `as-needed` y sin detección de idioma ni cookie. `/es/…` redirige a `/…`.
+- `LanguageSwitcher` recuperado solo aquí (excepción a G02). Con `Link`, Next.js precargaba mal la otra versión: un bucle de redirecciones en los 404 y una petición fallida de `/privacy` al pasar al español. Con enlaces normales, no hay ninguno de los dos.
+- 404: con el layout raíz en `[locale]`, Next.js responde 404 pero pinta el contenido en el navegador, no en el HTML inicial. Sin JavaScript, esa página sale vacía; antes no. `global-not-found` lo resolvería, pero es experimental.
+- Fuentes legales de `/en/privacy` (AEPD y BOE): las mismas que en español, con el aviso de que están en español.
+- Comprobado: `npm test`, `check:translation`, `check:tokens`, `build` y `check:content` sin errores. Con la build en local y Playwright: cambio de idioma en portada, páginas, privacidad y 404, en escritorio y en el panel móvil; se mantienen la página y el tema, `lang` cambia y no hay cookies; sin scroll horizontal a 320 px. Sin probar en Vercel.
+
 ## 2026-12-29 · Contenido · Primera /design-sync con el flujo nuevo (G48)
 
 - Oscar ejecuta `/design-sync` en designtokens101 (Claude Code 2.1.358), sobre el sistema movido el 2026-11-01 y con una copia hecha antes. Detalle en `proyecto/historial.md` de ese repositorio (V71).

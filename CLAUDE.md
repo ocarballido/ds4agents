@@ -19,7 +19,9 @@ Lee bajo demanda, cuando el trabajo lo pida:
 ## Excepciones a la librería
 
 - **Takeaways (G15):** usa el icono `BookOpenText` de lucide-react, no `li:graduation-cap`. Figma y `docs/sistema/libreria/components/takeaways.md` muestran el birrete; en ds4agents manda esta excepción.
-- **Cierre de cada página:** se llama "En resumen", no "Lo que te llevas" (`takeaways.md`).- **Textos y rutas de ejemplo:** los de los documentos de la librería son de designtokens101 (por ejemplo, "Empezar el curso" o `/start-here/what-is-designtoken101` en `button.md`). En ds4agents se usan los suyos.
+- **Cierre de cada página:** se llama "En resumen", no "Lo que te llevas" (`takeaways.md`).
+- **LanguageSwitcher (G50):** existe solo en ds4agents. `docs/sistema/componentes-v1.md` lo da por retirado (§4.4) y describe la cabecera sin él (§4.7); aquí la cabecera y el panel móvil lo llevan antes de `ThemeToggle`.
+- **Textos y rutas de ejemplo:** los de los documentos de la librería son de designtokens101 (por ejemplo, "Empezar el curso" o `/start-here/what-is-designtoken101` en `button.md`). En ds4agents se usan los suyos.
 - **Página de lección (`patterns/lesson-page.md`):**
   - En ds4agents, el capítulo 98 es Plantillas; no hay `content/es/98-tools/`.
   - `ColorScale` no existe en ds4agents (G06).
@@ -38,12 +40,12 @@ Lee bajo demanda, cuando el trabajo lo pida:
 
 ## Estructura del repositorio
 
-- `content/es/NN-seccion/NN-pagina.mdx`: páginas de la guía, una carpeta por capítulo. Solo español.
+- `content/es/NN-seccion/NN-pagina.mdx`: páginas de la guía, una carpeta por capítulo. El español es la fuente; la traducción al inglés va en `content/en/` (G49, `docs/traduccion-en.md`).
 - `docs/`: documentos compartidos.
-- `tools/`: comprobación del contenido compilado (`npm run build && npm run check:content`), comprobación de tokens (`npm run check:tokens`), normalización de la exportación de Figma (`figma-to-dtcg.mjs`) y scripts de escalas y contraste del sistema (`python3 tools/scales.py`, `python3 tools/semantic.py`).
+- `tools/`: comprobación del contenido compilado (`npm run build && npm run check:content`), comparación del inglés con el español (`npm run check:translation`), comprobación de tokens (`npm run check:tokens`), normalización de la exportación de Figma (`figma-to-dtcg.mjs`) y scripts de escalas y contraste del sistema (`python3 tools/scales.py`, `python3 tools/semantic.py`).
 - `tests/`: `npm test` comprueba la estructura del contenido (frontmatter y `meta.json`).
-- `src/`: la aplicación Next.js. `app/[section]/[lesson]/page.tsx` carga las lecciones; `lib/content.ts` lee `content/`; `mdx-components.tsx`, los componentes del MDX.
-- `messages/es.json`: textos de la interfaz (next-intl).
+- `src/`: la aplicación Next.js. `app/[locale]/[section]/[lesson]/page.tsx` carga las lecciones; `i18n/routing.ts` y `proxy.ts`, los idiomas (español sin prefijo, inglés en `/en`, G50). Los enlaces internos usan `Link` de `@/i18n/navigation`; `lib/content.ts` lee `content/`; `mdx-components.tsx`, los componentes del MDX.
+- `messages/es.json` y `messages/en.json`: textos de la interfaz (next-intl), con las mismas claves.
 - `tokens/`: el sistema de tokens de designtokens101. `src/styles/tokens.css` y `src/styles/theme.css` son **generados**: `npm run tokens` y después `npm run check:tokens`.
 
 ## Stack

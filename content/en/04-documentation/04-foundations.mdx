@@ -1,0 +1,91 @@
+---
+title: Foundations
+meta_title: "Template for documenting design system foundations in Markdown"
+description: What to write in the foundations documents (color, typography, spacing, and accessibility) so that an agent knows which token to use in each case, with a color template.
+nav_title: Foundations
+lastReviewed: 2026-10-20
+---
+
+Foundations explain the decisions behind the tokens: why each color role exists, which spacing step goes with which case, what contrast is required. For an agent, they are the answer to "which token do I use here?".
+
+**On this page**
+
+- [Which documents to write](#which-documents-to-write)
+- [What goes in each one](#what-goes-in-each-one)
+- [Color template](#color-template)
+- [In short](#in-short)
+
+## Which documents to write
+
+| Document | What it answers |
+|---|---|
+| `color.md` | Which semantic role to use and which combinations to avoid |
+| `typography.md` | Which text style goes with each level of hierarchy |
+| `spacing.md` | Which step of the scale to use in each relationship (inside a component, between components, between sections) |
+| `radius.md` | Which radius goes with each type of component |
+| `accessibility.md` | Which minimums are required across the system |
+
+Figma's help for guidelines points to these same gaps as the ones most worth covering: semantic color roles and combinations to avoid, the spacing scale and how to apply it, and which radius goes with which component ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+
+## What goes in each one
+
+1. **Principles:** two or three sentences with the intent of the foundation.
+2. **Table of semantic tokens:** token, use, and what not to use it for.
+3. **Rules for agents:** the rules that can be checked and that follow from the principles.
+4. **Link to the tokens:** the DTCG file in the repository, which is the source of the values.
+
+<Callout variant="recommendation">
+
+Don't copy the values into the foundations document. The value is in the token; the document explains how to use it. If you copy values, you will have two sources that can stop matching.
+
+</Callout>
+
+## Color template
+
+```markdown filename="docs/foundations/color.md" preview
+---
+title: Color
+type: foundation
+status: stable
+tokens: tokens/semantic.tokens.json
+---
+
+# Color
+
+## Principles
+- Color communicates hierarchy and state. It is never the only indicator of a state.
+- Minimum contrast of 4.5:1 for text and 3:1 for interface elements (WCAG 2.2 AA).
+
+## Semantic tokens
+| Token | Use | Don't use for |
+|---|---|---|
+| `color.action.primary` | Background of the primary action | Text links |
+| `color.text.default` | Main text | Text on colored backgrounds (use the `on-` pairs) |
+| `color.text.subtle` | Metadata and help | Text needed to complete a task |
+| `color.feedback.error` | Error messages and borders | Destructive buttons (use `color.action.danger`) |
+
+## Rules for agents
+- Use only the tokens in this table. Never primitives or literal values.
+- An error state always has text or an icon, in addition to color.
+- In dark mode, don't invert colors by hand: the tokens already change with the mode.
+```
+
+The contrast minimums in the template are the ones in WCAG 2.2: 4.5:1 for normal text ([WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)) and 3:1 for interface components ([WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)). The rule about not using color alone comes from criterion 1.4.1 ([WCAG 2.2: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)). DesignToken101 explains how to apply them to tokens ([DesignToken101: What WCAG asks of tokens](https://designtokens101.com/accessibility/wcag-and-tokens)).
+
+<Takeaways>
+
+## In short
+
+- Foundations answer "which token do I use here": color, typography, spacing, radius, and accessibility.
+- Each document has principles, a table of tokens with their use, and rules that can be checked.
+- The values live in the tokens; the document only explains how to use them.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- [WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- [WCAG 2.2: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+- [DesignToken101: What WCAG asks of tokens](https://designtokens101.com/accessibility/wcag-and-tokens) (in Spanish)

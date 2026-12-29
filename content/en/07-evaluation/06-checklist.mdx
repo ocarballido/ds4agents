@@ -1,0 +1,65 @@
+---
+title: Checklist
+meta_title: "Checklist: evaluating and maintaining a design system for AI agents"
+description: The deliverable for the evaluation and maintenance phase (evaluations, repeated scorecard, contribution process, and changelog), the steps, and how to expand the system afterward.
+nav_title: Checklist
+lastReviewed: 2026-12-29
+---
+
+This checklist sums up evaluation and maintenance: the deliverable, the steps to produce it, and the criteria for calling it done. Repeat it with every version of the system.
+
+**On this page**
+
+- [The deliverable](#the-deliverable)
+- [Steps](#steps)
+- [Completion criteria](#completion-criteria)
+- [Expand the system](#expand-the-system)
+- [In short](#in-short)
+
+## The deliverable
+
+- `evals/evals.md`, with the tasks, the results, and one action per failure.
+- The repeated scorecard, to compare it with the one from the audit.
+- `CONTRIBUTING.md`, with the process and the Definition of Done.
+- `CHANGELOG.md`, with the current version.
+
+## Steps
+
+1. Write 10 tasks, split as in [Designing evaluations](/evaluation/design-evals#which-tasks-to-include), two of them trap tasks.
+2. Run three trials per task, each one in a new agent session. In the first round, repeat them [without the system](/evaluation/design-evals#the-comparison-without-the-system).
+3. Run the [search script](/evaluation/rubric#what-a-script-scores) on each trial and score it with the rubric.
+4. Read the transcripts of the failed tasks: whether the agent opened the pattern and the component's document.
+5. Write [one action per failure](/evaluation/design-evals#one-action-per-failure): which document, rule, instruction, or example to change.
+6. Repeat the [maturity scorecard (our own rubric)](/audit/maturity-scorecard#our-own-rubric) and compare it with the one from the [audit](/audit/checklist#the-deliverable).
+7. Write `CONTRIBUTING.md` with the [Definition of Done](/evaluation/contributing#definition-of-done) and `CHANGELOG.md` with the [proposed format](/evaluation/changelog#the-changelog).
+
+## Completion criteria
+
+- `evals/evals.md` has the tasks, the results of the three trials, with and without the system in the first round, and one action per failure.
+- Trap tasks are scored on whether the agent said so, not on what it built.
+- The new scorecard has a date and is compared with the previous one.
+- `CONTRIBUTING.md` and `CHANGELOG.md` exist.
+
+Our pilot closed this phase on November 2, 2026, with two differences: one trial per task, not three, and without the comparison, which we added to the guide later ([Our first round](/evaluation/design-evals#our-first-round)). The scorecard went from 1.50 in the audit to 2.88.
+
+## Expand the system
+
+<Callout variant="recommendation">
+
+Apply the actions from the failures, evaluate again, and, when the pilot's tasks pass, turn them into regression evaluations. Then expand the system in order of use: the next most inserted components and the next most repeated patterns, each one with its Definition of Done and going through the checklists in each chapter again.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- The deliverable is the evaluations with their actions, the repeated scorecard, the contribution process, and the changelog.
+- Trap tasks measure whether the agent respects the rules.
+- To expand the system, you repeat the checklists in order of use.
+
+</Takeaways>
+
+## Sources
+
+This checklist sums up the pages in the chapter. The sources are on each of them.

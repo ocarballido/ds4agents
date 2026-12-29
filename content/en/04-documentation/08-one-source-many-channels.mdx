@@ -1,0 +1,160 @@
+---
+title: One source, many destinations
+meta_title: "Publishing design system documentation to Figma, Claude, and the repository"
+description: How to publish the same Markdown documentation to Figma's guidelines, Code Connect, the repository, Claude, Storybook, and a DESIGN.md without maintaining different copies.
+nav_title: One source, many destinations
+lastReviewed: 2026-12-29
+---
+
+Each tool reads the system's rules in a different place: the Figma agent, in the guidelines; Claude Code, in the repository; Claude Design, in the design system in Claude. If you write a version for each one, they will end up saying different things. This page proposes writing once and publishing to each destination.
+
+**On this page**
+
+- [The destinations](#the-destinations)
+- [The docs folder as the source](#the-docs-folder-as-the-source)
+- [What goes to each destination](#what-goes-to-each-destination)
+- [Generate the Figma guidelines](#generate-the-figma-guidelines)
+- [DESIGN.md, one more destination](#designmd-one-more-destination)
+- [In short](#in-short)
+
+## The destinations
+
+| Destination | Who reads it | Limits | Source |
+|---|---|---|---|
+| Library guidelines | The Figma agent | 3 to 8 files, less than 100 KB recommended, 200 KB maximum | [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511) |
+| Code Connect instructions | Agents that read the design through the MCP server | One per Code Connect UI connection | [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/) |
+| `CLAUDE.md` or `AGENTS.md` | Claude Code and other coding agents, in every session | Fewer than 200 lines per file, according to Claude Code | [Claude Code: Memory](https://code.claude.com/docs/en/memory) |
+| Skills | Claude Code, when the task matches | `SKILL.md` of fewer than 500 lines | [Claude Code: Skills](https://code.claude.com/docs/en/skills) |
+| Design system in Claude | Claude Design, in chats, in Artifacts, and in Claude Code | In beta; it is an artifact created from a chat or published with `/design-sync` from the repository | [Claude Help: Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design) |
+| Project knowledge | The chats in that Project | Used in all its chats | [Claude Help: Projects](https://support.claude.com/en/articles/9519177) |
+| Storybook MDX documentation | Agents that query Storybook, with its skills or its MCP | Only what is written in the MDX | [Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices) |
+| `DESIGN.md` | Agents that support the format | In alpha; tokens in YAML and text in Markdown | [DESIGN.md](https://github.com/google-labs-code/design.md) |
+
+<Flow caption="The docs folder as the single source of the rules, published to each destination.">
+  <FlowGroup title="Source" meta="Repository">
+    <FlowStep title="docs/" meta="Foundations, components, patterns, rules" />
+  </FlowGroup>
+  <FlowGroup title="Destinations" meta="Generated or linked">
+    <FlowStep title="Figma guidelines" meta="Figma agent" />
+    <FlowStep title="CLAUDE.md, AGENTS.md, and skills" meta="Coding agents" />
+    <FlowStep title="Design system in Claude" meta="Claude Design" />
+    <FlowStep title="Code Connect instructions" meta="Figma MCP server" />
+  </FlowGroup>
+</Flow>
+
+## The docs folder as the source
+
+<Callout variant="recommendation">
+
+The source is the repository's `docs/` folder, because it is the only place with a change history, pull request review, and automatic validation. The other destinations are generated from it or link to it. A rule is never edited directly in a destination.
+
+</Callout>
+
+## What goes to each destination
+
+- **Figma guidelines:** the rules that affect the design (foundations, antipatterns, patterns), grouped into a few files. Not the props: the Figma agent works with the library's components, not with the code.
+- **Code Connect instructions:** only with Code Connect UI, two or three lines per component with what a coding agent needs when implementing it, taken from the Rules section of its document. We cover it in [MCP instructions](/design-to-code/mcp-instructions).
+- **`CLAUDE.md` or `AGENTS.md`:** the rules that always apply and a map of the `docs/` folder, not the whole documents. Claude Code lets you import files with `@path`, but imported files are loaded at the start of the session and don't reduce the context cost ([Claude Code: Memory](https://code.claude.com/docs/en/memory)). It is better to link the paths and let the agent open what it needs ([chapter 6](/agent-layer/progressive-disclosure)).
+- **Design system in Claude:** if the components are in React, `/design-sync` from Claude Code reads the tokens and components in the repository and publishes the system in Claude. To change it, you change the code and run `/design-sync` again, because its page is read-only ([Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)). We cover it in [Design systems in Claude](/agent-layer/claude-design).
+- **Storybook:** the documentation manifest only picks up what is written in the MDX files, not values imported from other files ([Storybook: Best practices](https://storybook.js.org/docs/ai/best-practices)).
+
+## Generate the Figma guidelines
+
+You can manage the guidelines from an agent with the Figma MCP server: add, edit, and delete files, including several at once ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)). A script can prepare them from `docs/` and check the size:
+
+```js filename="scripts/build-figma-guidelines.mjs"
+// Combines docs/ into the guidelines files you upload to Figma (Assets → Library → Guidelines).
+import fs from 'node:fs';
+import path from 'node:path';
+
+const OUT = 'dist/figma-guidelines';
+const groups = {
+  'overview.md': ['docs/foundations'],
+  'rules.md': ['docs/rules'], // system-wide rules and anti-patterns.md
+  'patterns.md': ['docs/patterns'],
+  'content.md': ['docs/content'],
+};
+
+const read = (p) =>
+  fs.statSync(p).isDirectory()
+    ? fs.readdirSync(p).filter((f) => f.endsWith('.md')).sort().map((f) => read(path.join(p, f))).join('\n\n')
+    : fs.readFileSync(p, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, ''); // without frontmatter
+
+fs.mkdirSync(OUT, { recursive: true });
+let total = 0;
+for (const [file, sources] of Object.entries(groups)) {
+  const text = sources.map(read).join('\n\n');
+  fs.writeFileSync(path.join(OUT, file), text);
+  total += Buffer.byteLength(text);
+}
+console.log(`Guidelines: ${(total / 1024).toFixed(1)} KB`);
+if (total > 100 * 1024) process.exitCode = 1; // Figma recommends less than 100 KB
+```
+
+The script is an example: adjust the groups to your `docs/` folder. What matters is the order of work: change `docs/`, generate, upload, and publish the library.
+
+To use it:
+
+1. Save it in `scripts/` in the library repository and run it from the root, with `node scripts/build-figma-guidelines.mjs` or with `npm run docs:figma` if you set it up as a project command. The steps are the same as for the [validation script](/documentation/validate-docs#how-to-run-it).
+2. The script writes the files to `dist/figma-guidelines/` and prints the total size. If it is over 100 KB, it ends with exit code 1.
+3. Ask your agent, connected to the Figma MCP server, to replace the library's guidelines with those files. You can also upload them by hand, from **Assets → Library → Guidelines**.
+4. Review the changes in Figma and publish the library: the Figma agent doesn't use the new guidelines until they are published ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+
+```text filename="Prompt to upload the guidelines"
+With the Figma MCP, update the guidelines of the library <Figma link>
+with the files in dist/figma-guidelines/. Before you change anything, show me
+which files are added, which are replaced, and which are no longer needed.
+Don't publish the library: I will review it and publish it myself.
+```
+
+<Callout variant="recommendation">
+
+Leave publishing to a person. Publishing the library also sends out the other pending changes (components, variables, and styles), and it is the last moment to read what the Figma agent is going to follow. We haven't tested this upload with our system yet: the pilot's guidelines were uploaded by hand.
+
+Add `dist/` to `.gitignore`. The files in `dist/figma-guidelines/` are generated from `docs/`, and if you keep them in the repository you will have two copies of every rule.
+
+</Callout>
+
+## DESIGN.md, one more destination
+
+`DESIGN.md` is an open format from Google Labs for describing a visual identity to coding agents in a single file: the tokens, in YAML, and the reason for each one, in Markdown. It is in alpha ([DESIGN.md](https://github.com/google-labs-code/design.md)). It is already used in public projects: a paper published on arXiv, with data from October 2026, found 36,906 valid files in 15,794 GitHub repositories ([arXiv: DesignSpecs](https://arxiv.org/abs/2611.17713)).
+
+What it covers and what it doesn't ([DESIGN.md](https://github.com/google-labs-code/design.md)):
+
+- **It covers** color, typography, spacing, radii, and motion, and text sections in a fixed order: Overview, Colors, Typography, Layout, Components, or Do's and Don'ts, among others.
+- **For components, the data is only about appearance:** properties such as background, text color, radius, or padding. There is no field for their props: everything else goes in free text or in linked files.
+
+<Callout variant="recommendation">
+
+If your tools read `DESIGN.md`, treat it as a destination: a summary generated from `docs/` and the tokens, not a second source. If you write it by hand, you will repeat the token values and the rules in another file. For a system with components in code, `AGENTS.md` and `docs/` give you more, because they carry the props, the states, and the patterns in documents that a script can validate. We don't claim which tools read it: check your tool's documentation. Our pilot doesn't use it.
+
+</Callout>
+
+The project's command line checks the file, the references between tokens, and the contrast of the components:
+
+```bash filename="Terminal"
+npx @google/design.md lint DESIGN.md
+```
+
+<Takeaways>
+
+## In short
+
+- Each tool reads the rules in a different place, with different limits.
+- The repository's `docs/` folder is the only source; the destinations are generated from it or link to it.
+- A script generates the Figma guidelines, an agent uploads them through MCP, and a person publishes the library.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills)
+- [Claude Help: Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
+- [Claude Code: Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)
+- [Claude Help: How can I create and manage projects](https://support.claude.com/en/articles/9519177)
+- [Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)
+- [DESIGN.md](https://github.com/google-labs-code/design.md)
+- [arXiv: DesignSpecs, A DESIGN.md Dataset of Visual Design Specifications for AI Agents](https://arxiv.org/abs/2611.17713)

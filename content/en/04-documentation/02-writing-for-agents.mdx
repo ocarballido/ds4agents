@@ -1,0 +1,91 @@
+---
+title: Writing for agents
+meta_title: "How to write design system rules an AI agent can follow"
+description: How to turn vague recommendations into rules that can be checked, when to write an absolute rule and when a scenario, and why examples are worth more than lists of exceptions.
+nav_title: Writing for agents
+lastReviewed: 2026-10-20
+---
+
+Someone on the team understands "try not to overuse the primary button". An agent needs to know how many is too many. This page brings together what Anthropic, Claude Code, and Figma say about writing instructions an agent will follow, applied to a design system.
+
+**On this page**
+
+- [Neither too rigid nor too vague](#neither-too-rigid-nor-too-vague)
+- [Rules that can be checked](#rules-that-can-be-checked)
+- [Absolute rules and scenarios](#absolute-rules-and-scenarios)
+- [Examples, not lists of exceptions](#examples-not-lists-of-exceptions)
+- [No contradictions](#no-contradictions)
+- [In short](#in-short)
+
+## Neither too rigid nor too vague
+
+Anthropic describes two opposite mistakes when writing instructions for an agent: rigid logic, which tries to anticipate every case, and vague guidance, which assumes shared context. Between the two is the "right altitude": specific instructions that let the model apply its own judgment ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). The same text asks you to look for the minimal set of information that fully describes the expected behavior, and clarifies that minimal doesn't mean short.
+
+Claude Code's documentation sums it up this way: the more specific and concise the instructions are, the more consistently Claude follows them ([Claude Code: Memory](https://code.claude.com/docs/en/memory)).
+
+## Rules that can be checked
+
+| Instead of | Write |
+|---|---|
+| Try not to overuse the primary button. | One `Button variant=primary` per view at most. |
+| Long text looks better on a secondary button. | If the button text is longer than three words, use `variant=secondary`. |
+| Tag is more of an informational thing. | Never use `Tag` for actions. For filters that can be turned on, use `Chip`. |
+| Use the brand blue. | Use `color.action.primary`. |
+| Be careful with accessibility. | Every `IconButton` has an `aria-label`. |
+
+<Callout variant="recommendation">
+
+Use words that can be checked: **always**, **never**, **at most**, **at least**, **only if**, **use instead**. And write the exact names of components, props, and tokens in backticks, just as they appear in the code.
+
+</Callout>
+
+## Absolute rules and scenarios
+
+Figma's help for guidelines distinguishes two types of instruction ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)):
+
+- **Rules without exceptions**, which are written as absolute.
+- **Ambiguous decisions**, which are written as scenarios: a description, an example of what to do, one of what not to do, and the reason. If there are exceptions, they are described so that they don't conflict with the rule.
+
+```markdown filename="Scenario"
+## Confirming a destructive action
+- Description: the user deletes a project that has content.
+- Do: `Dialog` with the project name in the title and `Button variant=danger` "Delete project".
+- Don't: `Toast` with "Undo" as the only protection.
+- Reason: the action can't be undone on the server.
+- Exception: if the project is empty, `Toast` and "Undo" are enough.
+```
+
+The reason is not decoration. With it, the agent can apply the rule to a similar case that isn't written down.
+
+## Examples, not lists of exceptions
+
+Anthropic advises against filling instructions with edge cases and recommends, instead, a set of varied, canonical examples of the expected behavior ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)).
+
+In a design system, that means one correct and one incorrect example per component, and one complete pattern per type of screen, rather than twenty written exceptions. Figma's guide also recommends including examples of correct and incorrect use in the documentation ([Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)).
+
+## No contradictions
+
+If two instructions contradict each other, Claude may pick one of them at random ([Claude Code: Memory](https://code.claude.com/docs/en/memory)). In a design system, contradictions usually appear between a component's documentation and a pattern's, or between an old rule and a new one.
+
+<Callout variant="recommendation">
+
+Each rule lives in a single file: a component's rule, in its document; a system-wide rule, in `docs/rules/`. The other files link to it instead of repeating it.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- Specific, concise instructions, with words that can be checked and exact names.
+- Absolute rules when there are no exceptions; scenarios with a do, a don't, and a reason when the decision is ambiguous.
+- Canonical examples rather than lists of exceptions, and each rule in one place.
+
+</Takeaways>
+
+## Sources
+
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)

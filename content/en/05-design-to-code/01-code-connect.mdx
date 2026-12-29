@@ -1,0 +1,75 @@
+---
+title: Code Connect
+meta_title: "Code Connect: getting an AI agent to use your real components when it implements a design"
+description: What Code Connect is, what an agent receives from it through the Figma MCP server, how the UI version differs from the command line version, and which plan it requires.
+nav_title: Code Connect
+lastReviewed: 2026-10-23
+---
+
+Without Code Connect, an agent that reads a button in Figma has to guess which component in your code matches it. With Code Connect, it receives the real import and code snippet. Figma describes it as the most effective way to get the agent to reuse your components.
+
+**On this page**
+
+- [What it is](#what-it-is)
+- [What the agent receives](#what-the-agent-receives)
+- [UI or command line](#ui-or-command-line)
+- [Requirements](#requirements)
+- [Which components to connect first](#which-components-to-connect-first)
+- [In short](#in-short)
+
+## What it is
+
+Code Connect links the components in a Figma library to their implementation in code and translates Figma properties into code props ([Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)). Figma's guide for the MCP server points to it as the most effective way to get the agent to reuse your real components: without it, the agent has to guess which code component matches ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+## What the agent receives
+
+When a frame contains connected components, the MCP server wraps each one in a `<CodeConnectSnippet>` tag. The tag can carry the current values of the design properties, the import lines, a usage snippet, and any custom instructions you have written ([Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)).
+
+The `get_code_connect_map` tool returns, for each selected instance, the component name, its location in the code, and the snippet, if there is one ([Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)).
+
+## UI or command line
+
+| | Code Connect UI | Code Connect CLI |
+|---|---|---|
+| Where you work | Inside Figma | In the repository |
+| How the connection is created | Component path, by hand or with the GitHub repository connected | Template files next to the code |
+| Which snippet the agent receives | Import and basic usage, generated from the path, the name, and the properties | Exact import and snippet, written by the team |
+| MCP instructions | Yes, one per connection | No: templates have no field for instructions |
+| Who usually maintains it | Design | Development |
+
+Sources: [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect), [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/), and [Figma: Template API](https://developers.figma.com/docs/code-connect/template-api/).
+
+You can use both in the same system. Connections created from the command line appear in the UI, but you can edit them only from the command line. For the command line, Figma now recommends template files, which don't depend on the framework: the framework-specific parsers are no longer actively maintained ([Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)).
+
+<Callout variant="recommendation">
+
+If design maintains the library and development maintains the code on your team, start with Code Connect UI: you can get it running yourself, in Figma, and add the MCP instructions. Move to the command line when the generic snippet falls short for a specific component.
+
+</Callout>
+
+## Requirements
+
+- Professional, Organization, Government, or Enterprise plans, with a Full or Dev seat. On Education, Figma's sources don't agree ([Requirements](/start-here/requirements#figma)).
+- On Professional, one active library and one active framework. The first Code Connect publish, with the UI or the command line, activates that library and that framework. A team admin can change them in **Admin → Settings → Resources → Code Connect**. The connections for the previous pair are not deleted: they are deactivated, and the MCP server doesn't return them ([Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)).
+
+## Which components to connect first
+
+The same ones you documented first: the ones in the pilot and the ones inserted most. A connected component without documentation gives the agent the right import, but doesn't tell it when to use the component; a documented component without a connection tells it when to use the component, but not how to import it. The two together are what you are after.
+
+<Takeaways>
+
+## In short
+
+- Code Connect gives the agent the real import and snippet for each component.
+- Code Connect UI is set up in Figma and supports MCP instructions; the command line gives exact snippets.
+- It requires Figma Professional or higher, with a Full or Dev seat. On Professional, the first publish sets the active library and framework.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)
+- [Figma: Code Connect integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)
+- [Figma: Template API](https://developers.figma.com/docs/code-connect/template-api/)
+- [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)

@@ -1,0 +1,146 @@
+---
+title: Validate the documentation
+meta_title: "Validating design system documentation automatically"
+description: How to check with a script that every stable component has a link to Figma, to code, and to its tokens, how to run it on every pull request, and how to review the instructions for agents for contradictions.
+nav_title: Validate the documentation
+lastReviewed: 2026-10-22
+---
+
+Documentation degrades silently: someone adds a component and doesn't write its document, or changes a prop and doesn't update the table. A script that reviews the frontmatter on every change prevents the first; a periodic review of the instructions prevents the second.
+
+**On this page**
+
+- [What can be checked](#what-can-be-checked)
+- [A validation script](#a-validation-script)
+- [How to run it](#how-to-run-it)
+- [Review the instructions for agents](#review-the-instructions-for-agents)
+- [In short](#in-short)
+
+## What can be checked
+
+With the frontmatter of each document ([Why Markdown](/documentation/why-markdown#frontmatter-data-as-well-as-text)), you can check the following without reading the text:
+
+- That every `stable` component has `figma`, `code`, and `tokens`.
+- That every `deprecated` component has a replacement (`replaced_by`).
+- That every component document is in `inventory.md`, and that every component the inventory marks as documented (Doc column) has a document.
+- That the `code` path exists in the repository.
+
+What a script can't check, such as whether a rule is clear, is reviewed with the [evaluations in chapter 7](/evaluation/design-evals).
+
+## A validation script
+
+```js filename="scripts/validate-docs.mjs"
+// Checks docs/components/*.md and how they relate to docs/inventory.md. Usage: node scripts/validate-docs.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIR = 'docs/components';
+const REQUIRED = { stable: ['figma', 'code', 'tokens'], deprecated: ['replaced_by'] };
+const errors = [];
+
+// The first table in inventory.md: component name and Doc column (Yes or No).
+const table = fs.readFileSync('docs/inventory.md', 'utf8').split('\n\n').find((b) => b.startsWith('| Component'));
+const [header, , ...rows] = table.trim().split('\n').map((line) => line.split('|').slice(1, -1).map((c) => c.trim()));
+const inventory = new Map(rows.map((row) => [row[0], row[header.indexOf('Doc')]]));
+const documented = new Set();
+
+for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith('.md'))) {
+  const text = fs.readFileSync(path.join(DIR, file), 'utf8');
+  const block = /^---\n([\s\S]*?)\n---/.exec(text);
+  if (!block) { errors.push(`${file}: no frontmatter`); continue; }
+  const data = Object.fromEntries(
+    block[1].split('\n').map((line) => line.split(/:\s(.*)/s)).filter(([k, v]) => k && v !== undefined),
+  );
+  for (const key of REQUIRED[data.status] ?? []) {
+    if (!data[key] || data[key] === '[]') errors.push(`${file}: status ${data.status} without "${key}"`);
+  }
+  if (data.code && !fs.existsSync(data.code)) errors.push(`${file}: ${data.code} doesn't exist`);
+  if (!inventory.has(data.name)) errors.push(`${file}: ${data.name} is not in inventory.md`);
+  documented.add(data.name);
+}
+
+for (const [name, doc] of inventory) {
+  if (doc === 'Yes' && !documented.has(name)) errors.push(`inventory.md: ${name} has Doc "Yes" and no document`);
+}
+
+console.log(errors.length ? errors.join('\n') : 'Documentation has no errors');
+process.exitCode = errors.length ? 1 : 0;
+```
+
+The script reads the frontmatter in a basic way, line by line: it understands single-line lists (`tokens: [a, b]`) and treats the list `[]` as empty. If your documents use lists or values that span several lines, use a YAML library. From `inventory.md` it reads the first table, the one in the [audit template](/audit/checklist#the-deliverable): the name of each component and the Doc column.
+
+## How to run it
+
+1. Save the script in the `scripts/` folder of the component library repository, the same one that contains `docs/` ([Why Markdown](/documentation/why-markdown#the-docs-folder)).
+2. Run it from the root of the repository, because the paths in the script (`docs/components`, `docs/inventory.md`, and the `code` ones) are relative to the folder you run the command from. It needs nothing more than Node.js ([Requirements](/start-here/requirements#code)):
+
+   ```bash
+   node scripts/validate-docs.mjs
+   ```
+
+3. Set it up as a project command in `package.json`, along with the one that generates the [Figma guidelines](/documentation/one-source-many-channels#generate-the-figma-guidelines). npm runs the commands in `scripts` with `npm run <name>` ([npm: scripts](https://docs.npmjs.com/cli/v12/using-npm/scripts)):
+
+   ```json filename="package.json"
+   {
+     "scripts": {
+       "docs:check": "node scripts/validate-docs.mjs",
+       "docs:figma": "node scripts/build-figma-guidelines.mjs"
+     }
+   }
+   ```
+
+   From then on, the check is `npm run docs:check`.
+
+4. Run it on every pull request. With GitHub Actions, the workflow is saved in the repository's `.github/workflows` folder ([GitHub Docs: Building and testing Node.js](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)), and the `pull_request` event triggers it when there is activity on a pull request in the repository ([GitHub Docs: Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)). This example checks out the repository, installs Node.js, and runs the check. The versions of `actions/checkout` and `actions/setup-node` are the current ones as of October 2026 ([actions/checkout](https://github.com/actions/checkout), [actions/setup-node](https://github.com/actions/setup-node)):
+
+   ```yaml filename=".github/workflows/docs.yml"
+   name: Docs
+
+   on:
+     pull_request:
+
+   jobs:
+     docs:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v7
+         - uses: actions/setup-node@v7
+           with:
+             node-version: 24
+         - run: npm run docs:check
+   ```
+
+   The script has no dependencies, so the workflow doesn't need `npm ci`. If you add a YAML library, put `- run: npm ci` before the check.
+
+5. Read the result. If everything is fine, the script prints "Documentation has no errors". If not, it prints one error per line, such as `text-field.md: status stable without "tokens"`, and ends with exit code 1. GitHub Actions marks the step as failed or successful based on that code ([GitHub Docs: Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)), and the pull request shows the check as failed. If the branch is protected and requires that check, the pull request can't be merged until it passes ([GitHub Docs: About status checks](https://docs.github.com/en/pull-requests/reference/status-checks)).
+
+## Review the instructions for agents
+
+Claude Code warns that, if two instructions contradict each other, Claude may pick one at random, and recommends reviewing the instruction files from time to time to remove anything outdated or contradictory. To help with that, it offers an audit: `/doctor prompt-audit` reviews the project's `CLAUDE.md`, `AGENTS.md`, rules, and skills ([Claude Code: Memory](https://code.claude.com/docs/en/memory)).
+
+<Callout variant="recommendation">
+
+Do that review when you publish each version of the system. And add a question to the contribution process: "Does this change contradict any written rule?" ([chapter 7](/evaluation/contributing)).
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- Frontmatter lets a script check that no link or replacement is missing.
+- The script runs from the root of the repository with `npm run docs:check`, and on every pull request with a workflow.
+- Contradictions between instructions are reviewed with each version; Claude Code has an audit for that.
+
+</Takeaways>
+
+## Sources
+
+- [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [npm: scripts](https://docs.npmjs.com/cli/v12/using-npm/scripts)
+- [GitHub Docs: Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- [GitHub Docs: Building and testing Node.js](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)
+- [GitHub Docs: Workflow syntax for GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub Docs: About status checks](https://docs.github.com/en/pull-requests/reference/status-checks)
+- [actions/checkout](https://github.com/actions/checkout)
+- [actions/setup-node](https://github.com/actions/setup-node)

@@ -1,0 +1,156 @@
+---
+title: Storybook for agents
+meta_title: "Storybook for AI agents: skills, MCP server, and component manifest"
+description: How Storybook 11 gives an agent your library's components, props, and stories, with skills saved in the repository or with its MCP server, and when to choose each option.
+nav_title: Storybook for agents
+lastReviewed: 2026-12-29
+---
+
+If your component library uses Storybook, the agent can use it to look up the list of components, their props, and the stories as usage examples. It is the most reliable source for "which props exist", because it comes from the code. This page describes Storybook 11, released in December 2026.
+
+**On this page**
+
+- [Two ways to reach the agent](#two-ways-to-reach-the-agent)
+- [The component manifest](#the-component-manifest)
+- [The skills](#the-skills)
+- [The MCP server](#the-mcp-server)
+- [A published Storybook](#a-published-storybook)
+- [Figma and Storybook together](#figma-and-storybook-together)
+- [In short](#in-short)
+
+## Two ways to reach the agent
+
+Storybook recommends skills for most cases and keeps the MCP server as an alternative, with the same capabilities ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect), [Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)):
+
+| | Skills (recommended) | MCP server |
+|---|---|---|
+| What they are | Instruction files in the repository that use Storybook's commands | Tools the agent calls through MCP |
+| Storybook running | No need to start it first | Yes, with the development server |
+| Who has them | Everyone who clones the repository, with the version that matches their Storybook | Anyone who connects the server |
+| When | With any agent that runs terminal commands | If you prefer the agent to call MCP tools instead of commands |
+
+<Callout variant="recommendation">
+
+Start with the skills: they are saved in the repository, reviewed in a pull request, and updated with Storybook. Choose one of the two options, not both: Storybook warns that together they give the agent two sets of instructions for the same job ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)).
+
+</Callout>
+
+Our pilot doesn't use Storybook, so this page summarizes its documentation, without a test of our own.
+
+## The component manifest
+
+Both options read the same thing: the **component manifest**, a JSON file that Storybook generates from the stories and the prop types, with the names, descriptions, and usage examples ([Storybook: Manifests](https://storybook.js.org/docs/ai/reference/manifests)). It is on by default in these frameworks:
+
+| Framework | Component manifest |
+|---|---|
+| All the React ones (`react-vite`, `nextjs`, `nextjs-vite`, `tanstack-react`…) | On |
+| `@storybook/angular-vite` | On |
+| `@storybook/vue3-vite` | On |
+| `@storybook/svelte-vite` and `@storybook/sveltekit` | On |
+| `@storybook/web-components-vite` and `storybook-solidjs-vite` | On |
+| `@storybook/angular` (Webpack) and the rest | Doesn't generate it |
+
+Source: [Storybook: Manifests](https://storybook.js.org/docs/ai/reference/manifests). Outside React, the manifest also needs TypeScript installed in the project.
+
+What you write in the stories and in the code comments is what the agent reads: we cover it in [JSDoc for agents](/design-to-code/jsdoc).
+
+## The skills
+
+```bash filename="Terminal"
+npx storybook automigrate skills
+```
+
+In a new project, `storybook init` offers them. The installation adds three things, and Storybook asks you to save them in the repository ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)):
+
+- **The skills**, in `.claude/skills/` for Claude Code and in `.agents/skills/` for other agents.
+- **`skills-lock.json`**, with the installed version.
+- **A section in `AGENTS.md`**, which tells the agent when to use each skill. If your `CLAUDE.md` doesn't import `AGENTS.md`, it adds the section there too.
+
+| Skill | What it is for |
+|---|---|
+| `/component-docs` | Finding components to reuse, with their props and examples |
+| `/write-stories` | Writing stories for each component created or changed |
+| `/test-stories` | Running the story tests, including the accessibility ones |
+| `/ui-review` | Preparing a review of the affected stories, when you ask for it |
+| `/storybook-setup` and `/storybook-upgrade` | Setting up and upgrading Storybook |
+
+Source: [Storybook: Skills](https://storybook.js.org/docs/ai/skills).
+
+The section in `AGENTS.md` goes between two markers, and Storybook rewrites it when it is upgraded. To change the steps and keep your version, remove both markers ([Storybook: The AGENTS.md section](https://storybook.js.org/docs/ai/agents-md)).
+
+<Callout variant="recommendation">
+
+Leave the Storybook section as it is and write your rules outside it. Storybook's skills say which components there are and how to test them; yours ([Skills](/agent-layer/skills)) say which pattern to follow and which rules to meet.
+
+</Callout>
+
+You can run the same queries from the terminal, for example to check what the agent will see ([Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)):
+
+```bash filename="Terminal"
+npx storybook tools docs list
+npx storybook tools docs show --id "<component-id>"
+```
+
+## The MCP server
+
+```bash filename="Terminal"
+npx storybook add @storybook/addon-mcp
+```
+
+With the Storybook development server running, the MCP is at `http://localhost:6006/mcp` (the port may vary). Its tools ([Storybook: MCP server](https://storybook.js.org/docs/ai/reference/mcp-server)):
+
+| Tools | What they are for | What they need |
+|---|---|---|
+| `docs-list`, `docs-show`, `docs-show-story` | Looking up components, props, and documentation | The component manifest |
+| `stories-preview`, `stories-changed`, `stories-find-by-component` | Linking to stories and finding the ones affected by a change | The last two, a *builder* such as Vite |
+| `review-create` | Publishing a review | Nothing else |
+| `test-run` | Running the story tests | The Vitest addon |
+
+The server already tells the agent when to use its tools, so you don't need to add instructions to `AGENTS.md`. To connect it to Claude Code, see [MCP servers](/agent-layer/mcp-servers#the-storybook-server).
+
+<Callout variant="note">
+
+If you were already using the MCP with Storybook 10 and you switch to the skills, remove the addon with `storybook remove`, the server from your agent's configuration, and any instructions about the MCP in `AGENTS.md` ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)).
+
+</Callout>
+
+## A published Storybook
+
+Teams that use your library in another repository can query it too. A published Storybook can serve an MCP with the documentation tools, without the story or test ones ([Storybook: Use a published Storybook](https://storybook.js.org/docs/ai/published-storybook)):
+
+- **With Chromatic,** the server is published automatically, at your Storybook's address followed by `/mcp`, and with the same access permissions.
+- **On your own hosting,** with the `@storybook/mcp` library.
+
+## Figma and Storybook together
+
+| The agent's question | Who answers |
+|---|---|
+| Which component is this design element? | Code Connect, through the Figma MCP |
+| Which props does it have and which values does it accept? | The manifest, through Storybook's skills or MCP |
+| When should I use it and when not? | The system's documentation and the component's JSDoc |
+
+<Callout variant="recommendation">
+
+If you have Storybook, link to each story from the component's dev resources in Figma ([Dev resources](/figma/dev-resources)) and from the frontmatter of its document. That way, all three sources point to the same component.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- Storybook gives the agent the components, props, and stories, through skills or through its MCP server.
+- Storybook recommends the skills, which live in the repository; use one of the two options, not both.
+- Figma says which component it is; Storybook, which props it has; the documentation, when to use it.
+
+</Takeaways>
+
+## Sources
+
+- [Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)
+- [Storybook: Skills](https://storybook.js.org/docs/ai/skills)
+- [Storybook: The AGENTS.md section](https://storybook.js.org/docs/ai/agents-md)
+- [Storybook: MCP server](https://storybook.js.org/docs/ai/reference/mcp-server)
+- [Storybook: Manifests](https://storybook.js.org/docs/ai/reference/manifests)
+- [Storybook: Use a published Storybook](https://storybook.js.org/docs/ai/published-storybook)
+- [Storybook: Storybook 11](https://storybook.js.org/blog/storybook-11/)

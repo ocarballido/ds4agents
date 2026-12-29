@@ -1,0 +1,119 @@
+---
+title: Library structure
+meta_title: "How to organize a Figma library for people and AI agents"
+description: How to order the pages of a Figma library so that people and agents find each component, how to mark the examples the Figma agent uses, and what to do with deprecated components.
+nav_title: Library structure
+lastReviewed: 2026-10-20
+---
+
+A library with a predictable structure is easier to navigate, both for your team and for an agent that inspects it through the MCP server. This page proposes a page order and explains what to do with anything that should no longer be used.
+
+**On this page**
+
+- [Foundations, components, and patterns](#foundations-components-and-patterns)
+- [A page structure](#a-page-structure)
+- [The page for each component](#the-page-for-each-component)
+- [The library examples](#the-library-examples)
+- [Keep deprecated items out of the library](#keep-deprecated-items-out-of-the-library)
+- [In short](#in-short)
+
+## Foundations, components, and patterns
+
+Figma's design systems course uses as its example a library organized into three blocks: **foundations** (spacing, typography, color), **components** (buttons, cards, switches), and **patterns** (day pickers, navigation, lists) ([Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)).
+
+The three blocks are useful to an agent for different reasons:
+
+- **Foundations** explain the decisions behind the variables.
+- **Components** are the pieces it can use.
+- **Patterns** tell it how to combine those pieces to solve a screen. They are what most systems are missing.
+
+## A page structure
+
+<Callout variant="recommendation">
+
+We propose this page order. What matters is not the name of each page, but that the order is always the same and that it shows the atomic level.
+
+</Callout>
+
+```text filename="Library pages"
+Cover            name, version, status, and link to the repository
+Changelog        summary of versions (the detail lives in CHANGELOG.md)
+Foundations      color, typography, spacing, radii, elevation, icons
+--- Atoms
+Button
+Icon
+--- Molecules
+TextField
+Card
+--- Organisms
+DataTable
+Header
+--- Patterns
+Examples         one component per pattern, with its annotations: login, list, detail
+Deprecated       retired components, hidden when publishing
+```
+
+The lines that start with `---` are divider pages: they group items in the pages panel without containing anything.
+
+## The page for each component
+
+For complex components, a page of their own with three areas:
+
+1. **The component set**, with all its variants.
+2. **A specification frame:** anatomy, spacing, and states, with the variables each part uses.
+3. **Examples of correct and incorrect use.** Figma's guide recommends including them in the documentation, along with a change log and links to the code ([Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)).
+
+Incorrect examples are useful for people. For agents, the way to convey an antipattern is to write it down: in the [library guidelines](/figma/library-guidelines) and in the [Markdown documentation](/documentation/why-markdown).
+
+## The library examples
+
+An example is a complete composition made with the system, such as a form, a dashboard, or a product page. The Figma agent uses it as a reference for how components, variables, and layout are combined, including the decisions that don't fit in each component's description. Figma recognizes examples in two ways ([Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)):
+
+- **A page called Examples** in the library file, where each design is a component.
+- **The `_example` suffix** in a component's name, on any page of the file: `Dashboard/HeroSection_example`. The name has to say when the example is useful.
+
+The agent looks at up to 200 examples per library. Figma asks you to choose the ones that show the decisions you want it to repeat, and to replace them when the system changes.
+
+<Callout variant="recommendation">
+
+Turn the reference screen of each documented pattern into an example ([Patterns](/documentation/patterns#the-pattern-in-figma)): a component on the Examples page, with annotations for its behavior. That way, the Figma agent starts from the same screen that the recipe in `docs/patterns/` describes. Don't mark an incorrect use as an example: the agent would take it as a model.
+
+</Callout>
+
+<Callout variant="note">
+
+The help center talks about the Figma agent. It doesn't say whether examples also arrive through the MCP server, or whether an example hidden when publishing still counts.
+
+</Callout>
+
+## Keep deprecated items out of the library
+
+A deprecated component that is still published appears in library searches, including the agent's. Figma lets you hide it when publishing: right-click the component in the **Assets** panel and choose **Hide when publishing**, or add a period at the start of its name. The component moves to the **Hidden** section of the library ([Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)).
+
+<Callout variant="warning">
+
+Figma's help center doesn't say what happens to the instances that already exist in other files when you hide a component. Before you hide a heavily used one, try it in a copy of the library.
+
+</Callout>
+
+<Callout variant="recommendation">
+
+Before you hide it, move it to the **Deprecated** page and write its replacement in the description: "Deprecated since 1.4.0. Use Button". That way, anyone who opens an old file knows what to do, and the inventory and the changelog say the same thing.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- Foundations, components, and patterns: patterns are what helps an agent most when composing screens.
+- A fixed page structure, with the atomic level visible in the order and each pattern as an example on the Examples page.
+- Deprecated items are marked with their replacement and hidden when publishing.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Lesson 4, Document and manage your system](https://help.figma.com/hc/en-us/articles/14552804059927-Lesson-4-Document-and-manage-your-system)
+- [Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)
+- [Figma: Hide styles, components, and variables when publishing](https://help.figma.com/hc/en-us/articles/360039238193)

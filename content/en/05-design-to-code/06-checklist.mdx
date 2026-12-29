@@ -1,0 +1,54 @@
+---
+title: Checklist
+meta_title: "Checklist: linking Figma components to their code for AI agents"
+description: The deliverable for the design and code phase (components connected with Code Connect, with their rules for the agent, and Storybook if you use it), the steps, and the criteria for calling it done.
+nav_title: Checklist
+lastReviewed: 2026-12-29
+---
+
+This checklist sums up the link between design and code: the deliverable, the steps to produce it, and the criteria for calling it done. Apply it to every component you connect.
+
+**On this page**
+
+- [The deliverable](#the-deliverable)
+- [Steps](#steps)
+- [Completion criteria](#completion-criteria)
+- [In short](#in-short)
+
+## The deliverable
+
+- The components in scope connected with Code Connect, each one with its rules for the agent: with Code Connect UI, its MCP instructions; with template files, the component's description with its link to `docs/` ([MCP instructions](/design-to-code/mcp-instructions#with-template-files)).
+- If you use Storybook: its skills in the repository, or its MCP server, and `@summary` on the components in scope.
+- The Code Connect column in `inventory.md`, up to date.
+
+Code Connect requires Figma Professional or higher, with a Full or Dev seat ([Requirements](/start-here/requirements)). On Professional, the first publish sets the active library and framework ([Code Connect](/design-to-code/code-connect#requirements)).
+
+## Steps
+
+1. Connect each component in Code Connect UI ([Mapping properties](/design-to-code/mapping-props#connect-in-code-connect-ui)), or with a template file if you need exact snippets.
+2. With Code Connect UI, add MCP instructions to each connection, summarized from the Rules section of its document ([MCP instructions](/design-to-code/mcp-instructions)). With template files, which have no instructions, check that each component's description has its rules and the `Docs:` line ([Descriptions](/figma/descriptions#a-five-line-template)).
+3. In a frame with several components in scope, ask for `get_code_connect_map` and review each instance ([Verify with MCP](/figma/verify-with-mcp)).
+4. Also ask for `get_code_connect_map` on a complete frame or screen, not only on each component, and check that no code components appear that you don't expect. In our test with the remote MCP server (October 22, 2026), loose icons appeared inside components that weren't connected.
+5. If you use Storybook: install its skills, or the MCP server if you prefer it, check that your framework generates the manifest, and write the JSDoc ([Storybook for agents](/design-to-code/storybook-mcp), [JSDoc for agents](/design-to-code/jsdoc)).
+6. Update `inventory.md`.
+
+## Completion criteria
+
+- `get_code_connect_map` returns the code component for every instance in scope.
+- The snippet imports from the right path.
+- The rules reach the agent: with Code Connect UI, the instructions appear in the MCP server's response next to the snippet; with template files, `get_design_context` returns the component's description with its link to `docs/`.
+- If you use Storybook, `npx storybook tools docs show --id "<component-id>"`, or `docs-show` in the MCP, returns the component's props with their descriptions.
+
+<Takeaways>
+
+## In short
+
+- The deliverable is components connected to their code, each one with its rules for the agent.
+- Storybook, if you use it, adds the props and the usage examples.
+- The phase is done when the MCP returns the real component and its rules: the instructions, or the description with its link to `docs/`.
+
+</Takeaways>
+
+## Sources
+
+This checklist sums up the pages in the chapter. The sources are on each of them.

@@ -9,10 +9,10 @@
     "label": "In code"
   },
   "Sidebar": {
-    "label": "Lessons"
+    "label": "Contents"
   },
   "Lesson": {
-    "untranslated": "This lesson is not translated yet. It is shown in {language}."
+    "untranslated": "This page is not translated yet. It is shown in {language}."
   },
   "Languages": {
     "en": "English",
@@ -24,7 +24,12 @@
   "CodeBlock": {
     "copy": "Copy code",
     "copied": "Copied",
-    "label": "Code"
+    "label": "Code",
+    "mark": "note",
+    "tabs": "View the Markdown or its preview",
+    "markdown": "Markdown",
+    "preview": "Preview",
+    "frontmatter": "Frontmatter"
   },
   "Table": {
     "label": "Table"
@@ -50,13 +55,33 @@
     "system": "System mode"
   },
   "PageNav": {
-    "label": "Previous and next lesson",
+    "label": "Previous and next page",
     "previous": "Previous",
     "next": "Next"
   },
   "SiteFooter": {
     "createdBy": "A website by:",
     "notice": "This website was made with help from Claude (Anthropic) and reviewed by a person.",
-    "authorSite": "Oscar Carballido, personal website"
+    "authorSite": "Oscar Carballido, personal website",
+    "reportError": "Found an error?",
+    "reportLink": "Report it on GitHub",
+    "privacyQuestion": "What data do we collect?",
+    "privacyLink": "Read the privacy policy"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The address doesn't exist or has changed. Find the page in the menu or go back to the <home>home page</home>."
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "description": "What we measure about your visits, how we do it without cookies, and what rights you have."
+  },
+  "Home": {
+    "metaTitle": "ds4agents · Design systems AI agents can read",
+    "metaDescription": "An open guide to documenting a Figma design system and connecting it to AI agents so they use its components, tokens, and rules.",
+    "title": "Design systems for AI agents",
+    "subtitle": "Our research, open to the community",
+    "intro": "This guide brings together what we have researched about preparing a Figma design system so that an AI agent uses it well: auditing it, organizing Figma, turning decisions into tokens and Markdown documents, and connecting them to agents like Claude. Every technical claim links to its official source, and this website uses the same design system as DesignToken101.",
+    "start": "Read the guide"
   }
 }

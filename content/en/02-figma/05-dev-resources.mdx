@@ -1,0 +1,75 @@
+---
+title: Dev resources
+meta_title: "Figma dev resources: linking components to their documentation and code"
+description: How to link each Figma component to its documentation, its Storybook story, and its code file, and how that differs from the component's documentation link.
+nav_title: Dev resources
+lastReviewed: 2026-10-21
+---
+
+A dev resource is a link attached to a layer in Dev Mode: to a code file, to a Storybook story, or to the documentation page. Figma's guide for the MCP server recommends them so that the agent receives links to the related documentation, code, or tasks.
+
+**On this page**
+
+- [What they are](#what-they-are)
+- [Dev resources and the documentation link](#dev-resources-and-the-documentation-link)
+- [What to link](#what-to-link)
+- [In Figma](#in-figma)
+- [In short](#in-short)
+
+## What they are
+
+Dev resources are links to external documentation, usually to documentation or source code. They are available on all paid plans and require a Full or Dev seat. All instances inherit a dev resource added to a component; one added to an instance applies only to that instance ([Figma: Link dev resources to layers in Dev Mode](https://help.figma.com/hc/en-us/articles/15023231995927)).
+
+Figma's guide for the MCP server asks you to add them to layers so that the agent receives links to the related documentation, code, or tasks ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)). We verified it with the remote server on October 21, 2026: with `get_design_context`, a component's dev resource arrives inside its description, in a "Documentation" section.
+
+## Dev resources and the documentation link
+
+A component can carry two types of link:
+
+| | Documentation link | Dev resources |
+|---|---|---|
+| Where you add it | Component configuration, next to the description | Dev Mode, in the Inspect panel |
+| How many | One | Several |
+| Who sees it | Anyone who uses the component | Anyone who opens Dev Mode |
+| What it is for | The documentation page for people | Code, stories, documentation, and tasks |
+
+Sources: [Figma: Add descriptions](https://help.figma.com/hc/en-us/articles/7938814091287) and [Figma: Link dev resources to layers in Dev Mode](https://help.figma.com/hc/en-us/articles/15023231995927).
+
+## What to link
+
+<Callout variant="recommendation">
+
+On each stable component, three dev resources, always in the same order:
+
+1. **The component's Markdown document** (`docs/components/button.md`), in its published version or in the repository.
+2. **The Storybook story**, if there is one.
+3. **The component file in the repository.**
+
+The component's documentation link points to the page for people. If your documentation website is generated from the same Markdown files, it can be the same link as the first one.
+
+</Callout>
+
+## In Figma
+
+1. Copy the URL.
+2. In Dev Mode, select the layer.
+3. In the Inspect panel, open the layer options and choose **Add a dev resource link**.
+4. Paste the link and press Enter.
+
+To delete it, use the options next to the link and **Delete link** ([Figma: Link dev resources to layers in Dev Mode](https://help.figma.com/hc/en-us/articles/15023231995927)).
+
+<Takeaways>
+
+## In short
+
+- Dev resources link a layer to its code, its story, and its documentation.
+- When you add them to the main component, all instances inherit them.
+- Three links per stable component: Markdown document, Storybook, and code file.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Link dev resources to layers in Dev Mode](https://help.figma.com/hc/en-us/articles/15023231995927)
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)
+- [Figma: Add descriptions to styles, components, and variables](https://help.figma.com/hc/en-us/articles/7938814091287)

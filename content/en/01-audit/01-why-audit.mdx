@@ -1,0 +1,71 @@
+---
+title: Why audit
+meta_title: "Why audit a design system before connecting it to AI"
+description: An agent treats everything it finds as valid. Why it pays to know which pieces of the system are stable, which are deprecated, and which exist only in Figma before you document anything.
+nav_title: Why audit
+lastReviewed: 2026-10-21
+---
+
+Before you document a system for an agent, you need to know what it really contains. The audit answers three questions: which pieces exist, what status each one has, and where Figma and the code don't match.
+
+**On this page**
+
+- [Agents can't tell what is deprecated](#agents-cant-tell-what-is-deprecated)
+- [More context is not better context](#more-context-is-not-better-context)
+- [What the audit measures](#what-the-audit-measures)
+- [What comes out of the audit](#what-comes-out-of-the-audit)
+- [In short](#in-short)
+
+## Agents can't tell what is deprecated
+
+When an agent looks for a component, it doesn't know which one your team prefers. If it finds `Button` and `LegacyButton`, and nothing says that the second one is deprecated, both look equally valid to it.
+
+The tools already give shape to this idea. Storybook recommends excluding from its manifest for agents the stories that show antipatterns and the pages of deprecated components ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)). DTCG has a `$deprecated` property to mark a token as deprecated ([Format Module: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)). Both start from the same problem: anything deprecated that isn't marked gets used.
+
+## More context is not better context
+
+An agent doesn't read the whole system every time. It works with a limited context window, and Anthropic describes that context as a finite resource with diminishing returns: every piece of data that goes in uses up part of the model's attention ([Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). Storybook says it from the component side: too little context keeps the agent from using the components well, but too much irrelevant context also hurts its performance ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)).
+
+The practical consequence: documenting all forty components in the same detail doesn't help. What helps is knowing which ones matter, documenting those well, and marking the rest.
+
+## What the audit measures
+
+| Question | What you record for each component |
+|---|---|
+| What exists | Name, atomic level, and functional category |
+| What status it has | Stable, beta, or deprecated, and its replacement if it is deprecated |
+| Where it exists | Only in Figma, only in code, or in both |
+| Whether they match | Differences in name, properties, or values |
+| Whether it is used | Insertions and detaches, if you have library analytics |
+| What the agent is missing | Variables, description, Code Connect, documentation |
+
+The next two pages explain how to collect that data in [Figma](/audit/figma-inventory) and in the [code](/audit/code-inventory).
+
+## What comes out of the audit
+
+Two deliverables:
+
+1. **`inventory.md`**, a table with one row per component. You don't throw this file away: in chapter 6 it becomes the index the agent reads to know which components it can use.
+2. **A maturity scorecard**, this guide's own rubric, which serves as a baseline. You will calculate it again at the end to measure progress ([Maturity scorecard](/audit/maturity-scorecard#our-own-rubric)).
+
+<Callout variant="recommendation">
+
+Audit the code as well as Figma, even if your work is design. The agent that implements generates code, and if a component exists only in Figma, the agent will have to make it up.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- An agent uses what it finds: anything deprecated that isn't marked ends up in the designs.
+- Context is limited; documenting the important things better pays off more than documenting everything equally.
+- The audit produces `inventory.md`, which will later be the agent's index.
+
+</Takeaways>
+
+## Sources
+
+- [Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)
+- [Design Tokens Format Module 2025.10: Deprecated](https://www.designtokens.org/tr/2025.10/format/#deprecated)
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)

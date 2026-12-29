@@ -1,0 +1,77 @@
+---
+title: Maturity scorecard
+meta_title: "Maturity scorecard for a design system for AI agents"
+description: A rubric with eight criteria to measure a design system's starting point before you connect it to AI agents, and how to read the result.
+nav_title: Maturity scorecard
+lastReviewed: 2026-10-20
+---
+
+The scorecard sums up the audit in a number you can compare. You calculate it now as a baseline and repeat it when you finish the pilot to see what has changed.
+
+**On this page**
+
+- [Our own rubric](#our-own-rubric)
+- [The eight criteria](#the-eight-criteria)
+- [How to score](#how-to-score)
+- [How to read the result](#how-to-read-the-result)
+- [In short](#in-short)
+
+## Our own rubric
+
+<Callout variant="recommendation">
+
+This rubric is ours, not a published standard. We built it from the practices that Figma, Storybook, and Anthropic document for getting an agent to use a design system well. Each criterion links to the chapter that works on it. Adapt it to your team, but keep the same criteria from one measurement to the next.
+
+</Callout>
+
+## The eight criteria
+
+| Criterion | What it measures | Chapter |
+|---|---|---|
+| Coverage | Percentage of Figma components that also exist in code | [1](/audit/code-inventory) |
+| Variables | Percentage of the components' visual properties bound to variables | [2](/figma/naming) |
+| Names | Components, properties, and layers named by function and aligned with the code | [2](/figma/naming) |
+| Context in Figma | Components with a description, annotations, and dev resources; guidelines in the library | [2](/figma/descriptions) |
+| Tokens | Tokens exported in DTCG format, with descriptions on the semantic ones | [3](/tokens/tokens-for-agents) |
+| Documentation | Components and patterns with usage rules written in Markdown | [4](/documentation/why-markdown) |
+| Link to code | Components connected with Code Connect | [5](/design-to-code/code-connect) |
+| Governance | An owner, a contribution process, and a changelog | [7](/evaluation/contributing) |
+
+## How to score
+
+Score each criterion from 0 to 3:
+
+| Score | Meaning |
+|---|---|
+| 0 | It doesn't exist |
+| 1 | It exists in some components, with no shared criteria |
+| 2 | It exists in most stable components |
+| 3 | It exists in all stable components and someone maintains it |
+
+For the criteria with a percentage, a rough equivalence: less than 25% is 0; up to 60%, 1; up to 90%, 2; above that, 3.
+
+## How to read the result
+
+The average of the eight criteria gives a number from 0 to 3. More useful than the average is the profile: which criteria are low.
+
+<Callout variant="recommendation">
+
+If the average is below 1.5, don't start with the AI tools. Chapters 2 to 4 (Figma, tokens, and documentation) will give you a better return than connecting an MCP server to a library without variables or clear names: the server passes on what is in the file, and Figma warns that the quality of the result depends on that context ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)).
+
+</Callout>
+
+Save the scorecard at the end of `inventory.md`, with the date. The template is in the [chapter's checklist](/audit/checklist#the-deliverable).
+
+<Takeaways>
+
+## In short
+
+- The scorecard has eight criteria from 0 to 3, each one tied to a chapter.
+- It is our own rubric: keep the same criteria between measurements.
+- With a low average, prepare Figma, tokens, and documentation before you connect tools.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)

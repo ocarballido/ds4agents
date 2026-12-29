@@ -1,0 +1,77 @@
+---
+title: Descriptions in DTCG
+meta_title: "The description of a design token: $description in DTCG for AI agents"
+description: How to use $description in DTCG so that each token's intent travels with it, from Figma to code, and how to write a description an agent can apply.
+nav_title: Descriptions in DTCG
+lastReviewed: 2026-10-21
+---
+
+A token's name says what it is for in general. The description says when to use it and when not to. It is the cheapest documentation you can write for an agent, because it travels with the token to any tool that reads DTCG.
+
+**On this page**
+
+- [What $description is](#what-description-is)
+- [From Figma to DTCG](#from-figma-to-dtcg)
+- [How to write a description](#how-to-write-a-description)
+- [Which tokens to describe](#which-tokens-to-describe)
+- [In short](#in-short)
+
+## What $description is
+
+DTCG defines `$description` as an optional plain text description that explains the token's purpose. Tools can use it in different ways: an editor can show it as a tooltip, and a transformation tool as a comment in the generated code ([Format Module: Description](https://www.designtokens.org/tr/2025.10/format/#description)).
+
+## From Figma to DTCG
+
+You write a variable's description in Figma with **Edit variable** ([Figma: Add descriptions](https://help.figma.com/hc/en-us/articles/7938814091287)). DesignToken101 verified that Figma's DTCG export writes it as the token's `$description` ([DesignToken101: Document the system](https://designtokens101.com/final-exercise/document-the-system)):
+
+```json filename="Figma export (excerpt)"
+"primary": {
+  "$type": "color",
+  "$value": { "colorSpace": "srgb", "components": [0.11, 0.39, 0.85], "hex": "#1C64D9" },
+  "$description": "Background of the primary action. One per view at most."
+}
+```
+
+That way, the same sentence is in Figma, in the repository's JSON, and, if the transformation tool keeps it, as a comment in the CSS the agent reads.
+
+The Figma MCP server doesn't deliver it. We verified this with the remote server on October 21, 2026, in one file: `get_design_context` returns the variables by name, as `var(--…)` with their fallback value, along with the text styles, the component descriptions, and the annotations, but not the variables' descriptions. Neither does `get_variable_defs`: it returns the name and value of each one. This is a test in one file; repeat it if the server changes, as we explain in [Verify with MCP](/figma/verify-with-mcp).
+
+So the agent receives token descriptions through the repository: in the DTCG JSON and, if the transformation tool keeps them, in the CSS comments. Not through the Figma MCP server.
+
+## How to write a description
+
+<Callout variant="recommendation">
+
+A token description has two parts: **what it is for** and **the main restriction**. One sentence each. Without the value, which is already in `$value`.
+
+</Callout>
+
+| Token | Weak description | Useful description for an agent |
+|---|---|---|
+| `color.action.primary` | Main blue | Background of the primary action. One per view at most. |
+| `color.text.subtle` | Gray text | Secondary text: metadata and help. Not for text people have to read to complete a task. |
+| `color.feedback.error` | Error red | Error messages and borders. Not for destructive buttons: use `color.action.danger`. |
+| `space.inset.md` | 16 px | Inner padding of cards and panels. |
+
+Useful descriptions look like the rules in the documentation: they say when, when not, and what to use instead.
+
+## Which tokens to describe
+
+DesignToken101 makes the description required on semantic tokens and optional on primitives ([DesignToken101: Document the system](https://designtokens101.com/final-exercise/document-the-system)). For an agent, this makes sense: semantic tokens are the ones it should use, so they are the ones that need instructions.
+
+<Takeaways>
+
+## In short
+
+- `$description` explains the token's purpose and travels with it between tools.
+- Figma exports the variable's description as `$description`.
+- The Figma MCP server doesn't deliver the variables' descriptions: the agent reads them in the repository.
+- A useful description says what the token is for and its main restriction.
+
+</Takeaways>
+
+## Sources
+
+- [Design Tokens Format Module 2025.10: Description](https://www.designtokens.org/tr/2025.10/format/#description)
+- [Figma: Add descriptions to styles, components, and variables](https://help.figma.com/hc/en-us/articles/7938814091287)
+- [DesignToken101: Document the system](https://designtokens101.com/final-exercise/document-the-system) (in Spanish)

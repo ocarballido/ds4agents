@@ -1,0 +1,78 @@
+---
+title: Descriptions
+meta_title: "Component descriptions in Figma: a template for people and agents"
+description: Where you write the description of a component, a variable, or a style in Figma, where it appears, and a fixed five-line template.
+nav_title: Descriptions
+lastReviewed: 2026-10-21
+---
+
+The description is the text that goes with a component, a variable, or a style wherever it is used. It is the natural place for its purpose and its main rule. This page explains where to write it and proposes a fixed template.
+
+**On this page**
+
+- [Where to write them](#where-to-write-them)
+- [Where they appear](#where-they-appear)
+- [A five-line template](#a-five-line-template)
+- [What to leave out of the description](#what-to-leave-out-of-the-description)
+- [In short](#in-short)
+
+## Where to write them
+
+| Element | Where | Source |
+|---|---|---|
+| Component, component set, or variant | Select it in the library file and open **Component configuration** | [Figma: Add descriptions](https://help.figma.com/hc/en-us/articles/7938814091287) |
+| Style | Hover over the style in the Design panel, click the edit icon, and write in **Description** | Same as above |
+| Variable | In the variables window, right-click the variable and choose **Edit variable** | Same as above |
+
+Components also have a field for a **link to external documentation** or to another file with more explanations ([Figma: Add descriptions](https://help.figma.com/hc/en-us/articles/7938814091287)). When you combine components into a set, their descriptions and links carry over to the variants.
+
+To edit descriptions, you need edit access to the library file.
+
+## Where they appear
+
+According to Figma's help center, the description appears in the instance menu in the Design panel, in the Assets panel, in the Inspect panel in Dev Mode, and, for people with view-only access, in the properties panel ([Figma: Add descriptions](https://help.figma.com/hc/en-us/articles/7938814091287)). For variables and styles, it appears as a tooltip in the pickers.
+
+<Callout variant="note">
+
+The Figma MCP server documentation doesn't specify whether a component's description is part of the context the agent receives. We verified it with the remote server on October 21, 2026: `get_design_context` returns the description in a "Component descriptions" section, with an instruction to take it into account when using the component. It also returns the descriptions of nested components, such as an icon or an inner button, so it is best for all of them to follow the same template. Check it with your client, as we explain in [Verify with MCP](/figma/verify-with-mcp). For the rules the agent must follow, there are documented channels: the [library guidelines](/figma/library-guidelines) and the [MCP instructions](/design-to-code/mcp-instructions) in Code Connect.
+
+</Callout>
+
+## A five-line template
+
+<Callout variant="recommendation">
+
+Write every description with the same structure. A fixed structure can be read at a glance, is easy to review, and can be copied into the Markdown documentation without rewriting it.
+
+</Callout>
+
+```text filename="Description of Button"
+Triggers an action in the current view.
+Use: primary or secondary action in forms and dialogs.
+Don't use: to navigate between pages (use Link). One primary per view at most.
+Tokens: button.primary.*, radius.control, space.200
+Docs: https://ds.example.com/components/button
+```
+
+For a variable, one line that states its function and its main restriction is enough: "Background of the primary action. One per view at most". DesignToken101 explains what goes into a good token description and why Figma exports it to DTCG as `$description` ([DesignToken101: Document the system](https://designtokens101.com/final-exercise/document-the-system)). We come back to this in [chapter 3](/tokens/descriptions-in-dtcg).
+
+## What to leave out of the description
+
+- **Long rules or rules with exceptions.** They don't fit on one line; they go in the Markdown documentation.
+- **The list of properties.** The component already has it.
+- **Version changes.** They go in the changelog.
+
+<Takeaways>
+
+## In short
+
+- Components, variables, and styles have a description; components also have a documentation link.
+- A fixed five-line template: purpose, use, don't use, tokens, and link.
+- Long rules don't fit here: they go in the documentation and in the guidelines.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Add descriptions to styles, components, and variables](https://help.figma.com/hc/en-us/articles/7938814091287)
+- [DesignToken101: Document the system](https://designtokens101.com/final-exercise/document-the-system) (in Spanish)

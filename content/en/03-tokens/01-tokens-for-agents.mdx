@@ -1,0 +1,71 @@
+---
+title: Tokens for agents
+meta_title: "What a design token system gives an AI agent"
+description: Why an agent needs named tokens and not hard-coded values, what path a token takes from Figma to code, and which part of that path DesignToken101 explains.
+nav_title: Tokens for agents
+lastReviewed: 2026-10-20
+---
+
+A token is a design decision with a name. For an agent, the difference between `#1C64D9` and `color.action.primary` is the difference between copying a color and understanding what it is for. This chapter covers what the agent needs from your tokens; DesignToken101 explains how to build the full system.
+
+**On this page**
+
+- [From value to decision](#from-value-to-decision)
+- [The path of a token](#the-path-of-a-token)
+- [What this chapter adds](#what-this-chapter-adds)
+- [In short](#in-short)
+
+## From value to decision
+
+The DTCG specification defines a token as information associated with a human-readable name, and presents tokens as a way to share design decisions across tools and technologies ([Format Module: Introduction](https://www.designtokens.org/tr/2025.10/format/#introduction)).
+
+Figma's guide for the MCP server asks you to use variables for spacing, color, radius, and typography, so that the agent references your tokens instead of copying values ([Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)). The `get_variable_defs` tool returns the variables and styles in a selection ([Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)).
+
+An agent that receives a hard-coded value can reproduce the design. One that receives a token can also maintain it: if the brand or the mode changes, the generated code still works.
+
+## The path of a token
+
+<Flow caption="The path of a token, from Figma to the code an agent generates.">
+  <FlowStep title="Figma variable" meta="color/action/primary" />
+  <FlowStep title="DTCG export" meta="Standard JSON, with $description" />
+  <FlowStep title="Transformation" meta="Terrazzo or Style Dictionary" />
+  <FlowStep title="CSS variable" meta="--ds-color-action-primary" />
+  <FlowStep title="The agent's code" meta="Uses the variable, not the value" />
+</Flow>
+
+DesignToken101 explains each step: what Figma exports ([What comes out of Figma](https://designtokens101.com/figma-to-code/what-figma-exports)), how to complete the export ([Completing the export](https://designtokens101.com/figma-to-code/normalize-the-export)), and how to generate the CSS variables ([CSS variables](https://designtokens101.com/figma-to-code/css-variables)).
+
+<Callout variant="note">
+
+Tools are still adapting to the stable version of DTCG, 2025.10. Style Dictionary's documentation says that its support for 2025.10 is not complete and is a work in progress in version 5 ([Style Dictionary: DTCG](https://styledictionary.com/info/dtcg/)). DesignToken101 uses Terrazzo with its own normalization step in front ([DesignToken101: Completing the export](https://designtokens101.com/figma-to-code/normalize-the-export)).
+
+</Callout>
+
+## What this chapter adds
+
+For an agent, a well-built token system needs two more things:
+
+1. **A clear usage rule:** which layer of tokens it can use and which it can't. We cover it in [Semantic tokens first](/tokens/semantic-first).
+2. **The intent written on each token:** what it is for and what it is not for. We cover it in [Descriptions in DTCG](/tokens/descriptions-in-dtcg).
+
+If your system doesn't have tokens yet, start with [DesignToken101](https://designtokens101.com) and come back here.
+
+<Takeaways>
+
+## In short
+
+- A token gives the agent the name and the intent, not only the value.
+- DesignToken101 explains the path from Figma to code step by step.
+- For an agent, two things are missing: a rule about layers and a description on every semantic token.
+
+</Takeaways>
+
+## Sources
+
+- [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/)
+- [Figma: Structure your Figma file for better code](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/)
+- [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)
+- [Style Dictionary: DTCG](https://styledictionary.com/info/dtcg/)
+- [DesignToken101: What comes out of Figma](https://designtokens101.com/figma-to-code/what-figma-exports) (in Spanish)
+- [DesignToken101: Completing the export](https://designtokens101.com/figma-to-code/normalize-the-export) (in Spanish)
+- [DesignToken101: CSS variables](https://designtokens101.com/figma-to-code/css-variables) (in Spanish)

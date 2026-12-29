@@ -1,0 +1,61 @@
+---
+title: Depth by level
+meta_title: "How much to document each design system component for agents"
+description: How much to document each component according to its atomic level, its usage, and the mistakes it causes, and why screen patterns give the best return.
+nav_title: Depth by level
+lastReviewed: 2026-10-20
+---
+
+Not all components need the same document. An icon needs few rules; a data table, many. This page proposes how much to document at each level and where to start.
+
+**On this page**
+
+- [More context is not always better](#more-context-is-not-always-better)
+- [Sections by level](#sections-by-level)
+- [Where to start](#where-to-start)
+- [In short](#in-short)
+
+## More context is not always better
+
+Storybook warns that too little context keeps the agent from using the components well, but that too much irrelevant context hurts its performance ([Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)). Figma recommends that a library's guidelines not repeat the same instruction in several files ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+
+The depth of each document has to match what the agent can get wrong with that component.
+
+## Sections by level
+
+<Callout variant="recommendation">
+
+This table is our proposal. The lengths are approximate: what counts is that each section addresses a possible mistake.
+
+</Callout>
+
+| Level | Sections | Approximate length |
+|---|---|---|
+| Atom | Purpose, when to use and when not to, props, tokens, accessibility, one correct and one incorrect example | 40 to 80 lines |
+| Molecule | All of the above, plus anatomy, allowed composition, and states | 80 to 150 lines |
+| Organism | All of the above, plus responsive behavior, content limits, and common mistakes | 150 to 250 lines |
+| Pattern | Problem, components it uses, step-by-step recipe, variants, and antipatterns | 100 to 200 lines |
+
+The component template on the [Components](/documentation/components) page has all the sections; for an atom, delete the ones that don't apply.
+
+## Where to start
+
+1. **Your pilot's patterns.** They are what helps an agent most when creating new screens, and almost no system documents them.
+2. **The components with the most insertions**, according to library analytics or your estimate ([Figma inventory](/audit/figma-inventory#usage-data)).
+3. **The components with the most detaches**, or with the most errors in what agents generate. Frequent detaching points to a case the component doesn't cover and that you need to write down.
+4. **The rest**, with Figma's five-line description as a minimum.
+
+<Takeaways>
+
+## In short
+
+- Too much irrelevant context makes the result worse: document according to the risk of error.
+- Short atoms, longer organisms and patterns.
+- Start with the patterns and the most used components.
+
+</Takeaways>
+
+## Sources
+
+- [Storybook: Best practices for using Storybook with AI](https://storybook.js.org/docs/ai/best-practices)
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)

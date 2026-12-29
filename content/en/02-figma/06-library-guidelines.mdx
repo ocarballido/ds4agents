@@ -1,0 +1,133 @@
+---
+title: Library guidelines
+meta_title: "Library guidelines in Figma: rules and antipatterns for the Figma agent"
+description: What a Figma library's guidelines are, which files are supported, what to write in them so that the Figma agent follows your patterns and avoids your antipatterns, and how to upload them.
+nav_title: Library guidelines
+lastReviewed: 2026-12-29
+---
+
+Guidelines are files you add to a published Figma library to give the Figma agent the context it can't infer from the components or the documentation: your patterns and your antipatterns. It is the first Figma feature designed for writing usage rules that an agent reads.
+
+**On this page**
+
+- [What they are](#what-they-are)
+- [Which files are supported](#which-files-are-supported)
+- [What to write](#what-to-write)
+- [An example](#an-example)
+- [Upload and maintain them](#upload-and-maintain-them)
+- [Description, example, or guideline](#description-example-or-guideline)
+- [What they don't do](#what-they-dont-do)
+- [In short](#in-short)
+
+## What they are
+
+Guidelines give the Figma agent context about a library that it can't get from the library's assets or its documentation, so that it creates designs that better reflect the system. They can describe established patterns and antipatterns to avoid. They are attached to a published library, and when someone asks the agent to design with that library, the agent receives them automatically ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+
+| Item | Value |
+|---|---|
+| Status | Open beta since October 2026 |
+| Plans | Professional, Education (except K-12), Organization, and Enterprise |
+| Permission | Edit access to the library file |
+| Cost | They can use more AI credits, because they add context |
+
+Figma announced them at Config India 2026, along with other features for design systems ([Figma: What's new from Config India 2026](https://help.figma.com/hc/en-us/articles/43663368947863-What-s-new-from-Config-India-2026)).
+
+## Which files are supported
+
+- Formats: Markdown (`.md`), text (`.txt`), or JSON (`.json`).
+- Names that Figma suggests: `overview.md`, `guidelines.md`, `components.md`, `examples.md`, `anti-patterns.md`, `best-practices.md`.
+- Size: three to eight files, each focused on one topic, with less than 100 KB in total. The maximum per library is 200 KB.
+- No repetition: the same instruction in several files increases processing time and credit use.
+
+Source: [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511).
+
+## What to write
+
+Figma's help center asks you to focus on what the agent can't infer:
+
+- **Common mistakes and antipatterns.**
+- **Difficult decisions** about which component or pattern to use.
+- **Scenarios** for ambiguous decisions: a description, an example of what to do, one of what not to do, and the reason.
+- **A clear recommendation.** Rules without exceptions are written as absolute; exceptions are described so that they don't conflict with the rule.
+- **What the agent has already gotten wrong:** conventions that are obvious to a designer but that the agent doesn't infer, such as the order in which a screen is composed, how to tell apart components with similar names, which variables or styles are required, and which rules apply on every page or platform.
+- **Gaps in the documentation:** colors (semantic roles and combinations to avoid), spacing (the scale and when to use each step), and radii (which value goes with which component).
+
+## An example
+
+```markdown filename="anti-patterns.md" preview
+# Antipatterns
+
+## Two primary actions in the same view
+- Description: a form with "Save" and "Publish" as primary buttons.
+- Do: "Publish" as `Button variant=primary` and "Save" as `variant=secondary`.
+- Don't: two `Button variant=primary`.
+- Reason: there has to be a single primary action for people to recognize it.
+
+## Placeholder instead of a label
+- Description: a form field without a visible label.
+- Do: `TextField` with `label` always visible.
+- Don't: the label text inside the placeholder.
+- Reason: the placeholder disappears when you type, and not all screen readers announce it.
+```
+
+<Callout variant="recommendation">
+
+Don't write the guidelines as separate documents. Write the system's documentation in Markdown, in the repository ([chapter 4](/documentation/why-markdown)), and generate from it the files you upload to Figma. That way, the rules the Figma agent reads and the ones coding agents read are the same. We explain how in [One source, many destinations](/documentation/one-source-many-channels).
+
+</Callout>
+
+## Upload and maintain them
+
+1. Open the Figma Design file that contains the library.
+2. In the left navigation bar, open the **Assets** tab and go to **Library → Guidelines**.
+3. Click **Upload** and choose the files.
+4. Publish the library. Until then, the Figma agent doesn't use the new guidelines.
+
+There are three ways to change them ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)):
+
+| Method | What it lets you do |
+|---|---|
+| The Figma editor, in **Library → Guidelines** | Write in the file, rename it, replace it, or delete it |
+| The Figma agent | Ask it to change a rule in a specific file |
+| The Figma MCP server | Add, edit, and delete files from an agent like Claude Code, including several at once |
+
+Changes are saved automatically, but with all three methods you have to publish the library for them to reach the agent, even when you delete or rename a file.
+
+<Callout variant="recommendation">
+
+If you generate them from the repository, use the MCP server: the agent uploads the files, and a person reviews the changes and publishes the library. Anything changed by hand in Figma is lost in the next upload, so correct the rule in `docs/` ([One source, many destinations](/documentation/one-source-many-channels#generate-the-figma-guidelines)).
+
+</Callout>
+
+## Description, example, or guideline
+
+Figma's help center divides what its agent needs into three places ([Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)):
+
+| Place | What goes there | Where we explain it |
+|---|---|---|
+| Description | How to use a specific component, style, or variable | [Descriptions](/figma/descriptions) |
+| Example | How components are combined in a complete composition | [Library structure](/figma/library-structure#the-library-examples) |
+| Guideline | The library-wide conventions that the agent can't infer from its assets | This page |
+
+If the team keeps correcting what the agent generates, Figma suggests choosing the clearest of the three places, adding what is missing there, and repeating a similar task to review the result. It is the same cycle we propose for evaluations: [one action per failure](/evaluation/design-evals#one-action-per-failure).
+
+## What they don't do
+
+- **They don't reach coding agents.** The MCP server can manage the guidelines, but it can't yet use them as context when generating a design or code ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)). For those agents, the rules have to arrive another way: [MCP instructions](/design-to-code/mcp-instructions) and [repository files](/agent-layer/claude-md).
+- **They don't work for Figma Make.** In Make, guidelines are managed in each Make file, and the ones from a Figma Design library are not used when you create a *Make kit* ([Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)).
+
+<Takeaways>
+
+## In short
+
+- Guidelines are Markdown, text, or JSON files attached to a library that the Figma agent receives when it designs with that library.
+- Write antipatterns, difficult decisions, and scenarios with a do, a don't, and the reason.
+- Generate them from the repository documentation and publish the library after every change: until you publish, the agent doesn't use them.
+
+</Takeaways>
+
+## Sources
+
+- [Figma: Add guidelines files to a design library](https://help.figma.com/hc/en-us/articles/43509372175511)
+- [Figma: What's new from Config India 2026](https://help.figma.com/hc/en-us/articles/43663368947863-What-s-new-from-Config-India-2026)
+- [Figma: Teach the Figma agent how to apply your design system](https://help.figma.com/hc/en-us/articles/43861597594007-Teach-the-Figma-agent-how-to-apply-your-design-system)

@@ -1,0 +1,73 @@
+---
+title: Checklist
+meta_title: "Checklist: the agent layer of a design system"
+description: The deliverable for the agent layer (AGENTS.md, CLAUDE.md, skills, MCP servers, and the design system in Claude), the steps, a first test, and the criteria for calling it done.
+nav_title: Checklist
+lastReviewed: 2026-12-29
+---
+
+This checklist sums up the agent layer: the deliverable, the steps to set it up, a first test, and the criteria for calling it done. Review it every time you change the system's rules.
+
+**On this page**
+
+- [The deliverable](#the-deliverable)
+- [Steps](#steps)
+- [A first test](#a-first-test)
+- [Completion criteria](#completion-criteria)
+- [In short](#in-short)
+
+## The deliverable
+
+- `AGENTS.md`, with the rules that always apply and the map of `docs/`, and a `CLAUDE.md` that imports it.
+- The `build-ui` and `review-ui` skills in `.claude/skills/`.
+- The Figma MCP server, connected, and Storybook's skills or its MCP server, if you use it.
+- If your plan allows it, the design system in Claude and a Project for the team.
+
+## Steps
+
+1. Write `AGENTS.md` with the [template](/agent-layer/claude-md#the-template), adapted to your system.
+2. Create `CLAUDE.md` with `@AGENTS.md` and what is specific to Claude Code.
+3. Create the skills for building and reviewing interfaces ([Skills](/agent-layer/skills)).
+4. Connect the Figma MCP server with the plugin or with the claude.ai connector, and choose one option for Storybook, if you use it: its skills or its MCP in the project scope ([MCP servers](/agent-layer/mcp-servers), [Storybook for agents](/design-to-code/storybook-mcp)).
+5. If your plan allows it, publish the design system in Claude with `/design-sync`, save `.design-sync/artifact.json` in the repository, and test the system with the pilot's patterns in a new design ([Design systems in Claude](/agent-layer/claude-design)).
+6. If the team needs it, create a Project with the system's documents ([Claude Projects](/agent-layer/claude-projects)).
+
+## A first test
+
+Ask Claude Code for one of your pilot's screens, with no other context:
+
+```text filename="Test prompt"
+Create the login screen for the application.
+```
+
+Watch what it does: whether it opens `docs/patterns/`, whether it uses the system's components, whether it uses tokens and not values. Whatever fails tells you what is missing in `AGENTS.md` or in the skill. [Chapter 7](/evaluation/why-evaluate) turns this test into a method.
+
+We did it with our system on November 1, 2026: a new Claude Code session, with no context other than the request for a page with one of the pilot's patterns. The agent loaded the skill for building interfaces on its own and opened the pattern. Before writing, it stopped, because the new page changed a closed decision in the project and our `CLAUDE.md` asks it not to improvise, and it proposed options. With the answer, it wrote a page that follows the pattern, with no made-up components or props. It skipped the first step of the skill, reading the inventory.
+
+<Callout variant="recommendation">
+
+If your instructions ask the agent to stop at a decision, the test may end in questions: that is a good sign, so answer them and continue. Also compare what it does with the steps in the skill, not only the result: a step it skips is a step the skill doesn't make clear.
+
+</Callout>
+
+## Completion criteria
+
+- `AGENTS.md` has fewer than 200 lines and links to `docs/` instead of copying it.
+- `/build-ui` and `/review-ui` appear as skills in Claude Code.
+- `/mcp` shows Figma connected. If you use Storybook, the agent finds your components with `/component-docs` or with its MCP.
+- The test screen uses the documented pattern.
+- The Claude Design test design uses the system's components and doesn't make up the missing ones.
+
+<Takeaways>
+
+## In short
+
+- The deliverable is the instructions file, two skills, the connections to Figma and Storybook, and the design system in Claude.
+- `AGENTS.md` links to the documentation instead of copying it.
+- A first test tells you what to adjust before you evaluate methodically.
+
+</Takeaways>
+
+## Sources
+
+This checklist sums up the pages in the chapter. The sources are on each of them.

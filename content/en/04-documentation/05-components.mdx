@@ -1,0 +1,119 @@
+---
+title: Components
+meta_title: "Component documentation template for AI agents"
+description: The complete template for documenting a component in Markdown, with frontmatter, when to use it, anatomy, props, states, rules, accessibility, and examples.
+nav_title: Components
+lastReviewed: 2026-10-20
+---
+
+A component's document is what the agent reads before using it. It has to answer three questions: whether it is the right component, how to configure it, and what not to do with it. This page explains each section of the template.
+
+**On this page**
+
+- [The sections](#the-sections)
+- [The template](#the-template)
+- [What makes each section useful](#what-makes-each-section-useful)
+- [In short](#in-short)
+
+## The sections
+
+| Section | Question it answers |
+|---|---|
+| Frontmatter | What it is, where it is in Figma and in code, what status it has |
+| Purpose | What it is for, in one sentence |
+| When to use and when not to | Whether it is the right component, and which one to use if it isn't |
+| Anatomy | Which parts it has, with the same names as the Figma layers |
+| Props | What can be configured, with exact names and values |
+| States | Which states exist and which ones are props |
+| Rules | What can't be done, in a way that can be checked |
+| Accessibility | What the drawing doesn't show |
+| Examples | One correct use and one incorrect use |
+
+## The template
+
+```markdown filename="docs/components/text-field.md" preview
+---
+name: TextField
+level: molecule
+category: forms
+status: stable
+since: 1.2.0
+figma: https://www.figma.com/design/<file>?node-id=<node>
+code: src/components/TextField/TextField.tsx
+storybook: https://storybook.example.com/?path=/docs/forms-textfield
+composes: [Label, Input, HelperText, Icon]
+tokens: [color.border.default, color.feedback.error, space.inset.sm]
+replaces: [LegacyInput]
+---
+
+# TextField
+
+Single-line text field, with a label, help, and validation.
+
+## When to use and when not to
+- Use: short text, such as a name, an email, or a search inside a form.
+- Don't use: multi-line text (use `TextArea`) or choosing between options (use `Select`).
+
+## Anatomy
+1. Label: required and visible.
+2. Input.
+3. HelperText: optional; the error message replaces it.
+4. LeadingIcon and TrailingIcon: optional.
+
+## Props
+| Prop | Type | Values | Default | Note |
+|---|---|---|---|---|
+| `label` | string | | | Required |
+| `size` | enum | `sm`, `md` | `md` | `sm` only in tables and filters |
+| `invalid` | boolean | | `false` | Requires `errorMessage` |
+| `errorMessage` | string | | | Says how to fix the error |
+| `disabled` | boolean | | `false` | |
+
+## States
+`default`, `hover`, `focus`, `invalid`, `disabled`, `read-only`.
+`invalid` and `disabled` are props; the browser sets `hover` and `focus`.
+
+## Rules
+- Never use the placeholder instead of the label.
+- If `invalid` is `true`, `errorMessage` is required and explains how to fix the error.
+- One icon on each side at most.
+
+## Accessibility
+- The label is associated with the field.
+- The error message is linked with `aria-describedby`.
+
+## Examples
+Correct:
+<TextField label="Email" type="email" invalid errorMessage="Enter an email with an @" />
+
+Incorrect (no label and no error message):
+<TextField placeholder="Email" invalid />
+```
+
+## What makes each section useful
+
+- **`replaces` and `replaced_by` in the frontmatter.** The new component says which one it replaces (`replaces: [LegacyInput]`), and the deprecated one says what replaces it (`replaced_by: TextField`). If the agent finds `LegacyInput` in the code, it knows what to use.
+- **"When not to" with an alternative.** A negative rule without an alternative leaves the agent with no way out. Always "don't use X; use Y".
+- **Anatomy with the Figma names.** If the layers are called `Label`, `Input`, and `HelperText` ([Naming](/figma/naming#inner-layers)), the agent finds the same word in the design and in the document.
+- **States separate from props.** This keeps the agent from trying to pass `hover` as a prop.
+- **The incorrect example, with the reason.** It shows the most likely mistake, not just any mistake.
+
+<Callout variant="recommendation">
+
+The props in the table have to match the ones in the code. If you use Storybook, the component manifest already extracts the props from the code ([chapter 5](/design-to-code/storybook-mcp)); in that case, the document only needs the notes that the code doesn't give, and the agent looks up the props in Storybook.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- The document answers whether it is the right component, how to configure it, and what not to do.
+- Every "don't" comes with its alternative, and the anatomy uses the names of the Figma layers.
+- The props match the code; with Storybook, the notes that the code doesn't give are enough.
+
+</Takeaways>
+
+## Sources
+
+This page proposes our own template. The sources for each practice it applies are in [Writing for agents](/documentation/writing-for-agents) and in [chapter 2](/figma/naming).

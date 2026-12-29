@@ -1,0 +1,107 @@
+---
+title: Figma inventory
+meta_title: "Component inventory for a Figma library"
+description: How to go through a Figma library and record each component with its atomic level, its category, its status, and what it is missing for an agent to understand it.
+nav_title: Figma inventory
+lastReviewed: 2026-10-21
+---
+
+The Figma inventory is a table with one row per main component in the library. This page explains which columns it has, how to classify each component, and where to get the usage data.
+
+**On this page**
+
+- [What to inventory](#what-to-inventory)
+- [Atomic level and functional category](#atomic-level-and-functional-category)
+- [The status of each component](#the-status-of-each-component)
+- [Usage data](#usage-data)
+- [In Figma](#in-figma)
+- [In short](#in-short)
+
+## What to inventory
+
+Inventory each **main component** or **component set** published in the library, not each variant. A button with twelve variants is one row.
+
+For each one, record:
+
+| Column | What you record |
+|---|---|
+| Component | The name exactly as it appears in the library |
+| Level | Atom, molecule, organism, or template |
+| Category | The component's function (actions, forms, navigation…) |
+| Status | Stable, beta, or deprecated |
+| Properties | The component properties and their values, for example `variant: primary, secondary` |
+| Variables | Whether all its visual properties use variables or there are hard-coded values |
+| Description | Whether it has a description and a documentation link |
+
+## Atomic level and functional category
+
+Atomic Design organizes an interface into five levels: atoms, molecules, organisms, templates, and pages ([Brad Frost: Atomic Design, chapter 2](https://atomicdesign.bradfrost.com/chapter-2/)). It is the most widespread way to organize Figma libraries, and it helps you decide how much to document each piece: an organism needs more composition rules than an atom.
+
+An agent, on the other hand, doesn't search by level. It searches by intent: "I need to show an error", "I need to ask for a date".
+
+<Callout variant="recommendation">
+
+Record a **functional category** for each component too. We propose these, which you can adapt:
+
+- **`actions`**: trigger an action (Button, IconButton, action Link).
+- **`forms`**: ask for or edit data (TextField, Select, Checkbox, DatePicker).
+- **`navigation`**: move between views (Tabs, Breadcrumb, Pagination, side menu).
+- **`feedback`**: report a status or a result (Alert, Toast, ProgressBar, Spinner).
+- **`data-display`**: show information (Table, Badge, Avatar, Card).
+- **`content`**: present the editorial content of a page (code blocks, code blocks with a preview, summaries). A notice like Callout is not `content` but `feedback`.
+- **`layout`**: organize space (Stack, Grid, Divider).
+- **`overlays`**: sit on top of the view (Modal, Popover, Tooltip, Drawer).
+
+The values are in English because they are values of the inventory and of the `category` field in the frontmatter of each [component document](/documentation/components), so a script can compare them.
+
+The atomic level organizes the library; the category helps the agent find the component that solves a problem.
+
+</Callout>
+
+## The status of each component
+
+| Status | When | What the agent does |
+|---|---|---|
+| `stable` | It exists in Figma and in code, they match, and it is used in production | Uses it |
+| `beta` | It exists, but it lacks code or validation, or it has open issues | Uses it only if asked to |
+| `deprecated` | It has a replacement | Doesn't use it; uses the replacement |
+| `figma-only` | It exists only in Figma | Can't implement it without making it up |
+| `code-only` | It exists only in code | Can use it in code, but it doesn't appear in the designs |
+
+The status doesn't depend on the documentation, which has its own column (Doc) in the [inventory](/audit/checklist#the-deliverable): a `stable` component may not have a document yet.
+
+A `deprecated` component always carries the name of its replacement. Without a replacement, the agent knows what not to use, but not what to use.
+
+## Usage data
+
+If your plan is Education (K-12), Organization, Government, or Enterprise, **library analytics** show, for each component, the instances, the teams and files that use it, and the insertions and detaches over the last 30 days ([Figma: View and explore library analytics](https://help.figma.com/hc/en-us/articles/360039238353-View-and-explore-library-analytics)).
+
+Two useful readings:
+
+- **Many insertions:** these are the components that will appear most in what an agent generates. Document them first.
+- **Many detaches:** the component doesn't cover some real case, and the team detaches it to modify it. An agent won't know what that case is unless you write it down.
+
+On other plans, you estimate usage by hand: which components appear in the most recent product files.
+
+## In Figma
+
+To go through the library, open the **Assets** panel in the library file: it shows the components with their name and description, as a list or a grid ([Figma: Add descriptions to styles, components, and variables](https://help.figma.com/hc/en-us/articles/7938814091287)). You open analytics from the file name menu, under **Library analytics**, with all layers deselected ([Figma: View and explore library analytics](https://help.figma.com/hc/en-us/articles/360039238353-View-and-explore-library-analytics)).
+
+In a large library, an agent connected to the Figma MCP server can do the first pass: the `use_figma` tool creates, edits, and inspects content in Figma files, and `search_design_system` searches for components, variables, and styles in the connected libraries ([Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)). Ask it for read-only work and review the table it returns: the level, the category, and the status are your decisions.
+
+<Takeaways>
+
+## In short
+
+- Inventory each main component or component set, not each variant.
+- The atomic level organizes the library; the functional category helps the agent find the component.
+- A deprecated component always carries the name of its replacement.
+
+</Takeaways>
+
+## Sources
+
+- [Brad Frost: Atomic Design, chapter 2](https://atomicdesign.bradfrost.com/chapter-2/)
+- [Figma: View and explore library analytics](https://help.figma.com/hc/en-us/articles/360039238353-View-and-explore-library-analytics)
+- [Figma: Add descriptions to styles, components, and variables](https://help.figma.com/hc/en-us/articles/7938814091287)
+- [Figma: Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/)

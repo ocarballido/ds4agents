@@ -1,0 +1,99 @@
+---
+title: MCP servers
+meta_title: "Connecting the Figma and Storybook MCP servers to Claude Code"
+description: What an MCP server is, how to connect the Figma and Storybook ones to Claude Code, and how to share the configuration with the team.
+nav_title: MCP servers
+lastReviewed: 2026-12-29
+---
+
+An MCP server gives the agent live access to a tool. With Figma's, the agent reads your designs, your variables, and your Code Connect connections; with Storybook's, your components and their props, although Storybook now recommends another option, its skills. This page explains how to connect them to Claude Code.
+
+**On this page**
+
+- [What MCP is](#what-mcp-is)
+- [The Figma server](#the-figma-server)
+- [The Storybook server](#the-storybook-server)
+- [Share the configuration with the team](#share-the-configuration-with-the-team)
+- [In short](#in-short)
+
+## What MCP is
+
+The Model Context Protocol is an open standard for connecting AI tools to external data sources ([Claude Code: Overview](https://code.claude.com/docs/en/overview)). An MCP server exposes tools that the agent can call, such as the Figma read tools you saw in [Verify with MCP](/figma/verify-with-mcp).
+
+## The Figma server
+
+Figma recommends the remote server, at `https://mcp.figma.com/mcp`: it doesn't need the desktop app and it has all the features, such as writing to the canvas ([Figma: Get started with the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)). How many times you can call it depends on your plan and seat ([Requirements](/start-here/requirements#figma)).
+
+There are three ways to connect it to Claude Code. Figma documents two ([Figma: Remote server installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)):
+
+**With the Figma plugin (recommended).** It installs the server and the Figma skills:
+
+```bash filename="Terminal"
+claude plugin install figma@claude-plugins-official
+```
+
+Then restart Claude Code, open `/plugin`, go to the **Installed** tab, choose `figma`, and follow the login in the browser with **Allow access**.
+
+**By hand.** It adds only the server, without the skills:
+
+```bash filename="Terminal"
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+```
+
+Then, in a new session, open `/mcp`, choose **figma**, and **Authenticate**.
+
+Claude Code documents the third ([Claude Code: MCP](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai)):
+
+**With the claude.ai connector.** If you logged in to Claude Code with your claude.ai account, the servers you connected in claude.ai, called connectors, appear in Claude Code automatically. Connect Figma at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) (on Team and Enterprise, only admins add servers) and complete the login there. In `/mcp`, connectors are marked as coming from claude.ai.
+
+Claude Code loads connectors only when the active authentication is the claude.ai account. With `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper` active, it doesn't load them, even if you have run `/login`. If `/mcp` doesn't show Figma, use `/status` to see which authentication is active.
+
+If you also have Figma through the plugin or by hand, Claude Code connects only once: the Claude Code server wins, and `/mcp` shows the connector as hidden.
+
+## The Storybook server
+
+If you installed Storybook's skills, you don't need this server: they give the same capabilities, and Storybook recommends not having both options at once ([Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)). If you prefer the MCP, with the Storybook development server running and the addon installed ([Storybook for agents](/design-to-code/storybook-mcp#the-mcp-server)), it is at `http://localhost:6006/mcp`. You add it to Claude Code like any HTTP server ([Claude Code: MCP](https://code.claude.com/docs/en/mcp)):
+
+```bash filename="Terminal"
+claude mcp add --transport http storybook http://localhost:6006/mcp
+```
+
+## Share the configuration with the team
+
+Claude Code saves each server in one of three scopes ([Claude Code: MCP](https://code.claude.com/docs/en/mcp)):
+
+| Scope | Where it is saved | Shared |
+|---|---|---|
+| Local (default) | `~/.claude.json`, for the current project | No |
+| Project | `.mcp.json`, at the root of the repository | Yes, through version control |
+| User | `~/.claude.json`, for all your projects | No |
+
+With `--scope project`, the server is saved in `.mcp.json` and the whole team has it when they clone the repository. For security, Claude Code asks for approval before using the servers in a `.mcp.json`.
+
+```bash filename="Terminal"
+claude mcp add --transport http storybook --scope project http://localhost:6006/mcp
+```
+
+<Callout variant="recommendation">
+
+In the design system repository, if you use the Storybook MCP, save it in the project scope, because it is part of the repository. For Figma's, use the plugin in the user scope or the connector: each person logs in with their own Figma account. If you already use Figma in claude.ai, the connector saves you another connection; if you also want the Figma skills, install the plugin.
+
+</Callout>
+
+<Takeaways>
+
+## In short
+
+- The Figma MCP server gives live access to designs, variables, and Code Connect; Storybook's, to components and props, if you don't use its skills.
+- Figma recommends the remote server, installed with the Figma plugin so that you also get its skills; with a claude.ai account, it also arrives as a connector.
+- The project scope saves the configuration in `.mcp.json` for the whole team.
+
+</Takeaways>
+
+## Sources
+
+- [Claude Code: Overview](https://code.claude.com/docs/en/overview)
+- [Claude Code: Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)
+- [Figma: Get started with the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)
+- [Figma: Remote server installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
+- [Storybook: Connect your agent](https://storybook.js.org/docs/ai/connect)
